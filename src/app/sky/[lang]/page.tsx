@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Playground from "@/components/Playground";
-import Quiz from "@/components/Quiz";
-import StepPanel from "@/components/StepPanel";
+import Playground from "@/sky/components/Playground";
+import Quiz from "@/sky/components/Quiz";
+import StepPanel from "@/sky/components/StepPanel";
 import {
   COMPARE,
   COMPARE_TITLE,
@@ -10,9 +10,9 @@ import {
   PLAY,
   QUIZ_TITLE,
   SAFETY,
-} from "@/lib/content";
-import { hasLang, UI, type Lang } from "@/lib/i18n";
-import { AUTHOR } from "@/lib/site";
+} from "@/sky/lib/content";
+import { hasLang, UI, type Lang } from "@/sky/lib/i18n";
+import { AUTHOR } from "@/sky/lib/site";
 
 function StepSection({ index, lang }: { index: number; lang: Lang }) {
   const lesson = LESSONS[index];
@@ -25,7 +25,7 @@ function StepSection({ index, lang }: { index: number; lang: Lang }) {
       className="relative"
       style={{ height: `${n * 75 + 100}svh` }}
     >
-      <div className="sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20 short:pt-20 short:pb-4">
+      <div className="short:pt-20 short:pb-4 sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20">
         <div className="page-grid">
           <StepPanel index={index} lang={lang} />
         </div>
@@ -91,7 +91,7 @@ function Pinhole({ lang }: { lang: Lang }) {
   );
 }
 
-export default async function Home({ params }: PageProps<"/[lang]">) {
+export default async function Home({ params }: PageProps<"/sky/[lang]">) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
   const t = UI[lang];
@@ -247,6 +247,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </a>
               <a className="btn btn-line" href="#top">
                 {t.again}
+              </a>
+              <a className="btn btn-line" href={`/${lang}`}>
+                {t.moreLessons}
               </a>
             </div>
             {/* the maker's name hides behind a tiny eclipse until you hover it */}

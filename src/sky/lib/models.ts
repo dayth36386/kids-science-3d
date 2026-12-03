@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Models made with Hyper3D Rodin (hyper3d.ai). Save a GLB into public/models under one of these names and rebuild:
+ * Models made with Hyper3D Rodin (hyper3d.ai). Save a GLB into public/sky/models under one of these names and rebuild:
  * the site picks it up on its own, and leaves the slot empty when the file isn't there.
  */
 export const MODEL_SLOTS = {
@@ -19,8 +19,8 @@ export function availableModels() {
     ModelSlot,
     string,
   ][]) {
-    out[slot] = existsSync(join(process.cwd(), "public", "models", file))
-      ? `/models/${file}`
+    out[slot] = existsSync(join(process.cwd(), "public", "sky", "models", file))
+      ? `/sky/models/${file}`
       : null;
   }
   return out;

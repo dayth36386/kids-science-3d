@@ -1,0 +1,93 @@
+# Kids' Science in 3D (วิทย์ 3 มิติ สำหรับเด็ก)
+
+Scroll-along 3D science lessons for kids, in Thai and English.
+
+**Live site:** https://kids-science-3d.vercel.app
+
+Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
+
+## Lessons
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/sky/en"><img src="docs/sky/demo.webp" alt="Scrolling from the opening view to the Moon's shadow on Earth, a total solar eclipse seen from the ground, and the red Moon of a lunar eclipse"></a>
+      <p><b><a href="docs/sky/README.md">Hide &amp; Seek in the Sky</a></b> (ซ่อนแอบบนฟ้า)<br>
+      Solar and lunar eclipses. At <a href="https://kids-science-3d.vercel.app/sky/th">/sky/th</a> and <a href="https://kids-science-3d.vercel.app/sky/en">/sky/en</a>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/water/en"><img src="docs/water/demo.webp" alt="Scrolling through the water cycle: Drip in the sea, vapour rising to the cloud, rain on the mountains, the river running past the city, and arrows round the whole cycle"></a>
+      <p><b><a href="docs/water/README.md">A Drop's Journey</a></b> (การเดินทางของหยดน้ำ)<br>
+      The water cycle. At <a href="https://kids-science-3d.vercel.app/water/th">/water/th</a> and <a href="https://kids-science-3d.vercel.app/water/en">/water/en</a>.</p>
+    </td>
+  </tr>
+</table>
+
+The home page at `/th` and `/en` lets kids pick a lesson. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- three.js with React Three Fiber, drei and postprocessing
+- Tailwind CSS 4
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky` and `/water` do the same for each lesson.
+
+In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
+
+## Scripts
+
+| Command                | What it does                          |
+| ---------------------- | ------------------------------------- |
+| `npm run dev`          | Development server                    |
+| `npm run build`        | Production build                      |
+| `npm run lint`         | ESLint                                |
+| `npm run format:check` | Prettier check (`format` to fix)      |
+| `npm run typecheck`    | Generate route types, then type-check |
+
+## Project layout
+
+Each lesson keeps to its own folders, with its own layout, styles, fonts and 3D stage. Moving between lessons is a full page load, so one lesson's stage never runs behind another.
+
+```
+src/
+  app/
+    [lang]/            home page: pick a lesson
+    sky/[lang]/        eclipse lesson, at /sky/th and /sky/en
+    water/[lang]/      water-cycle lesson, at /water/th and /water/en
+    globals.css        home styles (each lesson has its own globals.css)
+  lib/                 home text, the list of lessons, author and site address
+  sky/                 eclipse lesson: components and lib
+  water/               water-cycle lesson: components and lib
+  proxy.ts             /, /sky and /water to the reader's language
+public/
+  og/                  home link-preview cards
+  sky/, water/         each lesson's link-preview cards (and models)
+docs/
+  sky/, water/         each lesson's README, demo and screenshots
+```
+
+### Adding a lesson
+
+1. Put its route in `src/app/<id>/[lang]`, its code in `src/<id>`, and its files in `public/<id>`.
+2. Give it a `BASE` of `/<id>` in its `lib/site.ts`, and use that for its links and metadata.
+3. Add it to `LESSONS` in [src/lib/home.ts](src/lib/home.ts), and add `/<id>` to the matcher in [src/proxy.ts](src/proxy.ts).
+
+## Deployment
+
+GitHub Actions runs lint, format and type checks on every push, then deploys
+to Vercel: `main` goes to production at https://kids-science-3d.vercel.app,
+and any other branch gets a preview link, shown on the run and in the commit's
+deployments. The workflow needs a `VERCEL_TOKEN` repository secret. Vercel's
+own Git deployments are turned off in `vercel.json` so each push builds once.
+
+The lessons used to live at hide-and-seek-in-the-sky.vercel.app and
+a-drop-s-journey.vercel.app. Those addresses now forward here.

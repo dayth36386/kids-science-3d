@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
-import { UI, type Lang } from "@/lib/i18n";
+import { UI, type Lang } from "@/water/lib/i18n";
 import { LABELS, labelEls, labelText } from "./labels";
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
@@ -44,7 +44,7 @@ export default function SceneLayer({ lang }: { lang: Lang }) {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed inset-0 z-30 flex flex-col items-center justify-center gap-5 bg-sky transition-opacity duration-700 ${
+        className={`bg-sky fixed inset-0 z-30 flex flex-col items-center justify-center gap-5 transition-opacity duration-700 ${
           ready ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >

@@ -1,5 +1,5 @@
-import { UI, type Lang } from "@/lib/i18n";
-import { LABEL_IDS, type LabelId } from "@/lib/keys";
+import { UI, type Lang } from "@/water/lib/i18n";
+import { LABEL_IDS, type LabelId } from "@/water/lib/keys";
 
 /** How each label looks: places are plain, the stages of the cycle get the cycle's colours. */
 const TONE: Record<LabelId, string> = {

@@ -78,6 +78,7 @@ const th = {
   skip: "ข้ามไปที่เนื้อหา",
   again: "เที่ยวอีกรอบ",
   madeBy: "ทำโดย",
+  moreLessons: "บทเรียนอื่น",
 };
 
 const en: typeof th = {
@@ -149,6 +150,7 @@ const en: typeof th = {
   skip: "Skip to content",
   again: "Go round again",
   madeBy: "Made by",
+  moreLessons: "More lessons",
 };
 
 export const UI = { th, en };

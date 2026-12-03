@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { LESSONS } from "@/lib/content";
-import { KEYS, type KeyName } from "@/lib/keys";
-import { stepStore, timeline } from "@/lib/timeline";
+import { LESSONS } from "@/sky/lib/content";
+import { KEYS, type KeyName } from "@/sky/lib/keys";
+import { stepStore, timeline } from "@/sky/lib/timeline";
 
 /** sessionStorage key: scroll position handed over by the language switch */
 export const SCROLL_KEY = "eclipse:scroll";

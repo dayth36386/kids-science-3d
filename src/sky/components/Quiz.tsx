@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { QUIZ } from "@/lib/content";
-import { UI, type Lang } from "@/lib/i18n";
+import { QUIZ } from "@/sky/lib/content";
+import { UI, type Lang } from "@/sky/lib/i18n";
 
 /** Four questions; a wrong pick can be tried again, a right one locks in. */
 export default function Quiz({ lang }: { lang: Lang }) {

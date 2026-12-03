@@ -15,8 +15,8 @@ permissions:
 env:
   # Project identifiers, not credentials. The token lives in the VERCEL_TOKEN secret.
   VERCEL_ORG_ID: team_UFyQgHxVAo7bpBpV4SOqqJM1
-  VERCEL_PROJECT_ID: prj_PAiRSGH2i9y9Lksi5FGcUXqij9L2
-  PRODUCTION_URL: https://hide-and-seek-in-the-sky.vercel.app
+  VERCEL_PROJECT_ID: prj_DsrPDC31y7V6B6mYgjeh8EoTXcPE
+  PRODUCTION_URL: https://kids-science-3d.vercel.app
 
 jobs:
   check:

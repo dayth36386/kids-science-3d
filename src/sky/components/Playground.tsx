@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { PLAY } from "@/lib/content";
-import { UI, type Lang } from "@/lib/i18n";
-import { eclipseAt, NEW_MOON, SHOWN_TILT } from "@/lib/space";
-import { play } from "@/lib/timeline";
+import { PLAY } from "@/sky/lib/content";
+import { UI, type Lang } from "@/sky/lib/i18n";
+import { eclipseAt, NEW_MOON, SHOWN_TILT } from "@/sky/lib/space";
+import { play } from "@/sky/lib/timeline";
 
 const MONTH = 29.5;
 const FULL_DAY = MONTH / 2;

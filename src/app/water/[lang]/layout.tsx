@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Itim, Noto_Sans_Thai_Looped } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import LangSwitch from "@/components/LangSwitch";
-import SceneLayer from "@/components/SceneLayer";
-import ScrollDirector from "@/components/ScrollDirector";
-import { hasLang, LANGS, UI } from "@/lib/i18n";
-import { AUTHOR } from "@/lib/site";
+import LangSwitch from "@/water/components/LangSwitch";
+import SceneLayer from "@/water/components/SceneLayer";
+import ScrollDirector from "@/water/components/ScrollDirector";
+import { hasLang, LANGS, UI } from "@/water/lib/i18n";
+import { AUTHOR, BASE, SITE_URL } from "@/water/lib/site";
 
 // Itim: soft, hand-lettered headings in Thai and Latin (one weight only, so never fake-bolded)
 const itim = Itim({
@@ -22,21 +22,19 @@ const notoLooped = Noto_Sans_Thai_Looped({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = "https://a-drop-s-journey.vercel.app";
-
 export function generateStaticParams() {
   return LANGS.map((lang) => ({ lang }));
 }
 
 export async function generateMetadata({
   params,
-}: LayoutProps<"/[lang]">): Promise<Metadata> {
+}: LayoutProps<"/water/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLang(lang)) return {};
   const { title, description } = UI[lang];
   // Link-preview card per language, drawn on the site's own whole-cycle view
   const image = {
-    url: `/og/${lang}.jpg`,
+    url: `${BASE}/og/${lang}.jpg`,
     width: 1200,
     height: 630,
     alt: title,
@@ -47,11 +45,14 @@ export async function generateMetadata({
     description,
     authors: [AUTHOR],
     creator: AUTHOR.name,
-    alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en" } },
+    alternates: {
+      canonical: `${BASE}/${lang}`,
+      languages: { th: `${BASE}/th`, en: `${BASE}/en` },
+    },
     openGraph: {
       type: "website",
       siteName: UI[lang].brand,
-      url: `/${lang}`,
+      url: `${BASE}/${lang}`,
       title,
       description,
       locale: lang === "th" ? "th_TH" : "en_US",
@@ -74,7 +75,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
   params,
-}: LayoutProps<"/[lang]">) {
+}: LayoutProps<"/water/[lang]">) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
   const t = UI[lang];

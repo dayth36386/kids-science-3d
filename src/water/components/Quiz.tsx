@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { QUIZ } from "@/lib/content";
-import { UI, type Lang } from "@/lib/i18n";
+import { QUIZ } from "@/water/lib/content";
+import { UI, type Lang } from "@/water/lib/i18n";
 
 /** Four questions; a wrong pick can be tried again, a right one locks in. */
 export default function Quiz({ lang }: { lang: Lang }) {
@@ -68,7 +68,7 @@ export default function Quiz({ lang }: { lang: Lang }) {
         className="mt-6 flex flex-wrap items-center gap-4"
         aria-live="polite"
       >
-        <p className="font-display text-xl text-deep">
+        <p className="text-deep font-display text-xl">
           {done ? t.perfect : t.score(score, QUIZ.length)}
         </p>
         {picked.some((p) => p !== null) && (

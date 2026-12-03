@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { LESSONS } from "@/lib/content";
-import { KEYS, type KeyName } from "@/lib/keys";
-import { stepStore, timeline } from "@/lib/timeline";
+import { LESSONS } from "@/water/lib/content";
+import { KEYS, type KeyName } from "@/water/lib/keys";
+import { stepStore, timeline } from "@/water/lib/timeline";
 
 /** sessionStorage key: scroll position handed over by the language switch */
 export const SCROLL_KEY = "drop:scroll";

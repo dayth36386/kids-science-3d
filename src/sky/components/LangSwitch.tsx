@@ -1,6 +1,7 @@
 "use client";
 
-import { UI, type Lang } from "@/lib/i18n";
+import { UI, type Lang } from "@/sky/lib/i18n";
+import { BASE } from "@/sky/lib/site";
 import { SCROLL_KEY } from "./ScrollDirector";
 
 /**
@@ -12,7 +13,7 @@ export default function LangSwitch({ lang }: { lang: Lang }) {
   const t = UI[lang];
   return (
     <a
-      href={`/${other}`}
+      href={`${BASE}/${other}`}
       onClick={() =>
         sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY)))
       }

@@ -11,7 +11,7 @@ import {
 import { ToneMappingMode } from "postprocessing";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { blankKey, KEYS, mixKeys, type Key } from "@/lib/keys";
+import { blankKey, KEYS, mixKeys, type Key } from "@/sky/lib/keys";
 import { labelEls, type LabelId } from "./labels";
 import {
   EARTH_R,
@@ -22,8 +22,8 @@ import {
   SHOWN_TILT,
   SUN_LIGHT_R,
   THAILAND,
-} from "@/lib/space";
-import { play, timeline } from "@/lib/timeline";
+} from "@/sky/lib/space";
+import { play, timeline } from "@/sky/lib/timeline";
 import {
   atmosphereMaterial,
   coneGeometry,

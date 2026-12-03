@@ -4,7 +4,7 @@ build
 node_modules
 package-lock.json
 next-env.d.ts
-public/models
+public/*/models
 public/textures
 *.glb
 *.ico

@@ -68,6 +68,7 @@ const th = {
   skip: "ข้ามไปที่เนื้อหา",
   again: "ดูใหม่ตั้งแต่ต้น",
   madeBy: "ทำโดย",
+  moreLessons: "บทเรียนอื่น",
 };
 
 const en: typeof th = {
@@ -129,6 +130,7 @@ const en: typeof th = {
   skip: "Skip to content",
   again: "Watch from the start",
   madeBy: "Made by",
+  moreLessons: "More lessons",
 };
 
 export const UI = { th, en };

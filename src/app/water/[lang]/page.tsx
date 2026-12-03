@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import Playground from "@/components/Playground";
-import Quiz from "@/components/Quiz";
-import StepPanel from "@/components/StepPanel";
-import { FINALE, LESSONS, PLAY, QUIZ_TITLE, WHERE } from "@/lib/content";
-import { hasLang, UI, type Lang } from "@/lib/i18n";
-import { AUTHOR } from "@/lib/site";
+import Playground from "@/water/components/Playground";
+import Quiz from "@/water/components/Quiz";
+import StepPanel from "@/water/components/StepPanel";
+import { FINALE, LESSONS, PLAY, QUIZ_TITLE, WHERE } from "@/water/lib/content";
+import { hasLang, UI, type Lang } from "@/water/lib/i18n";
+import { AUTHOR } from "@/water/lib/site";
 
 function StepSection({ index, lang }: { index: number; lang: Lang }) {
   const lesson = LESSONS[index];
@@ -17,7 +17,7 @@ function StepSection({ index, lang }: { index: number; lang: Lang }) {
       className="relative"
       style={{ height: `${n * 75 + 100}svh` }}
     >
-      <div className="sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20 short:pt-20 short:pb-4">
+      <div className="short:pt-20 short:pb-4 sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20">
         <div className="page-grid">
           <StepPanel index={index} lang={lang} />
         </div>
@@ -67,7 +67,7 @@ function HundredDrops({ lang }: { lang: Lang }) {
   );
 }
 
-export default async function Home({ params }: PageProps<"/[lang]">) {
+export default async function Home({ params }: PageProps<"/water/[lang]">) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
   const t = UI[lang];
@@ -168,9 +168,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {FINALE.title[lang]}
             </h2>
             <p className="lede mt-4">{FINALE.body[lang]}</p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a className="btn btn-sun" href="#top">
                 {t.again}
+              </a>
+              <a className="btn btn-line" href={`/${lang}`}>
+                {t.moreLessons}
               </a>
             </div>
             {/* the maker's name hides behind a tiny drop until you hover it */}

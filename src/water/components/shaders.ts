@@ -9,7 +9,7 @@ import {
   OUTLINE_GLSL,
   ROAD,
   WATER_TABLE,
-} from "@/lib/island";
+} from "@/water/lib/island";
 
 /* ------------------------------------------------------------------ shared GLSL */
 

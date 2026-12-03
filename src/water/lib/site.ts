@@ -1,5 +1,4 @@
-/** Who made the site, shown at the end of the page and in the page metadata. */
-export const AUTHOR = {
-  name: "Dechawiwatwong Detchang",
-  url: "https://github.com/dayth36386",
-};
+export { AUTHOR, SITE_URL } from "@/lib/site";
+
+/** Where this lesson lives on the site: /water/th and /water/en. */
+export const BASE = "/water";

@@ -42,15 +42,15 @@ import {
   SUN_POS,
   TAU,
   WATER_TABLE,
-} from "@/lib/island";
-import { blankKey, KEYS, LABEL_IDS, mixKeys, type Key } from "@/lib/keys";
+} from "@/water/lib/island";
+import { blankKey, KEYS, LABEL_IDS, mixKeys, type Key } from "@/water/lib/keys";
 import {
   meterStore,
   play,
   timeline,
   weatherStore,
   type Weather,
-} from "@/lib/timeline";
+} from "@/water/lib/timeline";
 import { labelEls } from "./labels";
 import {
   arrowMaterial,

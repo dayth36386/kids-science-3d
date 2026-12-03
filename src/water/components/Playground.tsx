@@ -1,8 +1,13 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import { UI, type Lang } from "@/lib/i18n";
-import { meterStore, play, weatherStore, type Weather } from "@/lib/timeline";
+import { UI, type Lang } from "@/water/lib/i18n";
+import {
+  meterStore,
+  play,
+  weatherStore,
+  type Weather,
+} from "@/water/lib/timeline";
 
 const serverWeather = (): Weather => "rising";
 const serverMeter = () => 30;

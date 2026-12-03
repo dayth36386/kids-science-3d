@@ -1,5 +1,5 @@
-import type { Lang } from "@/lib/i18n";
-import { UI } from "@/lib/i18n";
+import type { Lang } from "@/sky/lib/i18n";
+import { UI } from "@/sky/lib/i18n";
 
 /** Names that float next to things on the 3D stage. Plain DOM over the canvas, moved by the render loop. */
 export const LABELS = [
