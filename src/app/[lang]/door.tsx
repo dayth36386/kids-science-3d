@@ -9,6 +9,8 @@ type Props = {
   name: string;
   blurb: string;
   start: string;
+  /** load the still at once: only for the doors on the first screen */
+  priority?: boolean;
 };
 
 /**
@@ -16,7 +18,14 @@ type Props = {
  * inside starts moving while you're on it; on a touch screen it moves while the door is in the middle of the view.
  * The moving picture only loads the first time it's wanted. Reduced motion keeps every door still.
  */
-export default function Door({ id, href, name, blurb, start }: Props) {
+export default function Door({
+  id,
+  href,
+  name,
+  blurb,
+  start,
+  priority = false,
+}: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const frame = useRef(0);
   /** the moving picture has been asked for, so it can load */
@@ -93,8 +102,8 @@ export default function Door({ id, href, name, blurb, start }: Props) {
           src={`/${id}/door.jpg`}
           alt=""
           fill
-          sizes="(min-width: 46rem) 21rem, min(78vw, 21rem)"
-          priority
+          sizes="(min-width: 46rem) 16rem, min(64vw, 16rem)"
+          priority={priority}
         />
         {wanted && (
           <Image

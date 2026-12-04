@@ -1,13 +1,18 @@
 import { notFound } from "next/navigation";
-import { hasLang, LESSONS, UI, type Lang } from "@/lib/home";
+import { shelves } from "@/lib/catalog";
+import { hasLang, SEARCH_UI, UI, type Lang } from "@/lib/home";
+import { searchDocs } from "@/lib/search-index";
 import { AUTHOR, RELEASES_URL, VERSION } from "@/lib/site";
 import Door from "./door";
+import Explore from "./explore";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLang(lang)) notFound();
   const t = UI[lang];
+  const s = SEARCH_UI[lang];
   const other: Lang = lang === "th" ? "en" : "th";
+  const rows = shelves();
 
   return (
     <div className="hub">
@@ -38,23 +43,82 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <h1 className="hub-title">{t.heading}</h1>
         <p className="hub-lede">{t.lede}</p>
 
-        <ul className="hub-doors" aria-label={t.lessonsLabel}>
-          {LESSONS.map((lesson, i) => (
-            <li
-              key={lesson.id}
-              className="hub-door"
-              style={{ "--i": i } as React.CSSProperties}
-            >
-              <Door
-                id={lesson.id}
-                href={`/${lesson.id}/${lang}`}
-                name={lesson.name[lang]}
-                blurb={lesson.blurb[lang]}
-                start={t.start}
-              />
-            </li>
-          ))}
-        </ul>
+        <Explore
+          lang={lang}
+          docs={searchDocs(lang)}
+          jumps={rows.map(({ category: c }) => ({
+            id: c.id,
+            emoji: c.emoji,
+            short: c.short[lang],
+            color: c.color,
+          }))}
+        >
+          <div className="shelves">
+            {rows.map(({ category: c, lessons }, row) => {
+              const live = lessons.filter((l) => l.status === "live").length;
+              return (
+                <section
+                  key={c.id}
+                  id={`area-${c.id}`}
+                  className="shelf"
+                  data-lessons={lessons.length}
+                  aria-labelledby={`area-${c.id}-name`}
+                  style={{ "--cat": c.color } as React.CSSProperties}
+                >
+                  <header className="shelf-head">
+                    <span className="shelf-badge" aria-hidden>
+                      {c.emoji}
+                    </span>
+                    <h2 id={`area-${c.id}-name`} className="shelf-name">
+                      {c.name[lang]}
+                    </h2>
+                    <p className="shelf-count">
+                      {s.shelfCount(live, lessons.length - live)}
+                    </p>
+                    <p className="shelf-about">{c.about[lang]}</p>
+                  </header>
+
+                  <ul className="shelf-doors" aria-label={t.lessonsLabel}>
+                    {lessons.map((lesson, i) => (
+                      <li
+                        key={lesson.id}
+                        className="hub-door"
+                        style={{ "--i": i } as React.CSSProperties}
+                      >
+                        {lesson.status === "live" ? (
+                          <Door
+                            id={lesson.id}
+                            href={`/${lesson.id}/${lang}`}
+                            name={lesson.name[lang]}
+                            blurb={lesson.blurb[lang]}
+                            start={t.start}
+                            priority={row === 0}
+                          />
+                        ) : (
+                          // a door still being drawn: the plan of it, not yet a way in
+                          <div className="door door-soon">
+                            <span className="door-arch door-plan">
+                              <span className="door-plan-emoji" aria-hidden>
+                                {lesson.emoji}
+                              </span>
+                              <span className="door-plan-tag">{t.soon}</span>
+                            </span>
+                            <span className="door-name">
+                              {lesson.name[lang]}
+                            </span>
+                            <span className="door-blurb">
+                              {lesson.blurb[lang]}
+                            </span>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              );
+            })}
+          </div>
+        </Explore>
       </main>
 
       <footer className="hub-foot">

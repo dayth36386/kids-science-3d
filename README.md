@@ -28,7 +28,9 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
   </tr>
 </table>
 
-The home page at `/th` and `/en` lets kids pick a lesson. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
+The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
+
+What comes next, phase by phase, is in the [roadmap](docs/ROADMAP.md).
 
 ## Stack
 
@@ -65,13 +67,18 @@ Each lesson keeps to its own folders, with its own layout, styles, fonts and 3D 
 ```
 src/
   app/
-    [lang]/            home page: a door for each lesson
+    [lang]/            home page: search, and a shelf of doors for each area
     sky/[lang]/        eclipse lesson, at /sky/th and /sky/en
     water/[lang]/      water-cycle lesson, at /water/th and /water/en
     life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
-  lib/                 home text, the list of lessons, author and site address, the photo type
+  lib/
+    catalog.ts         the areas and every lesson, live or still being built
+    search.ts          search: folding Thai and English, matching, ranking
+    search-index.ts    what search knows about each lesson, built on the server
+    home.ts, site.ts   home text, author and site address
+    photo.ts           the photo type
   sky/                 eclipse lesson: components and lib
   water/               water-cycle lesson: components and lib
   life/                animal life-cycle lesson: components and lib
@@ -80,6 +87,7 @@ public/
   og/                  home link-preview cards
   sky/, water/, life/ each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
+  ROADMAP.md           the lessons still to make, phase by phase
   sky/, water/, life/ each lesson's README, demo and screenshots
 ```
 
@@ -87,7 +95,7 @@ docs/
 
 1. Put its route in `src/app/<id>/[lang]`, its code in `src/<id>`, and its files in `public/<id>`.
 2. Give it a `BASE` of `/<id>` in its `lib/site.ts`, and use that for its links and metadata.
-3. Add it to `LESSONS` in [src/lib/home.ts](src/lib/home.ts), and add `/<id>` to the matcher in [src/proxy.ts](src/proxy.ts).
+3. Set its `status` to `"live"` in [src/lib/catalog.ts](src/lib/catalog.ts) (or add it there, in its area), add its sections to `SECTIONS` in [src/lib/search-index.ts](src/lib/search-index.ts) so search can link into them, and add `/<id>` to the matcher in [src/proxy.ts](src/proxy.ts).
 4. Give it a door: a 4:5 still at `public/<id>/door.jpg`, a short loop at `public/<id>/door.webp`, and its colours in `.door-<id>` in [src/app/globals.css](src/app/globals.css).
 
 ## Deployment

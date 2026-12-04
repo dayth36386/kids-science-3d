@@ -1,0 +1,44 @@
+# Roadmap
+
+The site follows the seven areas of the Thai primary-school science curriculum. Each area is a shelf on the home page, and each lesson is a door on its shelf. A lesson that is still being made shows as a sketched door marked "being built", so children can already find it with search. The list of areas and lessons is in [src/lib/catalog.ts](../src/lib/catalog.ts).
+
+Topics the live lessons already teach are not made again:
+
+- **Animal life cycles** are in [Round and Round We Grow](life/README.md).
+- **The water cycle, clouds and rain**, and water's three forms, are in [A Drop's Journey](water/README.md).
+- **Solar and lunar eclipses**, and how the Sun, Earth and Moon line up, are in [Hide & Seek in the Sky](sky/README.md).
+
+## Phase 1: areas and search (done)
+
+- The home page groups the lessons into the seven areas, with a row of buttons to jump to each one.
+- Search finds lessons by name, by curriculum topic and by the sections and steps inside them, in Thai or English. It forgives missing or wrong tone marks, and each match links straight to its section.
+
+## Phase 2: a first lesson in every empty area
+
+| Area                         | Lesson                       | Topics                                                                  |
+| ---------------------------- | ---------------------------- | ----------------------------------------------------------------------- |
+| 🫀 The human body            | One Bite's Journey (`/body`) | Organs and what they do, food and nutrients, the path from mouth to gut |
+| 🧊 Materials and matter      | The Kitchen Lab (`/matter`)  | Wood, metal and rubber, melting and freezing, dissolving, separating    |
+| 🧲 Forces and motion         | Push, Pull, Slide (`/force`) | Pushing and pulling, gravity, friction, magnets, several forces at once |
+| 💡 Light, sound, electricity | My Shadow (`/light`)         | How shadows form, transparent, translucent and opaque materials         |
+
+## Phase 3: filling out the areas
+
+| Area                         | Lesson                            | Topics                                               |
+| ---------------------------- | --------------------------------- | ---------------------------------------------------- |
+| 🌱 Plants and animals        | A Plant's Team (`/plant`)         | What roots, stems, leaves and flowers do             |
+| 🌱 Plants and animals        | Who Eats Whom? (`/food-chain`)    | Food chains, and how animals fit where they live     |
+| 💡 Light, sound, electricity | Where Sounds Come From (`/sound`) | Vibration, high and low, loud and soft               |
+| 💡 Light, sound, electricity | Light It Up! (`/circuit`)         | Simple circuits, switches, conductors and insulators |
+
+## Phase 4: Earth and space
+
+| Area                    | Lesson                                        | Topics                                            |
+| ----------------------- | --------------------------------------------- | ------------------------------------------------- |
+| 🌧️ Water, air and Earth | Where the Wind Comes From (`/wind`)           | Land and sea breezes, fog                         |
+| 🌧️ Water, air and Earth | Secrets in the Rocks (`/rocks`)               | The rock cycle, fossils                           |
+| 🌧️ Water, air and Earth | Staying Safe When Nature Strikes (`/hazards`) | Floods, landslides, earthquakes, tsunamis, storms |
+| 🌙 Sky and space        | The Sun's Family (`/planets`)                 | The Solar System and its planets                  |
+| 🌙 Sky and space        | The Night Sky (`/night-sky`)                  | Phases of the Moon, constellations                |
+
+When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).
