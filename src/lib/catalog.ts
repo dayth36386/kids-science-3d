@@ -313,7 +313,7 @@ export const LESSONS: Lesson[] = [
   {
     id: "matter",
     category: "matter",
-    status: "soon",
+    status: "live",
     emoji: "🧪",
     name: { th: "ครัววิทยาศาสตร์", en: "The Kitchen Lab" },
     blurb: {

@@ -33,6 +33,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       The body and digestion: a bite of rice from the mouth to the gut. At <a href="https://kids-science-3d.vercel.app/body/th">/body/th</a> and <a href="https://kids-science-3d.vercel.app/body/en">/body/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/matter/en"><img src="docs/matter/demo.webp" alt="Scrolling through the kitchen: Pinch on the counter, the spoons and the rubber band, chocolate melting and setting, the candle and the egg, and Pinch jumping into a glass of water"></a>
+      <p><b><a href="docs/matter/README.md">The Kitchen Lab</a></b> (ครัววิทยาศาสตร์)<br>
+      Materials and how they change: melting, dissolving and separating mixtures. At <a href="https://kids-science-3d.vercel.app/matter/th">/matter/th</a> and <a href="https://kids-science-3d.vercel.app/matter/en">/matter/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -53,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life` and `/body` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body` and `/matter` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -79,6 +87,7 @@ src/
     water/[lang]/      water-cycle lesson, at /water/th and /water/en
     life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
     body/[lang]/       body and digestion lesson, at /body/th and /body/en
+    matter/[lang]/     materials lesson, at /matter/th and /matter/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -92,14 +101,15 @@ src/
   water/               water-cycle lesson: components and lib
   life/                animal life-cycle lesson: components and lib
   body/                body and digestion lesson: components and lib
-  proxy.ts             /, /sky, /water, /life and /body to the reader's language
+  matter/              materials lesson: components and lib
+  proxy.ts             /, /sky, /water, /life, /body and /matter to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/
+  sky/, water/, life/, body/, matter/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/
+  sky/, water/, life/, body/, matter/
                        each lesson's README, demo and screenshots
 ```
 

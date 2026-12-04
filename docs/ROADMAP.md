@@ -4,6 +4,7 @@ The site follows the seven areas of the Thai primary-school science curriculum. 
 
 Topics the live lessons already teach are not made again:
 
+- **Materials and their properties, melting and setting, dissolving, and separating mixtures** are in [The Kitchen Lab](matter/README.md).
 - **The body, food and digestion** are in [One Bite's Journey](body/README.md).
 - **Animal life cycles** are in [Round and Round We Grow](life/README.md).
 - **The water cycle, clouds and rain**, and water's three forms, are in [A Drop's Journey](water/README.md).
@@ -16,7 +17,7 @@ Topics the live lessons already teach are not made again:
 
 ## Phase 2: a first lesson in every empty area
 
-One Bite's Journey is live. The other three are next.
+One Bite's Journey and The Kitchen Lab are live. The other two are next.
 
 | Area                         | Lesson                       | Topics                                                                  |
 | ---------------------------- | ---------------------------- | ----------------------------------------------------------------------- |

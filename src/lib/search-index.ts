@@ -1,5 +1,6 @@
 import { LESSONS as BODY } from "@/body/lib/content";
 import { LESSONS as LIFE } from "@/life/lib/content";
+import { LESSONS as MATTER } from "@/matter/lib/content";
 import { LESSONS as SKY } from "@/sky/lib/content";
 import { LESSONS as WATER } from "@/water/lib/content";
 import { categoryOf, LESSONS } from "./catalog";
@@ -20,6 +21,7 @@ const SECTIONS: Record<string, Section[]> = {
   water: WATER,
   life: LIFE,
   body: BODY,
+  matter: MATTER,
 };
 
 /** Every lesson, ready for search in one language. Built on the server; only titles and folded text go to the page. */
