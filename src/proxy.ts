@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LANG, hasLang } from "@/lib/home";
 
-/** "/", "/sky" and "/water" send readers on to Thai or English, whichever their browser prefers first. */
+/** "/" and each lesson's own address send readers on to Thai or English, whichever their browser prefers first. */
 export function proxy(request: NextRequest) {
   const preferred = (request.headers.get("accept-language") ?? "")
     .split(",")
@@ -14,5 +14,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/sky", "/water"],
+  matcher: ["/", "/sky", "/water", "/life"],
 };

@@ -25,6 +25,14 @@ export const LESSONS: { id: string; name: Text; blurb: Text }[] = [
       en: "Follow Drip from the sea up into a cloud, down as rain and back to the sea.",
     },
   },
+  {
+    id: "life",
+    name: { th: "โตไปเป็นวง", en: "Round and Round We Grow" },
+    blurb: {
+      th: "ไข่กลายเป็นลูกไก่ หนอนกลายเป็นผีเสื้อ ลูกอ๊อดกลายเป็นกบ มาดูสัตว์ในสวนโตไปเป็นวงกัน",
+      en: "An egg becomes a chick, a caterpillar a butterfly, a tadpole a frog. Watch the garden animals grow round and round.",
+    },
+  },
 ];
 
 export const UI = {
@@ -32,7 +40,7 @@ export const UI = {
     brand: "วิทย์ 3 มิติ สำหรับเด็ก",
     title: "วิทย์ 3 มิติ สำหรับเด็ก",
     description:
-      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ สำหรับเด็ก: สุริยุปราคาและจันทรุปราคา และวัฏจักรของน้ำ ทั้งภาษาไทยและภาษาอังกฤษ",
+      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ สำหรับเด็ก: สุริยุปราคาและจันทรุปราคา วัฏจักรของน้ำ และวัฏจักรชีวิตของสัตว์ ทั้งภาษาไทยและภาษาอังกฤษ",
     heading: "วันนี้อยากไปดูอะไรดี",
     lede: "เลือกบทเรียน แล้วค่อย ๆ เลื่อนจอ ภาพ 3 มิติจะพาไปดูทีละขั้น",
     start: "เริ่มเลย",
@@ -45,7 +53,7 @@ export const UI = {
     brand: "Kids' Science in 3D",
     title: "Kids' Science in 3D",
     description:
-      "Scroll-through 3D science lessons for kids: solar and lunar eclipses, and the water cycle, in Thai and English.",
+      "Scroll-through 3D science lessons for kids: solar and lunar eclipses, the water cycle and animal life cycles, in Thai and English.",
     heading: "What shall we explore today?",
     lede: "Pick a lesson, then scroll slowly: the 3D scene shows you each step.",
     start: "Start",

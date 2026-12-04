@@ -10,15 +10,20 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
 
 <table>
   <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://kids-science-3d.vercel.app/sky/en"><img src="docs/sky/demo.webp" alt="Scrolling from the opening view to the Moon's shadow on Earth, a total solar eclipse seen from the ground, and the red Moon of a lunar eclipse"></a>
       <p><b><a href="docs/sky/README.md">Hide &amp; Seek in the Sky</a></b> (ซ่อนแอบบนฟ้า)<br>
       Solar and lunar eclipses. At <a href="https://kids-science-3d.vercel.app/sky/th">/sky/th</a> and <a href="https://kids-science-3d.vercel.app/sky/en">/sky/en</a>.</p>
     </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://kids-science-3d.vercel.app/water/en"><img src="docs/water/demo.webp" alt="Scrolling through the water cycle: Drip in the sea, vapour rising to the cloud, rain on the mountains, the river running past the city, and arrows round the whole cycle"></a>
       <p><b><a href="docs/water/README.md">A Drop's Journey</a></b> (การเดินทางของหยดน้ำ)<br>
       The water cycle. At <a href="https://kids-science-3d.vercel.app/water/th">/water/th</a> and <a href="https://kids-science-3d.vercel.app/water/en">/water/en</a>.</p>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/life/en"><img src="docs/life/demo.webp" alt="Scrolling through the garden: a hen by her egg, the chick inside, the chick hatching, the butterfly's leaf, and a tadpole in the pond"></a>
+      <p><b><a href="docs/life/README.md">Round and Round We Grow</a></b> (โตไปเป็นวง)<br>
+      Animal life cycles: the chicken, the butterfly and the frog. At <a href="https://kids-science-3d.vercel.app/life/th">/life/th</a> and <a href="https://kids-science-3d.vercel.app/life/en">/life/en</a>.</p>
     </td>
   </tr>
 </table>
@@ -39,7 +44,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky` and `/water` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water` and `/life` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -63,16 +68,18 @@ src/
     [lang]/            home page: pick a lesson
     sky/[lang]/        eclipse lesson, at /sky/th and /sky/en
     water/[lang]/      water-cycle lesson, at /water/th and /water/en
+    life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
     globals.css        home styles (each lesson has its own globals.css)
   lib/                 home text, the list of lessons, author and site address
   sky/                 eclipse lesson: components and lib
   water/               water-cycle lesson: components and lib
-  proxy.ts             /, /sky and /water to the reader's language
+  life/                animal life-cycle lesson: components and lib
+  proxy.ts             /, /sky, /water and /life to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/         each lesson's link-preview cards (and models)
+  sky/, water/, life/ each lesson's link-preview cards (and models)
 docs/
-  sky/, water/         each lesson's README, demo and screenshots
+  sky/, water/, life/ each lesson's README, demo and screenshots
 ```
 
 ### Adding a lesson

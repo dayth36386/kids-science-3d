@@ -51,7 +51,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   alt=""
                   width={1200}
                   height={630}
-                  sizes="(min-width: 56rem) 34rem, 100vw"
+                  sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw"
                   priority={i === 0}
                 />
                 <span className="lesson-text">
