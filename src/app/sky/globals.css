@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
-/* Laptop screens with little height, where the sticky panels have to tighten up to fit under the header */
-@custom-variant short (@media (min-width: 48rem) and (max-height: 50rem));
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it is
+ * tall the text sits on the left with the subject beside it ("side"); on an upright screen, phone or tablet, the
+ * text sits at the bottom with the subject above it. Going by width alone would put the text beside the subject
+ * on an upright tablet while the camera frames the subject in the middle, behind the text.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the subject */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
 
 /* A night sky that is indigo, never black, and the colours of the three friends plus the blood moon. */
 @theme {
@@ -99,7 +111,7 @@ body {
       transparent 66%
     );
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .reading-band {
       inset: 0 auto 0 0;
       width: min(52rem, 60vw);
@@ -122,6 +134,22 @@ body {
     padding-bottom: 1.25rem;
   }
 
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 7.25; /* ซ่อนแอบบนฟ้า */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 11.45; /* Hide & Seek in the Sky */
+  }
+
   .nav-link {
     color: var(--color-muted);
     transition: color 150ms ease;
@@ -135,11 +163,15 @@ body {
       color-mix(in srgb, var(--color-space) 80%, transparent);
   }
 
+  /*
+   * Mali stacks Thai vowels and tone marks high: in เคี้ยว or ที่ the top mark reaches about 1.45 times the
+   * font size above the line, so every Thai line set in Mali is at least 1.5 apart or it runs into the line above.
+   */
   .display-1 {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(2.6rem, 5.4vw, 4.8rem);
-    line-height: 1.18;
+    line-height: 1.5;
     text-wrap: balance;
   }
   :lang(en) .display-1 {
@@ -151,7 +183,7 @@ body {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(1.9rem, 3.3vw, 3rem);
-    line-height: 1.25;
+    line-height: 1.5;
     text-wrap: balance;
   }
   :lang(en) .display-2 {
@@ -178,8 +210,11 @@ body {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(1.45rem, 2.2vw, 1.9rem);
-    line-height: 1.3;
+    line-height: 1.5;
     color: var(--color-sun);
+  }
+  :lang(en) .step-title {
+    line-height: 1.25;
   }
   .step-body {
     font-size: 1rem;
@@ -188,9 +223,43 @@ body {
   :lang(en) .step-body {
     line-height: 1.55;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .step-body {
       font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    }
+    .display-2 {
+      font-size: 1.5rem;
+    }
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
   }
 
@@ -405,6 +474,55 @@ body {
     color: var(--color-muted);
     width: 30%;
   }
+  /* an upright screen has no band beside the table, so it gets a card of its own over the stage */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .compare {
+      padding: 0.25rem 0.5rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, #1c1752 72%, transparent);
+      border: 1.5px solid
+        color-mix(in srgb, var(--color-muted) 28%, transparent);
+      backdrop-filter: blur(6px);
+    }
+    .compare tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+  }
+  /* a narrow screen has no room for three columns: each question sits above its two answers */
+  @media (max-width: 29.99rem) {
+    .compare,
+    .compare thead,
+    .compare tbody {
+      display: block;
+    }
+    .compare tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .compare th,
+    .compare td {
+      padding-inline: 0.6rem;
+    }
+    .compare thead th:first-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .compare tbody th {
+      grid-column: 1 / -1;
+      width: auto;
+      padding-top: 0.8rem;
+      padding-bottom: 0.1rem;
+      border-bottom: 0;
+    }
+    .compare td {
+      padding-top: 0.1rem;
+      padding-bottom: 0.8rem;
+    }
+  }
 
   /* the playground */
   .play-panel {
@@ -480,6 +598,10 @@ body {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.25rem;
+    line-height: 1.5;
+    min-height: 3em;
+  }
+  :lang(en) .status {
     line-height: 1.4;
     min-height: 2.8em;
   }

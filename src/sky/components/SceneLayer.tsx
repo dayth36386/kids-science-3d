@@ -32,21 +32,25 @@ export default function SceneLayer({
     <>
       <div className="pointer-events-none fixed inset-0 z-0">
         <Scene onReady={onReady} mobile={mobile} mascot={mascot} />
-        <div aria-hidden className="absolute inset-0 overflow-hidden">
-          {LABELS.map(({ id, tone }) => (
-            <div
-              key={id}
-              ref={(el) => {
-                if (el) labelEls.set(id, el);
-                else labelEls.delete(id);
-              }}
-              className={`label label-${tone}`}
-              style={{ visibility: "hidden" }}
-            >
-              {labelText(lang, id)}
-            </div>
-          ))}
-        </div>
+      </div>
+      {/* the labels never cover text (Scene.tsx keeps them clear), so they sit over the wash behind the text */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-[6] overflow-hidden"
+      >
+        {LABELS.map(({ id, tone }) => (
+          <div
+            key={id}
+            ref={(el) => {
+              if (el) labelEls.set(id, el);
+              else labelEls.delete(id);
+            }}
+            className={`label label-${tone}`}
+            style={{ visibility: "hidden" }}
+          >
+            {labelText(lang, id)}
+          </div>
+        ))}
       </div>
       <div
         role="status"

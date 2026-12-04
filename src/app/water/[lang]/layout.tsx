@@ -91,12 +91,12 @@ export default async function RootLayout({
         <ScrollDirector />
         <div className="reading-band" aria-hidden />
 
-        <header className="site-header fixed inset-x-0 top-0 z-20">
+        <header data-keepout className="site-header fixed inset-x-0 top-0 z-20">
           <div className="page-grid">
-            <div className="col-span-full flex items-center justify-between gap-6 py-3.5">
+            <div className="tiny:py-2 col-span-full flex items-center justify-between gap-3 py-3.5 sm:gap-6">
               <a
                 href="#top"
-                className="flex items-center gap-2.5 font-display text-xl text-ink"
+                className="flex min-w-0 items-center gap-2 font-display text-ink sm:gap-2.5"
               >
                 <svg
                   viewBox="0 0 32 32"
@@ -117,11 +117,11 @@ export default async function RootLayout({
                     strokeLinecap="round"
                   />
                 </svg>
-                {t.brand}
+                <span className="brand-name">{t.brand}</span>
               </a>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-5 lg:gap-6">
                 <nav aria-label={t.navLabel} className="hidden md:block">
-                  <ul className="flex items-center gap-5 text-[0.9375rem]">
+                  <ul className="flex items-center gap-4 text-[0.9375rem] lg:gap-5">
                     {t.nav.map((item) => (
                       <li key={item.href}>
                         <a className="nav-link" href={item.href}>

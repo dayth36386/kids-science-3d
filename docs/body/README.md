@@ -79,6 +79,7 @@ Then come the five food groups, a playground where you pick a food and send it d
 - **The gut tube moves like a real one** ([shaders.ts](../../src/body/components/shaders.ts)). Its shader sends squeezing waves along it, swells round Khao, and churns the stomach. It is drawn twice, inside and out, with a clear window round Khao so you can always see it.
 - **What travels is drawn as sparks.** Nutrients leave the small intestine, pass the liver and the heart, and spread to the brain, the arms and the legs. Water is drawn back out of the large intestine, bile and pancreatic juice flow in, and acid bubbles in the stomach.
 - **Scrolling blends between scene keys** ([keys.ts](../../src/body/lib/keys.ts)). Each lesson step names a key: where the camera is, where Khao is, how see-through the skin is, and which labels show.
+- **The words always stay readable** ([stage.ts](../../src/lib/stage.ts)). On a wide screen the text sits beside the child, and on an upright one (a phone or a tablet held upright) it sits below. The camera measures the space left between the header and the text and frames the child in it. Each label sits by its organ, but slides to the nearest clear spot when text, the header or another label is in the way, and fades out if there isn't one.
 - **Kids can tap things.** Khao and the child hop, the heart beats harder, the lungs take a deep breath, the stomach churns, and the brain and liver wobble.
 
 ## Project layout

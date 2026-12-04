@@ -58,6 +58,7 @@ It ends with a playground where you move the Moon yourself, a short quiz, and a 
 - **The view from the ground** is a full-screen shader: sky, corona, diamond ring, Earth's curved shadow on the Moon, and hills with a chedi.
 - **The globe and Moon are painted at load time.** Continents come from Natural Earth via `world-atlas`, and craters and clouds are drawn with noise. There are no image files to download.
 - **Scrolling blends between scene keys** ([keys.ts](../../src/sky/lib/keys.ts)). Each lesson step names a key, and [ScrollDirector](../../src/sky/components/ScrollDirector.tsx) maps scroll position to keys.
+- **The words always stay readable** ([stage.ts](../../src/lib/stage.ts)). On a wide screen the text sits beside the Sun, Earth and Moon, and on an upright one (a phone or a tablet held upright) it sits below. The camera measures the space left between the header and the text and frames the Sun, Earth and Moon in it. Each label sits by what it names, but slides to the nearest clear spot when text, the header or another label is in the way, and fades out if there isn't one.
 
 ## Models from Hyper3D
 

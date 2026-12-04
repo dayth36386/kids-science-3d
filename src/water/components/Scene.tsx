@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type RootState } from "@react-three/fiber";
 import {
   Bloom,
   EffectComposer,
@@ -43,7 +43,22 @@ import {
   TAU,
   WATER_TABLE,
 } from "@/water/lib/island";
-import { blankKey, KEYS, LABEL_IDS, mixKeys, type Key } from "@/water/lib/keys";
+import {
+  centreView,
+  fitLabels,
+  isSide,
+  measureView,
+  pullBackFor,
+  type LabelSpot,
+} from "@/lib/stage";
+import {
+  blankKey,
+  KEYS,
+  LABEL_IDS,
+  mixKeys,
+  type Key,
+  type LabelId,
+} from "@/water/lib/keys";
 import {
   meterStore,
   play,
@@ -267,69 +282,63 @@ const tmp = {
   b: new THREE.Vector3(),
 };
 
-function CameraRig() {
-  useFrame((state) => {
-    const camera = state.camera as THREE.PerspectiveCamera;
-    const aspect = state.size.width / state.size.height;
-    const key = live.key;
-    const pos = tmp.pos.fromArray(key.pos);
-    const look = tmp.look.fromArray(key.look);
-    const portrait = aspect < 1;
+function aim(state: RootState, dt: number) {
+  const camera = state.camera as THREE.PerspectiveCamera;
+  const { width, height } = state.size;
+  const aspect = width / height;
+  const key = live.key;
+  const pos = tmp.pos.fromArray(key.pos);
+  const look = tmp.look.fromArray(key.look);
+  const side = isSide(width, height);
+  measureView(height, side, dt);
 
-    // resting views drift slowly round the island
-    if (key.idle > 0 && !timeline.reducedMotion) {
-      const angle = Math.sin(state.clock.elapsedTime * 0.06) * 0.16 * key.idle;
-      pos.sub(look).applyAxisAngle(tmp.up, angle).add(look);
-    }
+  // resting views drift slowly round the island
+  if (key.idle > 0 && !timeline.reducedMotion) {
+    const angle = Math.sin(state.clock.elapsedTime * 0.06) * 0.16 * key.idle;
+    pos.sub(look).applyAxisAngle(tmp.up, angle).add(look);
+  }
 
-    // tall screens: aim at the subject itself, since there is no text beside it to make room for
-    if (portrait) {
-      const d = tmp.a.fromArray(key.focus).sub(look);
-      pos.add(d);
-      look.add(d);
-    }
+  // upright screens: aim at the subject itself, since there is no text beside it to make room for
+  if (!side) {
+    const d = tmp.a.fromArray(key.focus).sub(look);
+    pos.add(d);
+    look.add(d);
+  }
 
-    // narrow screens: step back so the subject still fits
-    const pullBack = portrait
-      ? 1 + (1 - aspect) * 1.35
-      : 1 + Math.max(0, 1.7 - aspect) * 0.35;
-    pos.sub(look).multiplyScalar(pullBack).add(look);
+  // step back so the island fits the room the text leaves
+  const pullBack = pullBackFor(width, height, side);
+  pos.sub(look).multiplyScalar(pullBack).add(look);
 
-    // wide screens: slide the subject right, clear of the text
-    tmp.right.subVectors(look, pos).cross(tmp.up).normalize();
-    const pan = portrait ? 0 : key.shift * Math.min(1, aspect / 1.6);
+  // wide screens: slide the subject right, clear of the text
+  tmp.right.subVectors(look, pos).cross(tmp.up).normalize();
+  if (side) {
+    const pan = key.shift * Math.min(1, aspect / 1.6);
     pos.addScaledVector(tmp.right, -pan);
     look.addScaledVector(tmp.right, -pan);
+  }
 
-    // tall screens: the text sits in the lower half, so lift the subject into the upper half
-    if (portrait) {
-      const forward = tmp.a.subVectors(look, pos);
-      const halfHeight =
-        forward.length() * Math.tan(THREE.MathUtils.degToRad(key.fov / 2));
-      const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
-      const lift = 0.5 * halfHeight * Math.min(1, (1 - aspect) / 0.5);
-      pos.addScaledVector(camUp, -lift);
-      look.addScaledVector(camUp, -lift);
-    }
+  // on a computer, the view leans a little with the mouse
+  if (pointer.fine && !timeline.reducedMotion) {
+    pointer.sx += (pointer.x - pointer.sx) * 0.06;
+    pointer.sy += (pointer.y - pointer.sy) * 0.06;
+    const forward = tmp.a.subVectors(look, pos);
+    const dist = forward.length();
+    const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
+    pos.addScaledVector(tmp.right, pointer.sx * dist * 0.035);
+    pos.addScaledVector(camUp, pointer.sy * dist * 0.02);
+  }
 
-    // on a computer, the view leans a little with the mouse
-    if (pointer.fine && !timeline.reducedMotion) {
-      pointer.sx += (pointer.x - pointer.sx) * 0.06;
-      pointer.sy += (pointer.y - pointer.sy) * 0.06;
-      const forward = tmp.a.subVectors(look, pos);
-      const dist = forward.length();
-      const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
-      pos.addScaledVector(tmp.right, pointer.sx * dist * 0.035);
-      pos.addScaledVector(camUp, pointer.sy * dist * 0.02);
-    }
+  camera.position.copy(pos);
+  camera.lookAt(look);
+  centreView(camera, width, height);
+  if (Math.abs(camera.fov - key.fov) > 1e-3) {
+    camera.fov = key.fov;
+    camera.updateProjectionMatrix();
+  }
+}
 
-    camera.position.copy(pos);
-    camera.lookAt(look);
-    if (Math.abs(camera.fov - key.fov) > 1e-3) {
-      camera.fov = key.fov;
-      camera.updateProjectionMatrix();
-    }
-  }, -1);
+function CameraRig() {
+  useFrame((state, delta) => aim(state, Math.min(delta, 0.1)), -1);
   return null;
 }
 
@@ -2234,26 +2243,44 @@ const LABEL_AT: Partial<Record<(typeof LABEL_IDS)[number], THREE.Vector3>> = {
   })(),
 };
 const label = { p: new THREE.Vector3() };
+const labelSpots: LabelSpot[] = [];
+/** the drop and its states get first pick of the room, then what happens to the water, then the places */
+const LABELS_FIRST: LabelId[] = [
+  "drop",
+  "ice",
+  "liquid",
+  "gas",
+  "evaporation",
+  "transpiration",
+  "condensation",
+  "precipitation",
+  "runoff",
+  "infiltration",
+  "groundwater",
+];
+const LABEL_ORDER: LabelId[] = [
+  ...LABELS_FIRST,
+  ...LABEL_IDS.filter((id) => !LABELS_FIRST.includes(id)),
+];
 
 /** Puts each label where it belongs this frame: the plain DOM elements sit over the canvas. */
-function LabelDriver() {
-  useFrame((state) => {
-    const k = live.key;
-    const camera = state.camera;
-    const { width, height: h } = state.size;
-    const p = label.p;
-    const drip = dripRef.current;
-    for (const id of LABEL_IDS) {
-      const el = labelEls.get(id);
-      if (!el) continue;
-      const o = k.lab[id];
-      if (o < 0.01) {
-        el.style.visibility = "hidden";
-        continue;
-      }
-      if (id === "drop") p.copy(live.drop).y += 0.4;
-      else if (id === "ice" || id === "liquid" || id === "gas") {
-        if (!drip) continue;
+function placeLabels(
+  camera: THREE.Camera,
+  width: number,
+  height: number,
+  dt: number,
+) {
+  const k = live.key;
+  const p = label.p;
+  const drip = dripRef.current;
+  labelSpots.length = 0;
+  for (const id of LABEL_ORDER) {
+    const el = labelEls.get(id);
+    if (!el) continue;
+    let o = k.lab[id];
+    if (id === "drop") p.copy(live.drop).y += 0.4;
+    else if (id === "ice" || id === "liquid" || id === "gas") {
+      if (drip) {
         p.set(
           id === "ice" ? -2.3 : id === "gas" ? 2.4 : 0,
           // the middle one sits lower so the three never collide on a narrow screen
@@ -2261,20 +2288,28 @@ function LabelDriver() {
           0,
         );
         drip.localToWorld(p);
-      } else p.copy(LABEL_AT[id]!);
-      const v = p.project(camera);
-      if (v.z > 1) {
-        el.style.visibility = "hidden";
-        continue;
-      }
-      el.style.visibility = "visible";
-      el.style.opacity = o.toFixed(3);
-      // keep the whole label on screen
-      const half = el.offsetWidth / 2 + 8;
-      const x = Math.min(Math.max(((v.x + 1) / 2) * width, half), width - half);
-      el.style.transform = `translate3d(${x}px, ${((1 - v.y) / 2) * h}px, 0) translate(-50%, -50%)`;
-    }
-  });
+      } else o = 0;
+    } else p.copy(LABEL_AT[id]!);
+    const v = p.project(camera);
+    labelSpots.push({
+      el,
+      x: ((v.x + 1) / 2) * width,
+      y: ((1 - v.y) / 2) * height,
+      opacity: v.z > 1 ? 0 : o,
+    });
+  }
+  fitLabels(labelSpots, width, height, dt);
+}
+
+function LabelDriver() {
+  useFrame((state, delta) =>
+    placeLabels(
+      state.camera,
+      state.size.width,
+      state.size.height,
+      Math.min(delta, 0.1),
+    ),
+  );
   return null;
 }
 

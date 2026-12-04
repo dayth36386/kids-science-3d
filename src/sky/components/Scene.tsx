@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type RootState } from "@react-three/fiber";
 import { Stars, useGLTF } from "@react-three/drei";
 import {
   Bloom,
@@ -23,6 +23,14 @@ import {
   SUN_LIGHT_R,
   THAILAND,
 } from "@/sky/lib/space";
+import {
+  centreView,
+  fitLabels,
+  isSide,
+  measureView,
+  pullBackFor,
+  type LabelSpot,
+} from "@/lib/stage";
 import { play, timeline } from "@/sky/lib/timeline";
 import {
   atmosphereMaterial,
@@ -136,52 +144,46 @@ const tmp = {
   size: new THREE.Vector2(),
 };
 
-function CameraRig() {
-  useFrame((state) => {
-    const camera = state.camera as THREE.PerspectiveCamera;
-    const aspect = state.size.width / state.size.height;
-    const key = live.key;
-    const pos = tmp.pos.fromArray(key.pos);
-    const look = tmp.look.fromArray(key.look);
-    const portrait = aspect < 1;
+function aim(state: RootState, dt: number) {
+  const camera = state.camera as THREE.PerspectiveCamera;
+  const { width, height } = state.size;
+  const aspect = width / height;
+  const key = live.key;
+  const pos = tmp.pos.fromArray(key.pos);
+  const look = tmp.look.fromArray(key.look);
+  const side = isSide(width, height);
+  measureView(height, side, dt);
 
-    // tall screens: aim at the subject itself, since there is no text beside it to make room for
-    if (portrait) {
-      const d = tmp.a.fromArray(key.focus).sub(look);
-      pos.add(d);
-      look.add(d);
-    }
+  // upright screens: aim at the subject itself, since there is no text beside it to make room for
+  if (!side) {
+    const d = tmp.a.fromArray(key.focus).sub(look);
+    pos.add(d);
+    look.add(d);
+  }
 
-    // narrow screens: step back so the subject still fits
-    const pullBack = portrait
-      ? 1 + (1 - aspect) * 1.45
-      : 1 + Math.max(0, 1.7 - aspect) * 0.35;
-    pos.sub(look).multiplyScalar(pullBack).add(look);
+  // step back so the subject fits the room the text leaves
+  const pullBack = pullBackFor(width, height, side);
+  pos.sub(look).multiplyScalar(pullBack).add(look);
 
-    // wide screens: slide the subject right, clear of the text
+  // wide screens: slide the subject right, clear of the text
+  if (side) {
     tmp.right.subVectors(look, pos).cross(tmp.up).normalize();
-    const pan = portrait ? 0 : key.shift * Math.min(1, aspect / 1.6);
+    const pan = key.shift * Math.min(1, aspect / 1.6);
     pos.addScaledVector(tmp.right, -pan);
     look.addScaledVector(tmp.right, -pan);
+  }
 
-    // tall screens: the text sits in the lower half, so lift the subject into the upper half
-    if (portrait) {
-      const forward = tmp.a.subVectors(look, pos);
-      const halfHeight =
-        forward.length() * Math.tan(THREE.MathUtils.degToRad(key.fov / 2));
-      const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
-      const lift = 0.5 * halfHeight * Math.min(1, (1 - aspect) / 0.5);
-      pos.addScaledVector(camUp, -lift);
-      look.addScaledVector(camUp, -lift);
-    }
+  camera.position.copy(pos);
+  camera.lookAt(look);
+  centreView(camera, width, height);
+  if (Math.abs(camera.fov - key.fov) > 1e-3) {
+    camera.fov = key.fov;
+    camera.updateProjectionMatrix();
+  }
+}
 
-    camera.position.copy(pos);
-    camera.lookAt(look);
-    if (Math.abs(camera.fov - key.fov) > 1e-3) {
-      camera.fov = key.fov;
-      camera.updateProjectionMatrix();
-    }
-  }, -1);
+function CameraRig() {
+  useFrame((state, delta) => aim(state, Math.min(delta, 0.1)), -1);
   return null;
 }
 
@@ -547,58 +549,82 @@ const label = {
   n: new THREE.Vector3(),
   up: new THREE.Vector3(0, 1, 0),
 };
+const spots: LabelSpot[] = [];
 
-/** Puts each label where it belongs this frame: the plain DOM elements sit over the canvas. */
-function LabelDriver() {
-  useFrame((state) => {
-    const k = live.key;
-    const camera = state.camera;
-    const { width, height } = state.size;
-    const sky = 1 - Math.max(k.solarSky, k.lunarSky);
-    // the words for the shadow sit on the Moon's shadow on Earth, or alongside Earth's own shadow
-    const onMoonShadow = k.moonUmbra >= k.earthUmbra;
-    const { p, n } = label;
-
-    const place = (id: LabelId, opacity: number, facing = 1) => {
-      const el = labelEls.get(id);
-      if (!el) return;
-      const o = opacity * sky * facing;
-      const v = p.project(camera);
-      const hidden = o < 0.01 || v.z > 1;
-      el.style.visibility = hidden ? "hidden" : "visible";
-      if (hidden) return;
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = `translate3d(${((v.x + 1) / 2) * width}px, ${((1 - v.y) / 2) * height}px, 0) translate(-50%, -50%)`;
-    };
-
-    p.set(SUN[0] + SUN_DRAWN_R + 1.1, 1.3, 0);
-    place("sun", k.names);
-    p.set(0, -1.45, 0);
-    place("earth", k.names);
-    p.copy(live.moon).y -= 0.62;
-    place("moon", k.names);
-
-    // Thailand turns with Earth; hide its name once it rolls round to the far side
-    p.copy(THAI_LOCAL).applyAxisAngle(label.up, live.spin);
-    n.copy(p).normalize();
-    const toCam = tmp.a.subVectors(camera.position, p).normalize();
-    place("thai", k.thai, THREE.MathUtils.smoothstep(n.dot(toCam), 0.05, 0.3));
-
-    if (onMoonShadow) {
-      shadowSpot(p)
-        .add(tmp.b.set(0, -0.36, 0))
-        .normalize()
-        .multiplyScalar(1.05);
-    } else p.set(2.1, -0.15, 0);
-    place("umbra", k.umbraLabel);
-    if (onMoonShadow) {
-      shadowSpot(p)
-        .add(tmp.b.set(0, 0.66, 0))
-        .normalize()
-        .multiplyScalar(1.05);
-    } else p.set(3.6, 1.5, 0);
-    place("penumbra", k.penLabel);
+/** Puts a label on the point `label.p` this frame, as much as `opacity` says. */
+function spot(
+  id: LabelId,
+  camera: THREE.Camera,
+  width: number,
+  height: number,
+  opacity: number,
+) {
+  const el = labelEls.get(id);
+  if (!el) return;
+  const v = label.p.project(camera);
+  spots.push({
+    el,
+    x: ((v.x + 1) / 2) * width,
+    y: ((1 - v.y) / 2) * height,
+    opacity: v.z > 1 ? 0 : opacity,
   });
+}
+
+/** Puts each label where it belongs this frame, the shadows' names first: the plain DOM elements sit over the canvas. */
+function placeLabels(
+  camera: THREE.Camera,
+  width: number,
+  height: number,
+  dt: number,
+) {
+  const k = live.key;
+  const sky = 1 - Math.max(k.solarSky, k.lunarSky);
+  // the words for the shadow sit on the Moon's shadow on Earth, or alongside Earth's own shadow
+  const onMoonShadow = k.moonUmbra >= k.earthUmbra;
+  const { p, n } = label;
+  spots.length = 0;
+
+  if (onMoonShadow) {
+    shadowSpot(p)
+      .add(tmp.b.set(0, -0.36, 0))
+      .normalize()
+      .multiplyScalar(1.05);
+  } else p.set(2.1, -0.15, 0);
+  spot("umbra", camera, width, height, k.umbraLabel * sky);
+  if (onMoonShadow) {
+    shadowSpot(p)
+      .add(tmp.b.set(0, 0.66, 0))
+      .normalize()
+      .multiplyScalar(1.05);
+  } else p.set(3.6, 1.5, 0);
+  spot("penumbra", camera, width, height, k.penLabel * sky);
+
+  // Thailand turns with Earth; hide its name once it rolls round to the far side
+  p.copy(THAI_LOCAL).applyAxisAngle(label.up, live.spin);
+  n.copy(p).normalize();
+  const toCam = tmp.a.subVectors(camera.position, p).normalize();
+  const facing = THREE.MathUtils.smoothstep(n.dot(toCam), 0.05, 0.3);
+  spot("thai", camera, width, height, k.thai * sky * facing);
+
+  p.copy(live.moon).y -= 0.62;
+  spot("moon", camera, width, height, k.names * sky);
+  p.set(0, -1.45, 0);
+  spot("earth", camera, width, height, k.names * sky);
+  p.set(SUN[0] + SUN_DRAWN_R + 1.1, 1.3, 0);
+  spot("sun", camera, width, height, k.names * sky);
+
+  fitLabels(spots, width, height, dt);
+}
+
+function LabelDriver() {
+  useFrame((state, delta) =>
+    placeLabels(
+      state.camera,
+      state.size.width,
+      state.size.height,
+      Math.min(delta, 0.1),
+    ),
+  );
   return null;
 }
 

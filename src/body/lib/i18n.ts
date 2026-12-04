@@ -12,7 +12,7 @@ const th = {
   brand: "การเดินทางของข้าวหนึ่งคำ",
   title: "การเดินทางของข้าวหนึ่งคำ: ร่างกายและระบบย่อยอาหารสำหรับเด็ก",
   description:
-    "ตามน้องข้าวเข้าไปในร่างกาย 3 มิติ ตั้งแต่ปาก หลอดอาหาร กระเพาะอาหาร ลำไส้เล็ก จนถึงลำไส้ใหญ่ ดูว่าอวัยวะแต่ละส่วนทำอะไร สารอาหารไปไหน และทำไมต้องกินให้ครบ 5 หมู่ แล้วมาทายกัน",
+    "ตามน้องข้าวเข้าไปในร่างกาย 3\u00a0มิติ ตั้งแต่ปาก หลอดอาหาร กระเพาะอาหาร ลำไส้เล็ก จนถึงลำไส้ใหญ่ ดูว่าอวัยวะแต่ละส่วนทำอะไร สารอาหารไปไหน และทำไมต้องกินให้ครบ 5\u00a0หมู่ แล้วมาทายกัน",
   /** headline lines, each split into phrases that must not break apart */
   heroLines: [["ตามข้าวหนึ่งคำ"], ["เข้าไปในตัวเรา"]],
   heroBody:
@@ -29,7 +29,7 @@ const th = {
     { href: "#mouth", label: "ในปาก" },
     { href: "#stomach", label: "กระเพาะ" },
     { href: "#small", label: "ลำไส้" },
-    { href: "#foods", label: "อาหาร 5 หมู่" },
+    { href: "#foods", label: "อาหาร 5\u00a0หมู่" },
     { href: "#play", label: "ลองเล่น" },
   ],
   otherLang: "EN",
@@ -55,7 +55,7 @@ const th = {
     auto: "ให้เดินทางเอง",
     stop: "หยุด",
     here: "อยู่ที่นี่ราว",
-    total: "ทั้งหมดใช้เวลาราว 1 ถึง 3 วัน",
+    total: "ทั้งหมดใช้เวลาราว 1\u00a0ถึง 3\u00a0วัน",
   },
   quiz: {
     correct: "ถูกต้อง!",
@@ -117,7 +117,7 @@ const en: typeof th = {
     auto: "Let it travel",
     stop: "Stop",
     here: "Stays here about",
-    total: "The whole trip takes about 1 to 3 days",
+    total: "The whole trip takes about 1 to 3\u00a0days",
   },
   quiz: {
     correct: "Right!",

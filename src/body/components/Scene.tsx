@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type RootState } from "@react-three/fiber";
 import {
   Bloom,
   EffectComposer,
@@ -40,6 +40,14 @@ import {
   where,
 } from "@/body/lib/anatomy";
 import { MENU } from "@/body/lib/content";
+import {
+  centreView,
+  fitLabels,
+  isSide,
+  measureView,
+  pullBackFor,
+  type LabelSpot,
+} from "@/lib/stage";
 import {
   blankKey,
   KEYS,
@@ -297,79 +305,73 @@ const tmp = {
   b: new THREE.Vector3(),
 };
 
-function CameraRig() {
-  useFrame((state) => {
-    const camera = state.camera as THREE.PerspectiveCamera;
-    const aspect = state.size.width / state.size.height;
-    const key = live.key;
-    const pos = tmp.pos.fromArray(key.pos);
-    const look = tmp.look.fromArray(key.look);
-    const portrait = aspect < 1;
+function aim(state: RootState, dt: number) {
+  const camera = state.camera as THREE.PerspectiveCamera;
+  const { width, height } = state.size;
+  const aspect = width / height;
+  const key = live.key;
+  const pos = tmp.pos.fromArray(key.pos);
+  const look = tmp.look.fromArray(key.look);
+  const side = isSide(width, height);
+  measureView(height, side, dt);
 
-    // close-ups ride along with Khao between steps
-    if (key.follow > 0.001) {
-      const d = tmp.a
-        .copy(live.khao)
-        .sub(look)
-        .multiplyScalar(key.follow * clamp01(live.vis * 2));
-      pos.add(d);
-      look.add(d);
-    }
+  // close-ups ride along with Khao between steps
+  if (key.follow > 0.001) {
+    const d = tmp.a
+      .copy(live.khao)
+      .sub(look)
+      .multiplyScalar(key.follow * clamp01(live.vis * 2));
+    pos.add(d);
+    look.add(d);
+  }
 
-    // resting views drift slowly round the child
-    if (key.idle > 0 && !timeline.reducedMotion) {
-      const angle = Math.sin(state.clock.elapsedTime * 0.07) * 0.2 * key.idle;
-      pos.sub(look).applyAxisAngle(tmp.up, angle).add(look);
-    }
+  // resting views drift slowly round the child
+  if (key.idle > 0 && !timeline.reducedMotion) {
+    const angle = Math.sin(state.clock.elapsedTime * 0.07) * 0.2 * key.idle;
+    pos.sub(look).applyAxisAngle(tmp.up, angle).add(look);
+  }
 
-    // tall screens: aim at the subject itself, since there is no text beside it to make room for
-    if (portrait) {
-      const d = tmp.a.fromArray(key.focus).sub(tmp.b.fromArray(key.look));
-      pos.add(d);
-      look.add(d);
-    }
+  // upright screens: aim at the subject itself, since there is no text beside it to make room for
+  if (!side) {
+    const d = tmp.a.fromArray(key.focus).sub(tmp.b.fromArray(key.look));
+    pos.add(d);
+    look.add(d);
+  }
 
-    // narrow screens: step back so the subject still fits
-    const pullBack = portrait
-      ? 1 + (1 - aspect) * 1.35
-      : 1 + Math.max(0, 1.7 - aspect) * 0.35;
-    pos.sub(look).multiplyScalar(pullBack).add(look);
+  // step back so the child fits the room the text leaves
+  const pullBack = pullBackFor(width, height, side);
+  pos.sub(look).multiplyScalar(pullBack).add(look);
 
-    // wide screens: slide the subject right, clear of the text
-    tmp.right.subVectors(look, pos).cross(tmp.up).normalize();
-    const pan = portrait ? 0 : key.shift * Math.min(1, aspect / 1.6);
+  // wide screens: slide the subject right, clear of the text
+  tmp.right.subVectors(look, pos).cross(tmp.up).normalize();
+  if (side) {
+    const pan = key.shift * Math.min(1, aspect / 1.6);
     pos.addScaledVector(tmp.right, -pan);
     look.addScaledVector(tmp.right, -pan);
+  }
 
-    // tall screens: the text sits in the lower half, so lift the subject into the upper half
-    if (portrait) {
-      const forward = tmp.a.subVectors(look, pos);
-      const halfHeight =
-        forward.length() * Math.tan(THREE.MathUtils.degToRad(key.fov / 2));
-      const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
-      const lift = 0.5 * halfHeight * Math.min(1, (1 - aspect) / 0.5);
-      pos.addScaledVector(camUp, -lift);
-      look.addScaledVector(camUp, -lift);
-    }
+  // on a computer, the view leans a little with the mouse
+  if (pointer.fine && !timeline.reducedMotion) {
+    pointer.sx += (pointer.x - pointer.sx) * 0.06;
+    pointer.sy += (pointer.y - pointer.sy) * 0.06;
+    const forward = tmp.a.subVectors(look, pos);
+    const dist = forward.length();
+    const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
+    pos.addScaledVector(tmp.right, pointer.sx * dist * 0.03);
+    pos.addScaledVector(camUp, pointer.sy * dist * 0.02);
+  }
 
-    // on a computer, the view leans a little with the mouse
-    if (pointer.fine && !timeline.reducedMotion) {
-      pointer.sx += (pointer.x - pointer.sx) * 0.06;
-      pointer.sy += (pointer.y - pointer.sy) * 0.06;
-      const forward = tmp.a.subVectors(look, pos);
-      const dist = forward.length();
-      const camUp = tmp.b.crossVectors(tmp.right, forward).normalize();
-      pos.addScaledVector(tmp.right, pointer.sx * dist * 0.03);
-      pos.addScaledVector(camUp, pointer.sy * dist * 0.02);
-    }
+  camera.position.copy(pos);
+  camera.lookAt(look);
+  centreView(camera, width, height);
+  if (Math.abs(camera.fov - key.fov) > 1e-3) {
+    camera.fov = key.fov;
+    camera.updateProjectionMatrix();
+  }
+}
 
-    camera.position.copy(pos);
-    camera.lookAt(look);
-    if (Math.abs(camera.fov - key.fov) > 1e-3) {
-      camera.fov = key.fov;
-      camera.updateProjectionMatrix();
-    }
-  }, -1);
+function CameraRig() {
+  useFrame((state, delta) => aim(state, Math.min(delta, 0.1)), -1);
   return null;
 }
 
@@ -1358,42 +1360,54 @@ const LABEL_AT: Partial<Record<LabelId, THREE.Vector3>> = {
   smallIn: new THREE.Vector3(0.05, 1.47, 0.14),
   largeIn: new THREE.Vector3(-0.38, 1.55, 0.12),
 };
-const label = { p: new THREE.Vector3() };
+/** Khao's own labels claim their spot first; the organs fit round them. */
+const LABEL_ORDER: LabelId[] = [
+  "khao",
+  "nutrients",
+  ...LABEL_IDS.filter((id) => id !== "khao" && id !== "nutrients"),
+];
+const spots: LabelSpot[] = [];
+const labelP = new THREE.Vector3();
 
-/** Puts each label where it belongs this frame: the plain DOM elements sit over the canvas. */
+/** Where each label's point lands on the screen this frame, and how much the key wants it shown. */
+function placeLabels(
+  camera: THREE.Camera,
+  width: number,
+  height: number,
+  dt: number,
+) {
+  const k = live.key;
+  spots.length = 0;
+  for (const id of LABEL_ORDER) {
+    const el = labelEls.get(id);
+    if (!el) continue;
+    let o = k.lab[id];
+    if (id === "khao" || id === "nutrients") o *= live.vis;
+    if (id === "khao") labelP.copy(live.khao).y += live.khaoR + 0.08;
+    else if (id === "nutrients")
+      labelP.copy(live.khao).add(tmp.b.set(0.03, 0.12, 0.05));
+    else labelP.copy(LABEL_AT[id]!);
+    labelP.y += live.hop;
+    const v = labelP.project(camera);
+    spots.push({
+      el,
+      x: ((v.x + 1) / 2) * width,
+      y: ((1 - v.y) / 2) * height,
+      opacity: v.z > 1 ? 0 : o,
+    });
+  }
+  fitLabels(spots, width, height, dt);
+}
+
 function LabelDriver() {
-  useFrame((state) => {
-    const k = live.key;
-    const camera = state.camera;
-    const { width, height: h } = state.size;
-    const p = label.p;
-    for (const id of LABEL_IDS) {
-      const el = labelEls.get(id);
-      if (!el) continue;
-      let o = k.lab[id];
-      if (id === "khao" || id === "nutrients") o *= live.vis;
-      if (o < 0.01) {
-        el.style.visibility = "hidden";
-        continue;
-      }
-      if (id === "khao") p.copy(live.khao).y += live.khaoR + 0.08;
-      else if (id === "nutrients")
-        p.copy(live.khao).add(tmp.b.set(0.03, 0.12, 0.05));
-      else p.copy(LABEL_AT[id]!);
-      p.y += live.hop;
-      const v = p.project(camera);
-      if (v.z > 1) {
-        el.style.visibility = "hidden";
-        continue;
-      }
-      el.style.visibility = "visible";
-      el.style.opacity = o.toFixed(3);
-      // keep the whole label on screen
-      const half = el.offsetWidth / 2 + 8;
-      const x = Math.min(Math.max(((v.x + 1) / 2) * width, half), width - half);
-      el.style.transform = `translate3d(${x}px, ${((1 - v.y) / 2) * h}px, 0) translate(-50%, -50%)`;
-    }
-  });
+  useFrame((state, delta) =>
+    placeLabels(
+      state.camera,
+      state.size.width,
+      state.size.height,
+      Math.min(delta, 0.1),
+    ),
+  );
   return null;
 }
 

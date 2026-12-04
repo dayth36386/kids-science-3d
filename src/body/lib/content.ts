@@ -49,8 +49,8 @@ export const LESSONS: Section[] = [
       },
     ],
     fact: {
-      th: "ร่างกายเรามีอวัยวะมากกว่า 70 อย่าง และพวกมันทำงานกันตลอด แม้ตอนเรานอนหลับ",
-      en: "Your body has more than 70 organs, and they keep working even while you sleep.",
+      th: "ร่างกายเรามีอวัยวะมากกว่า 70\u00a0อย่าง และพวกมันทำงานกันตลอด แม้ตอนเรานอนหลับ",
+      en: "Your body has more than 70\u00a0organs, and they keep working even while you sleep.",
     },
     note: {
       th: "อวัยวะในภาพวาดให้ดูง่าย ขนาดและตำแหน่งจริงต่างจากนี้เล็กน้อย",
@@ -91,8 +91,8 @@ export const LESSONS: Section[] = [
       },
     ],
     fact: {
-      th: "เด็กมีฟันน้ำนม 20 ซี่ พอโตขึ้นจะมีฟันแท้ขึ้นมาแทน จนผู้ใหญ่มีฟันถึง 32 ซี่",
-      en: "Children have 20 baby teeth. Adult teeth grow in to replace them, and grown-ups end up with 32.",
+      th: "เด็กมีฟันน้ำนม 20\u00a0ซี่ พอโตขึ้นจะมีฟันแท้ขึ้นมาแทน จนผู้ใหญ่มีฟันถึง 32\u00a0ซี่",
+      en: "Children have 20\u00a0baby teeth. Adult teeth grow in to replace them, and grown-ups end up with 32.",
     },
   },
   {
@@ -230,9 +230,9 @@ export const LESSONS: Section[] = [
 
 /** The five food groups, as Thai schools teach them. */
 export const FOODS = {
-  title: { th: "อาหารหลัก 5 หมู่", en: "The five food groups" },
+  title: { th: "อาหารหลัก 5\u00a0หมู่", en: "The five food groups" },
   intro: {
-    th: "ร่างกายต้องการสารอาหารหลายอย่าง เราจึงต้องกินให้ครบทั้ง 5 หมู่ทุกวัน",
+    th: "ร่างกายต้องการสารอาหารหลายอย่าง เราจึงต้องกินให้ครบทั้ง 5\u00a0หมู่ทุกวัน",
     en: "Your body needs many kinds of nutrients, so eat from all five groups every day.",
   },
   groups: [
@@ -353,7 +353,7 @@ export const STOPS: { from: number; name: Text; what: Text; time: Text }[] = [
       th: "ฟันบดเคี้ยว น้ำลายทำให้อาหารนุ่มและเริ่มย่อยแป้ง",
       en: "Teeth chew it up, and saliva softens it and starts on the starch",
     },
-    time: { th: "1 นาที", en: "a minute" },
+    time: { th: "1\u00a0นาที", en: "a minute" },
   },
   {
     from: 1.15,
@@ -371,7 +371,7 @@ export const STOPS: { from: number; name: Text; what: Text; time: Text }[] = [
       th: "บีบคลุกกับน้ำย่อยและกรด จนเละเป็นของเหลวข้นๆ",
       en: "Churned with juices and acid into a thick soup",
     },
-    time: { th: "2 ถึง 4 ชั่วโมง", en: "2 to 4 hours" },
+    time: { th: "2\u00a0ถึง 4\u00a0ชั่วโมง", en: "2 to 4\u00a0hours" },
   },
   {
     from: 3,
@@ -380,7 +380,7 @@ export const STOPS: { from: number; name: Text; what: Text; time: Text }[] = [
       th: "ย่อยจนเล็กมาก แล้วสารอาหารก็ซึมเข้าเลือด",
       en: "Broken down tiny, and the nutrients soak into the blood",
     },
-    time: { th: "3 ถึง 5 ชั่วโมง", en: "3 to 5 hours" },
+    time: { th: "3\u00a0ถึง 5\u00a0ชั่วโมง", en: "3 to 5\u00a0hours" },
   },
   {
     from: 4,
@@ -389,7 +389,7 @@ export const STOPS: { from: number; name: Text; what: Text; time: Text }[] = [
       th: "ดูดน้ำกลับเข้าร่างกาย เหลือแต่กากอาหาร",
       en: "Water is taken back, and only the leftovers remain",
     },
-    time: { th: "1 ถึง 2 วัน", en: "1 to 2 days" },
+    time: { th: "1\u00a0ถึง 2\u00a0วัน", en: "1 to 2\u00a0days" },
   },
   {
     from: 5.5,
@@ -508,7 +508,7 @@ export const QUIZ: Question[] = [
 export const FINALE = {
   title: { th: "กินดี เคี้ยวช้าๆ", en: "Eat well, chew slowly" },
   body: {
-    th: "ข้าวทุกคำเดินทางไกลเพื่อให้เรามีแรงเล่นและโตขึ้น กินให้ครบ 5 หมู่ เคี้ยวให้ละเอียด ดื่มน้ำสะอาด แล้วออกไปวิ่งเล่นกัน",
+    th: "ข้าวทุกคำเดินทางไกลเพื่อให้เรามีแรงเล่นและโตขึ้น กินให้ครบ 5\u00a0หมู่ เคี้ยวให้ละเอียด ดื่มน้ำสะอาด แล้วออกไปวิ่งเล่นกัน",
     en: "Every bite makes a long journey to give you the energy to play and grow. Eat from all five groups, chew well, drink clean water, then go out and play.",
   },
 };

@@ -18,7 +18,7 @@ function StepSection({ index, lang }: { index: number; lang: Lang }) {
       className="relative"
       style={{ height: `${n * 75 + 100}svh` }}
     >
-      <div className="short:pt-20 short:pb-4 sticky top-0 flex h-svh items-end pb-[5vh] md:items-center-safe md:py-20">
+      <div className="side:items-center-safe side:py-20 short:pt-20 short:pb-4 tiny:pt-14 tiny:pb-2 sticky top-0 flex h-svh items-end-safe pt-20 pb-[5vh]">
         <div className="page-grid">
           <StepPanel index={index} lang={lang} />
         </div>
@@ -36,10 +36,13 @@ export default async function Home({ params }: PageProps<"/life/[lang]">) {
     <main id="top" className="relative z-10">
       <section
         data-key="hero"
-        className="flex min-h-svh items-end pb-[10vh] md:items-center md:pb-0"
+        className="side:items-center side:pb-0 tiny:pt-14 tiny:pb-4 flex min-h-svh items-end pt-20 pb-[6vh]"
       >
         <div className="page-grid">
-          <div className="reading col-span-full md:col-span-7 lg:col-span-6">
+          <div
+            data-keepout
+            className="reading side:col-span-7 side-lg:col-span-6 col-span-full"
+          >
             <h1 className="display-1">
               {t.heroLines.map((line) => (
                 <span key={line.join()} className="block">
@@ -66,10 +69,13 @@ export default async function Home({ params }: PageProps<"/life/[lang]">) {
         id="play"
         data-key="playChicken"
         aria-labelledby="play-title"
-        className="flex min-h-svh items-end pt-24 pb-[5vh] md:items-center md:pb-16"
+        className="side:items-center side:pb-16 flex min-h-svh items-end pt-24 pb-[5vh]"
       >
         <div className="page-grid">
-          <div className="reading col-span-full md:col-span-6 lg:col-span-5">
+          <div
+            data-keepout
+            className="reading side:col-span-6 side-lg:col-span-5 col-span-full"
+          >
             <h2 id="play-title" className="display-2">
               {PLAY.title[lang]}
             </h2>
@@ -83,10 +89,13 @@ export default async function Home({ params }: PageProps<"/life/[lang]">) {
         id="order"
         data-key="order"
         aria-labelledby="order-title"
-        className="flex min-h-svh items-end pt-24 pb-[5vh] md:items-center md:pb-16"
+        className="side:items-center side:pb-16 flex min-h-svh items-end pt-24 pb-[5vh]"
       >
         <div className="page-grid">
-          <div className="reading col-span-full md:col-span-7 lg:col-span-6">
+          <div
+            data-keepout
+            className="reading side:col-span-7 side-lg:col-span-6 col-span-full"
+          >
             <h2 id="order-title" className="display-2">
               {ORDER.title[lang]}
             </h2>
@@ -103,7 +112,10 @@ export default async function Home({ params }: PageProps<"/life/[lang]">) {
         className="flex min-h-svh items-center pt-24 pb-16"
       >
         <div className="page-grid">
-          <div className="reading col-span-full md:col-span-8 lg:col-span-7">
+          <div
+            data-keepout
+            className="reading side:col-span-8 side-lg:col-span-7 col-span-full"
+          >
             <h2 id="quiz-title" className="display-2">
               {QUIZ_TITLE.title[lang]}
             </h2>
@@ -117,10 +129,13 @@ export default async function Home({ params }: PageProps<"/life/[lang]">) {
         id="finale"
         data-key="finale"
         aria-labelledby="finale-title"
-        className="flex min-h-svh items-end pt-24 pb-[10vh] md:items-center md:pb-0"
+        className="side:items-center side:pb-0 flex min-h-svh items-end pt-24 pb-[10vh]"
       >
         <div className="page-grid">
-          <div className="reading col-span-full md:col-span-6 lg:col-span-5">
+          <div
+            data-keepout
+            className="reading side:col-span-6 side-lg:col-span-5 col-span-full"
+          >
             <h2 id="finale-title" className="display-1">
               {FINALE.title[lang]}
             </h2>

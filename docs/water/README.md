@@ -69,6 +69,7 @@ Then comes a picture of all Earth's water as 100 drops, a playground where you s
 - **The sea is see-through at the cut.** The sea surface, the glass side and the seabed share a height map, so you see coral and fish under the waves. The soil, rock and the glinting groundwater layer are drawn on the cut face by a shader ([shaders.ts](../../src/water/components/shaders.ts)).
 - **Streams find their own way down.** Little streams start on the slopes and walk downhill until they reach the river or the sea.
 - **Scrolling blends between scene keys** ([keys.ts](../../src/water/lib/keys.ts)). Each lesson step names a key: camera, where Drip is, how hot the Sun is, how grown and grey the cloud is, rain, runoff and so on. [ScrollDirector](../../src/water/components/ScrollDirector.tsx) maps scroll position to keys.
+- **The words always stay readable** ([stage.ts](../../src/lib/stage.ts)). On a wide screen the text sits beside the island, and on an upright one (a phone or a tablet held upright) it sits below. The camera measures the space left between the header and the text and frames the island in it. Each label sits by what it names, but slides to the nearest clear spot when text, the header or another label is in the way, and fades out if there isn't one.
 - **The playground runs a tiny weather model**: heat lifts water into the cloud, a full cloud rains until it is light again, and the river swells while it rains.
 
 ## Project layout

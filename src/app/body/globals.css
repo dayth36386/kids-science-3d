@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
-/* Laptop screens with little height, where the sticky panels have to tighten up to fit under the header */
-@custom-variant short (@media (min-width: 48rem) and (max-height: 50rem));
+/*
+ * Two layouts, picked the same way the camera picks its framing (Scene.tsx): on a screen wider than it is tall
+ * the text sits on the left with the child beside it ("side"); on an upright screen, phone or tablet, the
+ * text sits at the bottom with the child above it. Going by width alone would put the text beside the child
+ * on an upright tablet while the camera frames the child in the middle, behind the text.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the child */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
 
 /* A picture-book body: lilac mist, deep plum for words, raspberry for what matters now, gut pink, rice white. */
 @theme {
@@ -101,7 +113,7 @@ body {
       transparent 64%
     );
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .reading-band {
       inset: 0 auto 0 0;
       width: min(52rem, 58vw);
@@ -124,6 +136,22 @@ body {
     padding-bottom: 1.25rem;
   }
 
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 12.75; /* การเดินทางของข้าวหนึ่งคำ */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 9.55; /* One Bite's Journey */
+  }
+
   .nav-link {
     color: var(--color-muted);
     transition: color 150ms ease;
@@ -136,30 +164,43 @@ body {
     text-shadow: 0 0 14px color-mix(in srgb, var(--color-mist) 90%, transparent);
   }
 
+  /*
+   * Mali stacks Thai vowels and tone marks high: in เคี้ยว or ที่ the top mark reaches 1.43 times the font
+   * size above the line, so every Thai line set in Mali is at least 1.5 apart or it runs into the line above.
+   */
   .display-1 {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(2.7rem, 5.6vw, 5rem);
-    line-height: 1.16;
+    line-height: 1.5;
     text-wrap: balance;
   }
   :lang(en) .display-1 {
-    line-height: 1.02;
+    line-height: 1.04;
   }
 
   .display-2 {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(2rem, 3.4vw, 3.1rem);
-    line-height: 1.22;
+    line-height: 1.5;
     text-wrap: balance;
   }
   :lang(en) .display-2 {
-    line-height: 1.06;
+    line-height: 1.08;
   }
 
-  /* on a phone, a tall block of text gets its own card so the body behind it doesn't get in the way */
-  @media (max-width: 767px) {
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    }
+    .display-2 {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* upright screens: a tall block of text gets its own card so the body behind it doesn't get in the way */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .phone-card {
       padding: 1.1rem 1.15rem 1rem;
       border-radius: 1.5rem;
@@ -192,8 +233,11 @@ body {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: clamp(1.5rem, 2.3vw, 2rem);
-    line-height: 1.3;
+    line-height: 1.5;
     color: var(--color-deep);
+  }
+  :lang(en) .step-title {
+    line-height: 1.25;
   }
   .step-body {
     font-size: 1rem;
@@ -202,9 +246,37 @@ body {
   :lang(en) .step-body {
     line-height: 1.55;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .step-body {
       font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
   }
 
@@ -418,7 +490,10 @@ body {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.125rem;
-    line-height: 1.4;
+    line-height: 1.5;
+  }
+  :lang(en) .food-name {
+    line-height: 1.35;
   }
   .food-does {
     font-size: 0.9375rem;
@@ -429,7 +504,7 @@ body {
     line-height: 1.5;
     color: var(--color-muted);
   }
-  @media (max-width: 767px) {
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .food-card {
       padding-block: 0.35rem 0.4rem;
       border-color: transparent;
@@ -537,8 +612,11 @@ body {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.3rem;
-    line-height: 1.35;
+    line-height: 1.5;
     color: var(--color-deep);
+  }
+  :lang(en) .stop-name {
+    line-height: 1.3;
   }
 
   /* the quiz */

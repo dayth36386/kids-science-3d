@@ -87,6 +87,7 @@ src/
     search-index.ts    what search knows about each lesson, built on the server
     home.ts, site.ts   home text, author and site address
     photo.ts           the photo type
+    stage.ts           every lesson's 3D stage: framing the subject beside or above the text, and keeping labels off the words
   sky/                 eclipse lesson: components and lib
   water/               water-cycle lesson: components and lib
   life/                animal life-cycle lesson: components and lib
@@ -107,7 +108,8 @@ docs/
 1. Put its route in `src/app/<id>/[lang]`, its code in `src/<id>`, and its files in `public/<id>`.
 2. Give it a `BASE` of `/<id>` in its `lib/site.ts`, and use that for its links and metadata.
 3. Set its `status` to `"live"` in [src/lib/catalog.ts](src/lib/catalog.ts) (or add it there, in its area), add its sections to `SECTIONS` in [src/lib/search-index.ts](src/lib/search-index.ts) so search can link into them, and add `/<id>` to the matcher in [src/proxy.ts](src/proxy.ts).
-4. Give it a door: a 4:5 still at `public/<id>/door.jpg`, a short loop at `public/<id>/door.webp`, and its colours in `.door-<id>` in [src/app/globals.css](src/app/globals.css).
+4. Lay its page out with the `side`, `short`, `tiny` and `cramped` screen variants the other lessons share (see their `globals.css`), mark every heading, card and block of text `data-keepout`, and frame its camera and place its labels with [src/lib/stage.ts](src/lib/stage.ts).
+5. Give it a door: a 4:5 still at `public/<id>/door.jpg`, a short loop at `public/<id>/door.webp`, and its colours in `.door-<id>` in [src/app/globals.css](src/app/globals.css).
 
 ## Deployment
 

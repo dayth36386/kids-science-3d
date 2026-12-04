@@ -46,12 +46,21 @@ export default function StepPanel({
     });
 
   return (
-    <div className="reading col-span-full md:col-span-6 lg:col-span-5">
-      <h2 className="display-2">{title}</h2>
-      <p className="lede mt-2 md:mt-3">{lesson.intro[lang]}</p>
+    <div className="reading side:col-span-6 side-lg:col-span-5 col-span-full">
+      <h2 data-keepout className="display-2">
+        {title}
+      </h2>
+      {/* on a small phone the intro is read on the first step, then makes way for the stage */}
+      <p
+        data-keepout
+        className={`lede side:mt-3 tiny:hidden mt-2 ${shown > 0 ? "cramped:hidden" : ""}`}
+      >
+        {lesson.intro[lang]}
+      </p>
 
       <div
-        className="step-card short:mt-4 mt-4 flex items-start gap-3 md:mt-6"
+        data-keepout
+        className="step-card side:mt-6 short:mt-4 tiny:mt-2 mt-4 flex items-start gap-3"
         aria-live="polite"
       >
         <div className="min-w-0 flex-1">
@@ -79,7 +88,11 @@ export default function StepPanel({
         ) : null}
       </div>
 
-      <nav aria-label={t.stepsLabel(title)} className="short:mt-3 mt-4">
+      <nav
+        data-keepout
+        aria-label={t.stepsLabel(title)}
+        className="short:mt-3 tiny:mt-1 mt-4"
+      >
         <ol className="flex items-center gap-2">
           {steps.map((s, i) => (
             <li key={s.key}>
@@ -98,8 +111,9 @@ export default function StepPanel({
 
       {(lesson.fact || lesson.note) && (
         <div
-          className={`aside short:mt-3 mt-4 transition-opacity duration-500 ${last ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          className={`aside short:mt-3 tiny:mt-1 mt-4 transition-opacity duration-500 ${last ? "opacity-100" : "pointer-events-none opacity-0"}`}
           aria-hidden={!last}
+          data-keepout={last || undefined}
         >
           {lesson.fact && (
             <p className="fact">
@@ -107,7 +121,9 @@ export default function StepPanel({
             </p>
           )}
           {lesson.note && (
-            <p className="mt-1 text-sm text-muted">{lesson.note[lang]}</p>
+            <p className="tiny:hidden cramped:hidden mt-1 text-sm text-muted">
+              {lesson.note[lang]}
+            </p>
           )}
         </div>
       )}

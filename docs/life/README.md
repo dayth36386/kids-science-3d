@@ -75,6 +75,7 @@ Then comes a playground where you pick an animal and slide time along to grow it
 - **One height function shapes the garden** ([garden.ts](../../src/life/lib/garden.ts)): the lawn, the soil under it and the bowl of the pond. The grass, stones, coop, nest, tree and flowers all sit on it, and the grass and leaves sway in a wind shader.
 - **Scrolling blends between scene keys** ([keys.ts](../../src/life/lib/keys.ts)). Each lesson step names a key: where the camera is, how grown each animal is, and which labels show. Close-ups of the butterfly are worked out on its leaf, so the camera finds it however the leaf is turned. Up close, depth of field keeps the animal sharp and softens the garden behind.
 - **The real thing sits beside the model.** When a step is about one stage, a picture of the real animal at that stage sits on the step card, and in the playground it follows the time slider. Tapping it opens it big ([RealPhoto.tsx](../../src/life/components/RealPhoto.tsx)).
+- **The words always stay readable** ([stage.ts](../../src/lib/stage.ts)). On a wide screen the text sits beside the garden, and on an upright one (a phone or a tablet held upright) it sits below. The camera measures the space left between the header and the text and frames the garden in it. Each label sits by what it names, but slides to the nearest clear spot when text, the header or another label is in the way, and fades out if there isn't one.
 - **Kids can tap things.** The animals hop, the coop and the tree wobble, and the pond ripples.
 
 ## Project layout

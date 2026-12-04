@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
-/* Laptop screens with little height, where the sticky panels have to tighten up to fit under the header */
-@custom-variant short (@media (min-width: 48rem) and (max-height: 50rem));
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it is
+ * tall the text sits on the left with the subject beside it ("side"); on an upright screen, phone or tablet, the
+ * text sits at the bottom with the subject above it. Going by width alone would put the text beside the subject
+ * on an upright tablet while the camera frames the subject in the middle, behind the text.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the subject */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
 
 /* A morning in the garden: dew-pale leaf for the page, dark loam for words, egg-yolk yellow, leaf green,
    and one colour for each animal that follows it everywhere: labels, wheels, buttons. */
@@ -104,7 +116,7 @@ body {
       transparent 64%
     );
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .reading-band {
       inset: 0 auto 0 0;
       width: min(52rem, 58vw);
@@ -127,6 +139,22 @@ body {
     padding-bottom: 1.25rem;
   }
 
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 4.75; /* โตไปเป็นวง */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 13.45; /* Round and Round We Grow */
+  }
+
   .nav-link {
     color: var(--color-muted);
     transition: color 150ms ease;
@@ -143,7 +171,7 @@ body {
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(2.5rem, 5.2vw, 4.6rem);
-    line-height: 1.2;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     text-wrap: balance;
   }
   :lang(en) .display-1 {
@@ -154,7 +182,7 @@ body {
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.9rem, 3.2vw, 2.9rem);
-    line-height: 1.25;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     text-wrap: balance;
   }
   :lang(en) .display-2 {
@@ -162,7 +190,7 @@ body {
   }
 
   /* on a phone, a tall block of text gets its own card so the garden behind it doesn't get in the way */
-  @media (max-width: 767px) {
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .phone-card {
       padding: 1.1rem 1.15rem 1rem;
       border-radius: 1.5rem;
@@ -195,8 +223,11 @@ body {
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(1.5rem, 2.3vw, 2rem);
-    line-height: 1.3;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     color: var(--color-deep);
+  }
+  :lang(en) .step-title {
+    line-height: 1.3;
   }
   .step-body {
     font-size: 1rem;
@@ -205,9 +236,43 @@ body {
   :lang(en) .step-body {
     line-height: 1.55;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
     .step-body {
       font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.9rem, 4.4vw, 2.6rem);
+    }
+    .display-2 {
+      font-size: 1.5rem;
+    }
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.6;
     }
   }
 
@@ -337,7 +402,6 @@ body {
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
-    margin-top: -0.5rem;
     padding: 0.1rem 0.8rem 0.15rem;
     border-radius: 999px;
     font-family: var(--font-display);
@@ -512,6 +576,16 @@ body {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
+  /* in a step card the name tag hangs below the photo, so the card keeps room for it */
+  .step-real {
+    margin-bottom: 0.7rem;
+  }
+  /* a phone on its side: the step card has little height, so the photo gives its words more width */
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .real.step-real {
+      --size: 5rem;
+    }
+  }
   .real-pic {
     width: 100%;
     height: 100%;
@@ -586,8 +660,11 @@ body {
     font-family: var(--font-display);
     font-weight: 500;
     font-size: 1.75rem;
-    line-height: 1.3;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     color: color-mix(in srgb, var(--tone) 70%, var(--color-ink));
+  }
+  :lang(en) .real-name {
+    line-height: 1.3;
   }
   .real-about {
     display: block;
@@ -638,8 +715,11 @@ body {
     font-family: var(--font-display);
     font-weight: 500;
     font-size: clamp(1.5rem, 2.4vw, 1.9rem);
-    line-height: 1.25;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     color: var(--tone);
+  }
+  :lang(en) .grow-now {
+    line-height: 1.25;
   }
   .time-slider {
     appearance: none;
@@ -718,10 +798,13 @@ body {
     text-align: left;
     font-family: var(--font-display);
     font-size: 1rem;
-    line-height: 1.3;
+    line-height: 1.4; /* Mitr's stacked Thai marks reach 1.06em up and 0.30em down */
     transition:
       border-color 150ms ease,
       opacity 200ms ease;
+  }
+  :lang(en) .stage-card {
+    line-height: 1.3;
   }
   .stage-card:hover:not([aria-disabled="true"]) {
     border-color: var(--tone);

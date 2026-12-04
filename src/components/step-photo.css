@@ -58,6 +58,12 @@
     --size: 5.5rem;
   }
 }
+/* a phone on its side: the step card has little height, so the photo gives its words more width */
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+  .photo {
+    --size: 5rem;
+  }
+}
 
 .photo-box {
   width: min(92vw, 44rem);
