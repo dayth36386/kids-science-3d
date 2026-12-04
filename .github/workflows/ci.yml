@@ -5,9 +5,11 @@ on:
     branches: ["**"]
   workflow_dispatch:
 
+# A newer push replaces a run still going on the same branch, except on main, where a run may be part-way through
+# a release: there the newer run waits its turn.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -61,9 +63,22 @@ jobs:
           cache: npm
       # feat: → 1.x.0, fix: or perf: → 1.0.x, feat!: or BREAKING CHANGE → x.0.0. Other prefixes release nothing.
       # It writes the version into package.json (not committed), and the build shows it at the foot of the home page.
+      # If it fails part-way, it can leave its tag on GitHub without a GitHub Release, and a re-run would then
+      # release nothing. So a failed release takes its tag back (unless the GitHub Release got made), and
+      # re-running the workflow tries the whole release again.
       - name: Release (version tag and GitHub Release)
         if: github.ref == 'refs/heads/main'
-        run: npx --yes semantic-release@25.0.9
+        run: |
+          if ! npx --yes semantic-release@25.0.9; then
+            v="v$(node -p "require('./package.json').version")"
+            if [[ "$v" != v0.0.0* ]] && git ls-remote --exit-code origin "refs/tags/$v" > /dev/null \
+              && ! gh release view "$v" > /dev/null 2>&1; then
+              echo "::warning::The release stopped part-way. Removed the $v tag so a re-run can try again."
+              git push origin ":refs/tags/$v"
+              git push origin ":refs/notes/semantic-release-$v" 2> /dev/null || true
+            fi
+            exit 1
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm install --global vercel@latest
