@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLang, LESSONS, UI, type Lang } from "@/lib/home";
-import { AUTHOR } from "@/lib/site";
+import { AUTHOR, RELEASES_URL, VERSION } from "@/lib/site";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -71,6 +71,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         {t.madeBy}{" "}
         <a href={AUTHOR.url} target="_blank" rel="noreferrer">
           {AUTHOR.name}
+        </a>
+        <a
+          href={RELEASES_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="ml-4 text-muted tabular-nums no-underline hover:underline"
+        >
+          {VERSION}
         </a>
       </footer>
     </div>

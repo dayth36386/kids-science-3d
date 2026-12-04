@@ -37,6 +37,8 @@ jobs:
     name: Deploy to Vercel
     needs: check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # semantic-release pushes the vX.Y.Z tag and creates the GitHub Release
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'Production' || 'Preview' }}
       url: ${{ steps.deploy.outputs.url }}
@@ -51,10 +53,19 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # full history and tags, so semantic-release can work out the next version
       - uses: actions/setup-node@v5
         with:
           node-version: 26
           cache: npm
+      # feat: → 1.x.0, fix: or perf: → 1.0.x, feat!: or BREAKING CHANGE → x.0.0. Other prefixes release nothing.
+      # It writes the version into package.json (not committed), and the build shows it at the foot of the home page.
+      - name: Release (version tag and GitHub Release)
+        if: github.ref == 'refs/heads/main'
+        run: npx --yes semantic-release@25.0.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm install --global vercel@latest
       - name: Pull Vercel settings
         run: vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"

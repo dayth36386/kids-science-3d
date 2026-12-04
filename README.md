@@ -89,5 +89,22 @@ and any other branch gets a preview link, shown on the run and in the commit's
 deployments. The workflow needs a `VERCEL_TOKEN` repository secret. Vercel's
 own Git deployments are turned off in `vercel.json` so each push builds once.
 
+## Versioning
+
+Each push to `main` can release a new version, worked out by
+[semantic-release](https://github.com/semantic-release/semantic-release) from
+the commit messages ([Conventional Commits](https://www.conventionalcommits.org/)):
+
+| Commit message starts with                    | Example                              | Version         |
+| --------------------------------------------- | ------------------------------------ | --------------- |
+| `fix:` or `perf:`                             | `fix: keep the quiz on screen`       | `1.0.0 → 1.0.1` |
+| `feat:`                                       | `feat: add the animal life cycles`   | `1.0.0 → 1.1.0` |
+| `feat!:`, or `BREAKING CHANGE:` in the body   | `feat!: move every lesson to /learn` | `1.0.0 → 2.0.0` |
+| `docs:` `chore:` `style:` `refactor:` `ci:` … | `docs: add screenshots`              | no new version  |
+
+Each release gets a `vX.Y.Z` tag and a GitHub Release with notes from its
+commits. The version shows at the foot of the home page and links to the
+releases; a local build says `dev`.
+
 The lessons used to live at hide-and-seek-in-the-sky.vercel.app and
 a-drop-s-journey.vercel.app. Those addresses now forward here.
