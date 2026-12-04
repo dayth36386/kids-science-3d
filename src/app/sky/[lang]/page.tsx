@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import StepPhoto from "@/components/StepPhoto";
 import Playground from "@/sky/components/Playground";
 import Quiz from "@/sky/components/Quiz";
 import StepPanel from "@/sky/components/StepPanel";
@@ -12,6 +13,7 @@ import {
   SAFETY,
 } from "@/sky/lib/content";
 import { hasLang, UI, type Lang } from "@/sky/lib/i18n";
+import { FINALE_PHOTO } from "@/sky/lib/photos";
 import { AUTHOR } from "@/sky/lib/site";
 
 function StepSection({ index, lang }: { index: number; lang: Lang }) {
@@ -235,7 +237,10 @@ export default async function Home({ params }: PageProps<"/sky/[lang]">) {
             <h2 id="finale-title" className="display-1">
               {FINALE.title[lang]}
             </h2>
-            <p className="lede mt-4">{FINALE.body[lang]}</p>
+            <div className="mt-4 flex items-start gap-4">
+              <p className="lede min-w-0 flex-1">{FINALE.body[lang]}</p>
+              <StepPhoto photo={FINALE_PHOTO} lang={lang} />
+            </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 className="btn btn-sun"

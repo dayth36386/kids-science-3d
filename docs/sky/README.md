@@ -89,7 +89,9 @@ src/
     keys.ts          scene keys: camera, Moon position, shadows, sky
     space.ts         sizes, distances, eclipse geometry
     models.ts        Hyper3D model slots
+    photos.ts        the real photo for each step, with its credit
 public/sky/og/       link-preview cards, one per language
+public/sky/photos/   real photos beside the steps (credits below)
 docs/sky/           demo animation and screenshots for this README
 ```
 
@@ -104,3 +106,23 @@ Thank you to the people whose work this site builds on.
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
 Everything else was written for this project: the code, the shaders and painted textures, the illustrations, and the lessons in Thai and English.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/sky/photos/`, and their credits are kept with them in [src/sky/lib/photos.ts](../../src/sky/lib/photos.ts).
+
+| Shown with                            | Photo by              | License                                                        | Source                                                                                                                            |
+| ------------------------------------- | --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| The Sun                               | NASA/SDO/HMI          | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Sun_with_sunspots_(iau1508d).jpg>)                               |
+| Earth                                 | NASA/Apollo 17        | Public domain                                                  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg)                                    |
+| The Moon                              | Gregory H. Revera     | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg)                                                     |
+| The Moon's shadow lands on Earth      | NASA                  | Public domain                                                  | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_2024_Eclipse_Umbra_Pictured_from_Space_(iss071e002694).jpg>)     |
+| Partial                               | Steve Elliott         | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Partial_Solar_Eclipse_(54420442631).jpg>)                            |
+| Diamond ring                          | NASA/Aubrey Gemignani | Public domain                                                  | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:2017_Total_Solar_Eclipse_(NHQ201708210102).jpg>)                     |
+| Total                                 | Bernd Thaller         | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Total_Solar_Eclipse_2017_-_Corona_and_Earthlight_(36450742744).jpg>) |
+| Annular                               | Kevin Baird           | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Annular_eclipse_%22ring_of_fire%22.jpg)                               |
+| Full moon                             | Gregory H. Revera     | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg)                                                     |
+| Earth's shadow creeps in              | tonynetone            | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Partial_lunar_eclipse_16_August_2008_(2803835525).jpg>)              |
+| Why it turns red                      | Brucewaters           | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Total_Lunar_Eclipse_Totality_-_large_image.jpg)                       |
+| Blood moon                            | Brucewaters           | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Total_Lunar_Eclipse_Totality_-_large_image.jpg)                       |
+| Go see a real one! (the last section) | Mtj141                | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Solar_eclipse_watch_party.jpg)                                        |

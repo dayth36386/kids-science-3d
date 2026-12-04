@@ -70,14 +70,15 @@ src/
     water/[lang]/      water-cycle lesson, at /water/th and /water/en
     life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
     globals.css        home styles (each lesson has its own globals.css)
-  lib/                 home text, the list of lessons, author and site address
+  components/          shared parts: StepPhoto, a real photo with its credit under it
+  lib/                 home text, the list of lessons, author and site address, the photo type
   sky/                 eclipse lesson: components and lib
   water/               water-cycle lesson: components and lib
   life/                animal life-cycle lesson: components and lib
   proxy.ts             /, /sky, /water and /life to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/ each lesson's link-preview cards, its door (a still and a short loop), and models
+  sky/, water/, life/ each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   sky/, water/, life/ each lesson's README, demo and screenshots
 ```

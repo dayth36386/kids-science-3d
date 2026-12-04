@@ -87,7 +87,9 @@ src/
     i18n.ts          interface text, in Thai and English
     island.ts        the island's shape, river, waterfall, city grid and cloud positions
     keys.ts          scene keys
+    photos.ts        the real photo for each step, with its credit
     timeline.ts      state shared between the page and the render loop
+public/water/photos/ real photos beside the steps (credits below)
 ```
 
 ## Credits
@@ -98,4 +100,21 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the island, the city and their shaders, Drip, and the lessons in Thai and English. There are no image or model files to download: the whole island is built in the browser.
+Everything else was written for this project: the code, the island, the city and their shaders, Drip, and the lessons in Thai and English. There are no model files to download: the whole island is built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/water/photos/`, and their credits are kept with them in [src/water/lib/photos.ts](../../src/water/lib/photos.ts).
+
+| Shown with               | Photo by             | License                                                          | Source                                                                                                                                                                                                                                       |
+| ------------------------ | -------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Most water is in the sea | Vyacheslav Argenberg | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)         | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Koh_Lipe_(island),_Sandy_beach,_Thailand.jpg>)                                                                                                                                  |
+| Water has three forms    | Cleiton Andrade      | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ice_cubes_on_water.jpg)                                                                                                                                                          |
+| Evaporation              | el cajon yacht club  | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)         | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laundry_hanging_to_dry_in_the_sun_P1010175.jpg)                                                                                                                                  |
+| Condensation             | Yinan Chen           | Public domain                                                    | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gfp-grass-with-morning-dew.jpg)                                                                                                                                                  |
+| The cloud fills up       | Arnold Paul          | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5)   | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Cloud_cumulonimbus_at_baltic_sea(1).jpg>)                                                                                                                                       |
+| Precipitation            | M.Chanya Pun         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)   | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ok_Thalu_mountain_in_heavy_rain.jpg)                                                                                                                                             |
+| Runoff                   | Retired electrician  | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moscow,_surface_runoff_drain_after_rain,_Apr_2026_01.jpg)                                                                                                                        |
+| The waterfall            | Drimascus            | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erawan_waterfall.JPG)                                                                                                                                                            |
+| River to the sea         | Adbar                | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)   | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lielupe_Baltic_Sea_aerial.jpg)                                                                                                                                                   |
+| Groundwater              | คณพร                 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)         | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B9%E0%B8%9A%E0%B8%97%E0%B8%94%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%94%E0%B8%B2%E0%B8%A5.jpg) |

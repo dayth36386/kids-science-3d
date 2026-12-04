@@ -1,0 +1,143 @@
+/*
+ * The real photo beside a lesson step. It takes each lesson's own colours: --color-ink and --color-muted, the
+ * card colour --color-panel (the sky lesson has none, so it falls back to night blue) and an accent.
+ */
+.photo {
+  --size: 7rem;
+  --card: var(--color-panel, #1c1752);
+  --accent: var(--color-deep, var(--color-sun));
+  flex: none;
+  width: var(--size);
+  margin: 0;
+}
+.photo-thumb {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  border: 3px solid color-mix(in srgb, var(--color-ink) 12%, var(--card));
+  background: var(--card);
+  box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.55);
+  cursor: zoom-in;
+  transform: rotate(2deg);
+  transition: transform 220ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.photo-thumb:hover {
+  transform: rotate(0deg) scale(1.06);
+}
+.photo-thumb:active {
+  transform: scale(0.97);
+}
+.photo-thumb:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.photo-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-credit {
+  margin-top: 0.35rem;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  /* a long name wraps (up to three lines on a phone) rather than being cut off */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+@media (max-width: 767px) {
+  .photo {
+    --size: 5.5rem;
+  }
+}
+
+.photo-box {
+  width: min(92vw, 44rem);
+  max-height: 94svh;
+  margin: auto;
+  padding: 0.75rem 0.75rem 1rem;
+  overflow: auto;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--card);
+  color: var(--color-ink);
+  text-align: center;
+  text-shadow: none;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+.photo-box::backdrop {
+  background: rgb(4 8 24 / 0.6);
+  backdrop-filter: blur(4px);
+}
+.photo-box[open] {
+  animation: photo-in 280ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.photo-big {
+  width: 100%;
+  height: auto;
+  max-height: 64svh;
+  object-fit: contain;
+  border-radius: 1rem;
+  background: #000;
+}
+.photo-caption {
+  max-width: 36rem;
+  margin: 0.8rem auto 0;
+  padding: 0 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.photo-full-credit {
+  margin-top: 0.4rem;
+  padding: 0 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.photo-full-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.photo-full-credit a:hover {
+  color: var(--color-ink);
+}
+.photo-close {
+  min-height: 2.75rem;
+  margin-top: 0.9rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  background: var(--color-sun);
+  color: #1b1a2e;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #e0a100;
+}
+.photo-close:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-thumb,
+  .photo-thumb:hover,
+  .photo-thumb:active {
+    transform: none;
+    transition: none;
+  }
+  .photo-box[open] {
+    animation: none;
+  }
+}
