@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /*
- * The home page: one card per lesson, each in its lesson's own colours: a night-sky card for the eclipses, a bright
- * day for the water cycle, a garden morning for the life cycles, on the pale sky the water lesson uses. Each lesson
- * keeps its own stylesheet in src/app/<lesson>/globals.css.
+ * The home page: an arched door for each lesson, opening onto its world (the eclipse in a night sky, the water
+ * cycle's island in the rain, the life cycles' garden), on the pale day sky the water lesson uses. Each lesson keeps
+ * its own stylesheet in src/app/<lesson>/globals.css.
  */
 @theme {
   --color-day: #e3f4ff; /* page */
@@ -26,6 +26,20 @@ html {
 }
 
 body {
+  min-height: 100svh;
+  /* a brighter sky overhead, with two soft patches of light */
+  background:
+    radial-gradient(
+      56rem 26rem at 8% -8rem,
+      rgb(255 255 255 / 0.85),
+      transparent 70%
+    ),
+    radial-gradient(
+      48rem 24rem at 96% -2rem,
+      rgb(255 255 255 / 0.7),
+      transparent 70%
+    ),
+    linear-gradient(#c6e5ff, var(--color-day) 36rem);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.75; /* Thai stacks vowels and tone marks above and below the line */
@@ -86,136 +100,264 @@ body {
     border-color: var(--color-ink);
   }
 
+  /* on a tall screen the headline and the doors stand together in the middle */
   .hub-main {
     flex: 1;
-    padding: clamp(1.5rem, 5vh, 3.5rem) 0 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1rem, 4vh, 2.75rem) 0 1rem;
+    text-align: center;
   }
   .hub-title {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-    line-height: 1.25;
+    font-size: clamp(2.6rem, min(1.4rem + 4.4vw, 9.5svh), 5.25rem);
+    line-height: 1.22;
     text-wrap: balance;
+    animation: hub-in 700ms ease both;
   }
   .hub-lede {
-    margin-top: 0.75rem;
-    max-width: 36rem;
+    margin: 0.9rem auto 0;
+    max-width: 40rem;
     color: var(--color-muted);
-    font-size: 1.1875rem;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     text-wrap: pretty;
+    animation: hub-in 700ms 80ms ease both;
   }
-
-  .hub-lessons {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: clamp(1.75rem, 5vh, 3rem);
-  }
-  /* side by side on wide screens; on tablets each card lies on its side, picture left of the words */
-  @media (min-width: 64rem) {
-    .hub-lessons {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.75rem;
-    }
-  }
-  @media (min-width: 40rem) and (max-width: 63.99rem) {
-    .lesson {
-      flex-direction: row;
-    }
-    .lesson-poster {
-      width: 50%;
-      align-self: stretch;
-      object-fit: cover;
-      object-position: 30% 50%;
+  @keyframes hub-in {
+    from {
+      opacity: 0;
     }
   }
 
-  /* each card wears its lesson's own colours */
-  .lesson {
+  /*
+   * The doors. On phones they sit in a row you swipe through, the middle one snapped to the centre with its
+   * neighbours peeking in; from 46rem all three stand side by side, the middle one a step down, sized so the
+   * whole row fits on the screen. The row's top padding leaves room for the light the doors spill, which a
+   * scrolling row would otherwise cut off.
+   */
+  .hub-doors {
+    display: flex;
+    gap: 1.25rem;
+    margin: clamp(-1rem, 5vh - 3rem, 0rem) -1.25rem 0;
+    padding: 3.5rem calc(50vw - min(39vw, 10.5rem)) 3rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hub-doors::-webkit-scrollbar {
+    display: none;
+  }
+  .hub-door {
+    flex: 0 0 min(78vw, 21rem);
+    scroll-snap-align: center;
+    animation: door-rise 850ms cubic-bezier(0.2, 0.9, 0.3, 1.12) both;
+    animation-delay: calc(160ms + var(--i, 0) * 130ms);
+  }
+  @keyframes door-rise {
+    from {
+      opacity: 0;
+      transform: translateY(2.75rem) scale(0.94);
+    }
+  }
+  @media (min-width: 46rem) {
+    .hub-doors {
+      display: grid;
+      grid-template-columns: repeat(
+        3,
+        minmax(0, clamp(15rem, (100svh - 34rem) * 0.8, 21rem))
+      );
+      justify-content: center;
+      align-items: start;
+      gap: clamp(1.5rem, 3.2vw, 3.25rem);
+      margin: clamp(1.25rem, 4vh, 2.5rem) 0 0;
+      padding: 1rem 0 3rem;
+      overflow: visible;
+    }
+    .hub-door:nth-child(2) {
+      margin-top: 1.75rem;
+    }
+  }
+
+  /* each door wears its world's colours: the light it spills, and its name plate */
+  .door {
+    --glow: #6a4ff0;
+    --plate: #ffffff;
+    --plate-ink: var(--color-ink);
+    --frame: color-mix(in srgb, var(--glow) 16%, #fff);
+    --lift: 0px;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 1.75rem;
-    box-shadow: 0 18px 40px -24px
-      color-mix(in srgb, var(--color-ink) 70%, transparent);
-    transition:
-      transform 200ms ease,
-      box-shadow 200ms ease;
+    align-items: center;
+    text-align: center;
+    container-type: inline-size;
+    -webkit-tap-highlight-color: transparent;
   }
-  .lesson:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 26px 50px -24px
-      color-mix(in srgb, var(--color-ink) 80%, transparent);
+  .door-sky {
+    --glow: #6d4ef2;
+    --plate: #120e36;
+    --plate-ink: #ffd56b;
   }
-  .lesson:active {
-    transform: translateY(-1px) scale(0.99);
+  .door-water {
+    --glow: #19b3d6;
+    --plate: #ffffff;
+    --plate-ink: #0b4f73;
   }
-  .lesson-sky {
-    background: var(--color-night);
-    color: #f4f1ff;
+  .door-life {
+    --glow: #3fb25a;
+    --plate: #f3fbea;
+    --plate-ink: #1f5d35;
   }
-  .lesson-water {
-    background: #fff;
-    color: var(--color-ink);
-    /* the day poster is nearly the page's own colour, so the card needs a faint edge */
-    outline: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
-    outline-offset: -1px;
-  }
-  .lesson-life {
-    background: #eef8e6;
-    color: #213a28;
-    outline: 1px solid color-mix(in srgb, #2f7d4f 18%, transparent);
-    outline-offset: -1px;
-  }
-  .lesson-poster {
+
+  /* an arch: a half circle on top of a tall frame, leaning towards the pointer */
+  .door-arch {
+    position: relative;
     display: block;
     width: 100%;
-    height: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 50% 50% 1.75rem 1.75rem / 40% 40% 1.75rem 1.75rem;
+    background: var(--plate);
+    box-shadow:
+      0 0 0 6px var(--frame),
+      0 0 0 7.5px color-mix(in srgb, var(--glow) 40%, transparent),
+      0 30px 60px -26px color-mix(in srgb, var(--glow) 80%, #000),
+      0 16px 90px -12px color-mix(in srgb, var(--glow) 55%, transparent);
+    transform: perspective(900px) translateY(var(--lift))
+      rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 500ms ease;
   }
-  .lesson-text {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.4rem;
-    padding: 1.25rem 1.5rem 1.6rem;
+  /* the frame: a bright edge and a faint inner rim, like light catching a doorway */
+  .door-arch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 2px rgb(255 255 255 / 0.45),
+      inset 0 0 0 11px rgb(255 255 255 / 0.07);
+    pointer-events: none;
   }
-  .lesson-name {
+  .door-world {
+    object-fit: cover;
+    transform: scale(1.08) translate(var(--px, 0px), var(--py, 0px));
+    transition:
+      transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 700ms ease;
+  }
+  .door-moving {
+    opacity: 0;
+  }
+  .door-moving[data-show] {
+    opacity: 1;
+  }
+  .door-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      circle at var(--gx, 50%) var(--gy, 25%),
+      rgb(255 255 255 / 0.42),
+      transparent 45%
+    );
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .door-name {
+    position: relative;
+    z-index: 3;
+    max-width: 92%;
+    margin-top: -1.6rem;
+    padding: 0.35rem 1.4rem 0.45rem;
+    border-radius: 999px;
+    background: var(--plate);
+    color: var(--plate-ink);
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.75rem);
-    line-height: 1.3;
+    font-size: clamp(1.1rem, 7.6cqi, 1.7rem);
+    line-height: 1.35;
     text-wrap: balance;
+    box-shadow:
+      0 12px 24px -14px color-mix(in srgb, var(--glow) 80%, #000),
+      inset 0 0 0 2px color-mix(in srgb, var(--plate-ink) 20%, transparent);
+    transition: transform 350ms cubic-bezier(0.3, 1.6, 0.5, 1);
   }
-  .lesson-blurb {
-    flex: 1;
-    max-width: 30rem;
-    opacity: 0.85;
+  .door-blurb {
+    max-width: 19rem;
+    margin-top: 0.9rem;
+    color: var(--color-muted);
+    font-size: 1rem;
     text-wrap: pretty;
   }
-  .lesson-go {
+  .door-go {
     display: inline-flex;
     align-items: center;
-    min-height: 3rem;
-    margin-top: 0.9rem;
+    min-height: 2.75rem;
+    margin-top: 1rem;
     padding: 0 1.6rem;
     border-radius: 999px;
-    font-family: var(--font-display);
-    font-size: 1.1875rem;
-    color: var(--color-ink);
-  }
-  .lesson-sky .lesson-go {
-    background: var(--color-gold);
-    color: var(--color-night);
-    box-shadow: 0 3px 0 #c98f00;
-  }
-  .lesson-water .lesson-go,
-  .lesson-life .lesson-go {
     background: var(--color-sun);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
     box-shadow: 0 3px 0 #e0a100;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  /* awake: lifted, glowing brighter, the world moving and catching the light */
+  .door:hover,
+  .door[data-live] {
+    --lift: -8px;
+  }
+  .door:hover .door-arch,
+  .door[data-live] .door-arch {
+    box-shadow:
+      0 0 0 6px var(--frame),
+      0 0 0 7.5px color-mix(in srgb, var(--glow) 60%, transparent),
+      0 40px 70px -30px color-mix(in srgb, var(--glow) 85%, #000),
+      0 20px 130px -6px color-mix(in srgb, var(--glow) 80%, transparent);
+  }
+  .door:hover .door-arch {
+    transition-duration: 160ms, 500ms;
+  }
+  .door:hover .door-world {
+    transition-duration: 160ms, 700ms;
+  }
+  .door:hover .door-glare {
+    opacity: 1;
+  }
+  .door:hover .door-name,
+  .door[data-live] .door-name {
+    transform: translateY(-5px);
+  }
+  .door:hover .door-go {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #e0a100;
+  }
+  .door:active .door-go {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #e0a100;
+  }
+  .door:focus-visible {
+    outline: none;
+  }
+  .door:focus-visible .door-arch {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 11px;
   }
 
   .hub-foot {
-    padding: 1.25rem 0 2rem;
+    padding: 0.5rem 0 2rem;
+    text-align: center;
     font-size: 0.9375rem;
     color: var(--color-muted);
   }
@@ -227,10 +369,16 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lesson,
-  .lesson:hover,
-  .lesson:active {
+  .hub-title,
+  .hub-lede,
+  .hub-door {
+    animation: none;
+  }
+  .door-arch,
+  .door-world,
+  .door-name,
+  .door-go {
     transition: none;
-    transform: none;
+    transform: none !important;
   }
 }

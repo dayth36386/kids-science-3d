@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLang, LESSONS, UI, type Lang } from "@/lib/home";
 import { AUTHOR, RELEASES_URL, VERSION } from "@/lib/site";
+import Door from "./door";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -38,30 +38,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <h1 className="hub-title">{t.heading}</h1>
         <p className="hub-lede">{t.lede}</p>
 
-        <ul className="hub-lessons" aria-label={t.lessonsLabel}>
+        <ul className="hub-doors" aria-label={t.lessonsLabel}>
           {LESSONS.map((lesson, i) => (
-            <li key={lesson.id}>
-              <a
+            <li
+              key={lesson.id}
+              className="hub-door"
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              <Door
+                id={lesson.id}
                 href={`/${lesson.id}/${lang}`}
-                className={`lesson lesson-${lesson.id}`}
-              >
-                <Image
-                  className="lesson-poster"
-                  src={`/${lesson.id}/og/${lang}.jpg`}
-                  alt=""
-                  width={1200}
-                  height={630}
-                  sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 50vw, 100vw"
-                  priority={i === 0}
-                />
-                <span className="lesson-text">
-                  <span className="lesson-name">{lesson.name[lang]}</span>
-                  <span className="lesson-blurb">{lesson.blurb[lang]}</span>
-                  <span className="lesson-go" aria-hidden>
-                    {t.start}
-                  </span>
-                </span>
-              </a>
+                name={lesson.name[lang]}
+                blurb={lesson.blurb[lang]}
+                start={t.start}
+              />
             </li>
           ))}
         </ul>
