@@ -11,8 +11,7 @@ import {
 import { UI, type Lang } from "@/life/lib/i18n";
 
 /**
- * A picture of the real animal at this stage, beside the garden's model of it. Tapping it opens it big. Animals
- * without pictures show nothing.
+ * A picture of the real animal at this stage, beside the garden's model of it. Tapping it opens it big.
  */
 export default function RealPhoto({
   animal,
@@ -28,7 +27,6 @@ export default function RealPhoto({
   const box = useRef<HTMLDialogElement>(null);
   const id = useId();
   const src = realPicture(animal, stage);
-  if (!src) return null;
   const t = UI[lang].real;
   const name = STAGES[animal][stage][lang];
 

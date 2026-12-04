@@ -74,7 +74,7 @@ Then comes a playground where you pick an animal and slide time along to grow it
 - **Everything is built in the browser from simple shapes.** The eggshell is made with a ragged break line, a lining and a thickness, so a crack can run round it from the first peck and the chick can push the cap off. A chick's down is drawn as a few see-through shells round its body, and the nest is about 1,600 straws woven round a packed ring.
 - **One height function shapes the garden** ([garden.ts](../../src/life/lib/garden.ts)): the lawn, the soil under it and the bowl of the pond. The grass, stones, coop, nest, tree and flowers all sit on it, and the grass and leaves sway in a wind shader.
 - **Scrolling blends between scene keys** ([keys.ts](../../src/life/lib/keys.ts)). Each lesson step names a key: where the camera is, how grown each animal is, and which labels show. Close-ups of the butterfly are worked out on its leaf, so the camera finds it however the leaf is turned. Up close, depth of field keeps the animal sharp and softens the garden behind.
-- **The real thing sits beside the model.** When a step is about one stage of the chicken or the frog, a picture of the real animal at that stage sits on the step card, and in the playground it follows the time slider. Tapping it opens it big ([RealPhoto.tsx](../../src/life/components/RealPhoto.tsx)). The butterfly will get pictures of the lime swallowtail later.
+- **The real thing sits beside the model.** When a step is about one stage, a picture of the real animal at that stage sits on the step card, and in the playground it follows the time slider. Tapping it opens it big ([RealPhoto.tsx](../../src/life/components/RealPhoto.tsx)).
 - **Kids can tap things.** The animals hop, the coop and the tree wobble, and the pond ripples.
 
 ## Project layout
@@ -98,7 +98,7 @@ src/
     garden.ts        the garden's shape and where everything stands
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
-public/life/real/    pictures of the real chicken and frog at each stage
+public/life/real/    pictures of the real chicken, butterfly and frog at each stage
 ```
 
 ## Credits
@@ -109,6 +109,6 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib) and [N8AO](https://github.com/N8python/n8ao) (ISC).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-- **The pictures of the real chicken and frog** at each stage were provided by the author.
+- **The pictures of the real chicken, lime swallowtail and frog** at each stage were provided by the author.
 
 Everything else was written for this project: the code, the garden, the animals and their shaders, and the lessons in Thai and English. There are no model files to download: the whole garden is built in the browser.

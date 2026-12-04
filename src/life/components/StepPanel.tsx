@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { LESSONS, realPicture } from "@/life/lib/content";
+import { LESSONS } from "@/life/lib/content";
 import { UI, type Lang } from "@/life/lib/i18n";
 import { decode, stepStore, timeline } from "@/life/lib/timeline";
 import { CycleWheel } from "./icons";
@@ -59,10 +59,8 @@ export default function StepPanel({
           <h3 className="step-title mt-0.5">{step.title[lang]}</h3>
           <p className="step-body mt-1.5">{step.body[lang]}</p>
         </div>
-        {/* a step about one stage shows the real thing, if there's a picture of it; otherwise the cycle wheel */}
-        {step.wheel &&
-        typeof step.wheel.stage === "number" &&
-        realPicture(step.wheel.animal, step.wheel.stage) ? (
+        {/* a step about one stage shows the real thing; a step about the whole cycle shows the cycle wheel */}
+        {step.wheel && typeof step.wheel.stage === "number" ? (
           <RealPhoto
             animal={step.wheel.animal}
             stage={step.wheel.stage}
