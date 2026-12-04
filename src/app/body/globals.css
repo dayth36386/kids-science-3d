@@ -1,0 +1,681 @@
+@import "tailwindcss";
+
+/* Laptop screens with little height, where the sticky panels have to tighten up to fit under the header */
+@custom-variant short (@media (min-width: 48rem) and (max-height: 50rem));
+
+/* A picture-book body: lilac mist, deep plum for words, raspberry for what matters now, gut pink, rice white. */
+@theme {
+  --color-mist: #f3eeff; /* page */
+  --color-panel: #ffffff; /* cards on top of the stage */
+  --color-ink: #2a2547; /* primary text */
+  --color-muted: #5f5883; /* secondary text */
+  --color-sun: #ffc233; /* main buttons */
+  --color-deep: #c2325a; /* step titles, the current step */
+  --color-gut: #ee8b97; /* the digestive tube */
+  --color-rice: #fffaf0; /* Khao */
+  --color-leaf: #2f9e44; /* right answers */
+  --color-coral: #e8590c; /* wrong answers */
+
+  --font-display: var(--font-mali), ui-rounded, sans-serif;
+  --font-sans: var(--font-noto-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75; /* Thai stacks vowels and tone marks above and below the line */
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+    color: var(--color-ink);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* A wash of lilac between the 3D stage and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-mist) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 84%, transparent) 44%,
+      transparent 64%
+    );
+  }
+  @media (min-width: 768px) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 58vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-mist) 88%, transparent) 0%,
+        color-mix(in srgb, var(--color-mist) 70%, transparent) 56%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-mist) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 60%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-mist) 90%, transparent);
+  }
+
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.7rem, 5.6vw, 5rem);
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.02;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    line-height: 1.22;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.06;
+  }
+
+  /* on a phone, a tall block of text gets its own card so the body behind it doesn't get in the way */
+  @media (max-width: 767px) {
+    .phone-card {
+      padding: 1.1rem 1.15rem 1rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, var(--color-panel) 86%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--color-deep) 14%, transparent);
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a rounded card like a page of a picture book */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 86%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-deep) 16%, transparent);
+    box-shadow: 0 10px 30px -14px
+      color-mix(in srgb, var(--color-deep) 45%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    line-height: 1.3;
+    color: var(--color-deep);
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 768px) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* step markers: grains of rice that colour in as the story goes on */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.3rem 0.5rem;
+    border-radius: 50%;
+    rotate: 20deg;
+    border: 2px solid color-mix(in srgb, var(--color-deep) 60%, transparent);
+    background: var(--color-rice);
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease,
+      scale 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: color-mix(in srgb, var(--color-deep) 35%, white);
+  }
+  .step-dot[aria-current]::before {
+    background: var(--color-deep);
+    border-color: var(--color-deep);
+    scale: 1.25;
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--color-leaf);
+    color: white;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-ink);
+    box-shadow:
+      0 3px 0 #e0a100,
+      0 10px 24px -10px color-mix(in srgb, #e0a100 80%, transparent);
+  }
+  .btn-sun:hover {
+    background: #ffcd55;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to organs in the 3D scene; the parts of the digestive tube wear its pink */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.1rem 0.8rem 0.15rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    background: color-mix(in srgb, white 88%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 4px 14px -8px
+      color-mix(in srgb, var(--color-ink) 60%, transparent);
+    user-select: none;
+  }
+  @media (max-width: 767px) {
+    .label {
+      font-size: 0.8125rem;
+      padding-inline: 0.6rem;
+    }
+  }
+  .label-gut {
+    border-color: var(--color-gut);
+    color: #a72c49;
+  }
+  .label-gold {
+    border-color: var(--color-sun);
+    color: #8a5a00;
+  }
+  .label-khao {
+    background: var(--color-rice);
+    border-color: var(--color-ink);
+  }
+
+  /* loading: Khao bouncing on the spot */
+  .loader-bite {
+    width: 2.8rem;
+    height: 2.5rem;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    border: 2.5px solid var(--color-ink);
+    background: var(--color-rice);
+    transform-origin: 50% 100%;
+    animation: bounce 0.9s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+  }
+  @keyframes bounce {
+    from {
+      transform: translateY(0) scale(1.12, 0.86);
+    }
+    30% {
+      transform: translateY(-0.4rem) scale(1, 1);
+    }
+    to {
+      transform: translateY(-1.4rem) scale(0.95, 1.06);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-bite {
+      animation: none;
+    }
+  }
+
+  /* the five food groups */
+  .food-list {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 30rem;
+  }
+  .food-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.5rem 0.9rem 0.55rem 0.55rem;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--color-panel) 86%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-deep) 12%, transparent);
+    text-shadow: none;
+  }
+  .food-badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    background: #fff1d1;
+    font-size: 1.45rem;
+    line-height: 1;
+  }
+  .food-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+  }
+  .food-n {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-deep);
+  }
+  .food-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  .food-does {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .food-from {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  @media (max-width: 767px) {
+    .food-card {
+      padding-block: 0.35rem 0.4rem;
+      border-color: transparent;
+      background: color-mix(in srgb, var(--color-mist) 70%, transparent);
+    }
+    .food-badge {
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  /* the playground */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .food-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05rem;
+    min-height: 4.1rem;
+    padding: 0.35rem 0.25rem 0.4rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .food-pick:hover {
+    border-color: var(--color-ink);
+  }
+  .food-pick[aria-pressed="true"] {
+    border-color: var(--color-deep);
+    background: color-mix(in srgb, var(--color-deep) 9%, white);
+  }
+  .food-emoji {
+    font-size: 1.55rem;
+    line-height: 1.25;
+  }
+  /* the slider's track runs the colours of the gut, from the mouth to the end */
+  .gut-slider {
+    appearance: none;
+    height: 2.75rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .gut-slider::-webkit-slider-runnable-track {
+    height: 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #ffb3c0,
+      var(--color-gut) 30%,
+      #f6aa8a 55%,
+      #c98a64 85%,
+      #8f6040
+    );
+  }
+  .gut-slider::-moz-range-track {
+    height: 0.7rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      #ffb3c0,
+      var(--color-gut) 30%,
+      #f6aa8a 55%,
+      #c98a64 85%,
+      #8f6040
+    );
+  }
+  .gut-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 2rem;
+    height: 1.8rem;
+    margin-top: -0.55rem;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background: var(--color-rice);
+    border: 2.5px solid var(--color-ink);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .gut-slider::-moz-range-thumb {
+    width: 1.7rem;
+    height: 1.5rem;
+    border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    background: var(--color-rice);
+    border: 2.5px solid var(--color-ink);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--color-ink) 35%, transparent);
+  }
+  .stop-card {
+    padding: 0.6rem 1rem 0.65rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-panel) 84%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-gut) 60%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    text-shadow: none;
+  }
+  .stop-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: var(--color-deep);
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-deep) 14%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-deep) 45%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-sun);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: white;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 14%, white);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+  }
+
+  /* the maker's credit: a tiny grain of rice; point at it and it hops to show the name */
+  .credit {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+  .credit-mark {
+    flex-shrink: 0;
+    overflow: visible;
+    opacity: 0.6;
+    transition: opacity 400ms ease;
+  }
+  .credit-grain {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .credit-shadow {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transition: transform 380ms ease;
+  }
+  .credit-name {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-muted) 60%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  .credit-link:hover .credit-mark,
+  .credit-link:focus-visible .credit-mark {
+    opacity: 1;
+  }
+  .credit-link:hover .credit-grain,
+  .credit-link:focus-visible .credit-grain {
+    transform: translateY(-5px) rotate(-8deg);
+  }
+  .credit-link:hover .credit-shadow,
+  .credit-link:focus-visible .credit-shadow {
+    transform: scale(0.6);
+  }
+  /* on touch screens there is no hover, so the name stays quietly in view */
+  @media (hover: hover) {
+    .credit-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+    }
+    .credit-link:hover .credit-text,
+    .credit-link:focus-visible .credit-text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credit-grain,
+    .credit-shadow,
+    .credit-text {
+      transition-property: opacity;
+    }
+    .credit-text,
+    .credit-link:hover .credit-grain,
+    .credit-link:focus-visible .credit-grain,
+    .credit-link:hover .credit-shadow,
+    .credit-link:focus-visible .credit-shadow {
+      transform: none;
+    }
+  }
+}

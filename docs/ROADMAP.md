@@ -4,6 +4,7 @@ The site follows the seven areas of the Thai primary-school science curriculum. 
 
 Topics the live lessons already teach are not made again:
 
+- **The body, food and digestion** are in [One Bite's Journey](body/README.md).
 - **Animal life cycles** are in [Round and Round We Grow](life/README.md).
 - **The water cycle, clouds and rain**, and water's three forms, are in [A Drop's Journey](water/README.md).
 - **Solar and lunar eclipses**, and how the Sun, Earth and Moon line up, are in [Hide & Seek in the Sky](sky/README.md).
@@ -14,6 +15,8 @@ Topics the live lessons already teach are not made again:
 - Search finds lessons by name, by curriculum topic and by the sections and steps inside them, in Thai or English. It forgives missing or wrong tone marks, and each match links straight to its section.
 
 ## Phase 2: a first lesson in every empty area
+
+One Bite's Journey is live. The other three are next.
 
 | Area                         | Lesson                       | Topics                                                                  |
 | ---------------------------- | ---------------------------- | ----------------------------------------------------------------------- |

@@ -10,20 +10,27 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
 
 <table>
   <tr>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <a href="https://kids-science-3d.vercel.app/sky/en"><img src="docs/sky/demo.webp" alt="Scrolling from the opening view to the Moon's shadow on Earth, a total solar eclipse seen from the ground, and the red Moon of a lunar eclipse"></a>
       <p><b><a href="docs/sky/README.md">Hide &amp; Seek in the Sky</a></b> (ซ่อนแอบบนฟ้า)<br>
       Solar and lunar eclipses. At <a href="https://kids-science-3d.vercel.app/sky/th">/sky/th</a> and <a href="https://kids-science-3d.vercel.app/sky/en">/sky/en</a>.</p>
     </td>
-    <td width="33%" valign="top">
+    <td width="50%" valign="top">
       <a href="https://kids-science-3d.vercel.app/water/en"><img src="docs/water/demo.webp" alt="Scrolling through the water cycle: Drip in the sea, vapour rising to the cloud, rain on the mountains, the river running past the city, and arrows round the whole cycle"></a>
       <p><b><a href="docs/water/README.md">A Drop's Journey</a></b> (การเดินทางของหยดน้ำ)<br>
       The water cycle. At <a href="https://kids-science-3d.vercel.app/water/th">/water/th</a> and <a href="https://kids-science-3d.vercel.app/water/en">/water/en</a>.</p>
     </td>
-    <td width="33%" valign="top">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://kids-science-3d.vercel.app/life/en"><img src="docs/life/demo.webp" alt="Scrolling through the garden: a hen by her egg, the chick inside, the chick hatching, the butterfly's leaf, and a tadpole in the pond"></a>
       <p><b><a href="docs/life/README.md">Round and Round We Grow</a></b> (โตไปเป็นวง)<br>
       Animal life cycles: the chicken, the butterfly and the frog. At <a href="https://kids-science-3d.vercel.app/life/th">/life/th</a> and <a href="https://kids-science-3d.vercel.app/life/en">/life/en</a>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/body/en"><img src="docs/body/demo.webp" alt="Scrolling through the body: the see-through child, the organs inside, Khao in the mouth, down the food pipe, churning in the stomach, and through the small intestine"></a>
+      <p><b><a href="docs/body/README.md">One Bite's Journey</a></b> (การเดินทางของข้าวหนึ่งคำ)<br>
+      The body and digestion: a bite of rice from the mouth to the gut. At <a href="https://kids-science-3d.vercel.app/body/th">/body/th</a> and <a href="https://kids-science-3d.vercel.app/body/en">/body/en</a>.</p>
     </td>
   </tr>
 </table>
@@ -46,7 +53,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water` and `/life` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life` and `/body` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -71,6 +78,7 @@ src/
     sky/[lang]/        eclipse lesson, at /sky/th and /sky/en
     water/[lang]/      water-cycle lesson, at /water/th and /water/en
     life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
+    body/[lang]/       body and digestion lesson, at /body/th and /body/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -82,13 +90,16 @@ src/
   sky/                 eclipse lesson: components and lib
   water/               water-cycle lesson: components and lib
   life/                animal life-cycle lesson: components and lib
-  proxy.ts             /, /sky, /water and /life to the reader's language
+  body/                body and digestion lesson: components and lib
+  proxy.ts             /, /sky, /water, /life and /body to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/ each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
+  sky/, water/, life/, body/
+                       each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/ each lesson's README, demo and screenshots
+  sky/, water/, life/, body/
+                       each lesson's README, demo and screenshots
 ```
 
 ### Adding a lesson
