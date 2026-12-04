@@ -5,6 +5,7 @@ import { ANIMAL_NAME, ANIMALS, STAGES, type Animal } from "@/life/lib/content";
 import { UI, type Lang } from "@/life/lib/i18n";
 import { growStore, play, setPlay } from "@/life/lib/timeline";
 import { CycleWheel, StageIcon } from "./icons";
+import RealPhoto from "./RealPhoto";
 
 const serverGrow = () => 5;
 
@@ -69,14 +70,21 @@ export default function Playground({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      <div className="mt-4 flex items-center gap-4">
-        <CycleWheel animal={animal} stage={stage} lang={lang} size={124} />
-        <p aria-live="polite">
+      <div className="play-now mt-4 flex items-center gap-3 sm:gap-4">
+        <CycleWheel
+          animal={animal}
+          stage={stage}
+          lang={lang}
+          size={124}
+          className="play-wheel"
+        />
+        <p aria-live="polite" className="min-w-0 flex-1">
           <span className="block text-sm text-muted">{t.now}</span>
           <span className="grow-now" data-animal={animal}>
             {now}
           </span>
         </p>
+        <RealPhoto animal={animal} stage={stage} lang={lang} />
       </div>
 
       <label

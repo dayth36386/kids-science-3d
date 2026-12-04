@@ -32,6 +32,14 @@ export const STAGES: Record<Animal, Text[]> = {
   ],
 };
 
+/**
+ * Animals with a picture of the real thing at each stage, at /life/real/<animal>-<stage>.webp, so kids can match the
+ * garden's models to what they'd see outside. The butterfly waits for pictures of the lime swallowtail.
+ */
+export const REAL: readonly Animal[] = ["chicken", "frog"];
+export const realPicture = (animal: Animal, stage: number) =>
+  REAL.includes(animal) ? `/life/real/${animal}-${stage}.webp` : null;
+
 /** Which stage a step is about, for the little cycle wheel beside its text; "all" lights the whole ring. */
 export type Wheel = { animal: Animal; stage: number | "all" };
 

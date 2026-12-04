@@ -43,6 +43,13 @@ const th = {
   wheel: (animal: string, stage: string) =>
     `วัฏจักรชีวิตของ${animal} ตอนนี้: ${stage}`,
   wheelAll: (animal: string) => `วัฏจักรชีวิตของ${animal} ครบทั้ง 4 ขั้น`,
+  real: {
+    tag: "ของจริง",
+    open: (stage: string) => `ดูรูปของจริงให้ใหญ่ขึ้น: ${stage}`,
+    alt: (stage: string) => `ของจริง: ${stage}`,
+    about: (animal: string) => `หน้าตาจริงๆ ของ${animal}ในขั้นนี้`,
+    close: "ปิด",
+  },
   play: {
     pick: "เลือกสัตว์",
     time: "เลื่อนเวลา",
@@ -110,6 +117,14 @@ export const UI: Record<Lang, typeof th> = {
     wheel: (animal: string, stage: string) =>
       `${animal} life cycle, now at: ${stage}`,
     wheelAll: (animal: string) => `${animal} life cycle, all four stages`,
+    real: {
+      tag: "Real life",
+      open: (stage: string) => `See the real thing bigger: ${stage}`,
+      alt: (stage: string) => `The real thing: ${stage}`,
+      about: (animal: string) =>
+        `What a real ${animal.toLowerCase()} looks like at this stage`,
+      close: "Close",
+    },
     play: {
       pick: "Pick an animal",
       time: "Slide time along",

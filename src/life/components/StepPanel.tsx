@@ -1,10 +1,11 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { LESSONS } from "@/life/lib/content";
+import { LESSONS, realPicture } from "@/life/lib/content";
 import { UI, type Lang } from "@/life/lib/i18n";
 import { decode, stepStore, timeline } from "@/life/lib/timeline";
 import { CycleWheel } from "./icons";
+import RealPhoto from "./RealPhoto";
 import { scrollForStep } from "./ScrollDirector";
 
 const serverCode = () => -100;
@@ -58,7 +59,17 @@ export default function StepPanel({
           <h3 className="step-title mt-0.5">{step.title[lang]}</h3>
           <p className="step-body mt-1.5">{step.body[lang]}</p>
         </div>
-        {step.wheel && (
+        {/* a step about one stage shows the real thing, if there's a picture of it; otherwise the cycle wheel */}
+        {step.wheel &&
+        typeof step.wheel.stage === "number" &&
+        realPicture(step.wheel.animal, step.wheel.stage) ? (
+          <RealPhoto
+            animal={step.wheel.animal}
+            stage={step.wheel.stage}
+            lang={lang}
+            className="step-real"
+          />
+        ) : step.wheel ? (
           <CycleWheel
             animal={step.wheel.animal}
             stage={step.wheel.stage}
@@ -67,7 +78,7 @@ export default function StepPanel({
             named={false}
             className="step-wheel"
           />
-        )}
+        ) : null}
       </div>
 
       <nav aria-label={t.stepsLabel(title)} className="short:mt-3 mt-4">
