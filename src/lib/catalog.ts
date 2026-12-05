@@ -370,7 +370,7 @@ export const LESSONS: Lesson[] = [
   {
     id: "force",
     category: "force",
-    status: "soon",
+    status: "live",
     emoji: "⚽",
     name: { th: "ผลัก ดึง ไถล", en: "Push, Pull, Slide" },
     blurb: {
@@ -391,6 +391,9 @@ export const LESSONS: Lesson[] = [
         "น้ำหนัก",
         "มวล",
         "ชักเย่อ",
+        "เครื่องชั่งสปริง",
+        "นิวตัน",
+        "ขั้วแม่เหล็ก",
       ],
       en: [
         "force",
@@ -406,6 +409,9 @@ export const LESSONS: Lesson[] = [
         "weight",
         "mass",
         "tug of war",
+        "spring scale",
+        "newton",
+        "magnetic poles",
       ],
     },
   },

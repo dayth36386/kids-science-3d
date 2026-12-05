@@ -1,0 +1,717 @@
+@import "tailwindcss";
+
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it
+ * is tall the text sits on the left with the playground beside it ("side"); on an upright screen, phone or
+ * tablet, the text sits at the bottom with the playground above it.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the playground */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
+
+/* A school playground on a clear morning: sky for the page, deep navy for words, and one colour for each kind of
+   force, the same on the page as on its arrow in the playground: orange for pushes and pulls, violet for
+   gravity, rose for friction, blue for magnets and gold for the net force. */
+@theme {
+  --color-sky: #eaf5fc; /* page */
+  --color-panel: #ffffff; /* cards on top of the stage */
+  --color-ink: #1d2a44; /* primary text */
+  --color-muted: #50607a; /* secondary text */
+  --color-main: #c4500e; /* pushes, buttons, Rolly */
+  --color-main-dark: #9a3d08;
+  --color-gravity: #6d48c9;
+  --color-friction: #c8325f;
+  --color-magnet: #2563c9;
+  --color-wall: #0d7c6d;
+  --color-net: #8a6100; /* gold, dark enough to read as text */
+  --color-gold: #f2b705; /* gold, as on the stage */
+  --color-shade: #1d3a66; /* soft shadows under cards */
+  --color-leaf: #2f8f3e; /* right answers */
+  --color-coral: #c0392b; /* wrong answers */
+
+  --font-display: var(--font-chakra), ui-rounded, sans-serif;
+  --font-sans: var(--font-plex-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* each section of the lesson wears the colour of its force */
+:root,
+[data-force="push"] {
+  --tone: var(--color-main);
+}
+[data-force="gravity"] {
+  --tone: var(--color-gravity);
+}
+[data-force="friction"] {
+  --tone: var(--color-friction);
+}
+[data-force="magnet"] {
+  --tone: var(--color-magnet);
+}
+[data-force="together"] {
+  --tone: var(--color-net);
+}
+
+html {
+  background: var(--color-sky);
+  color: var(--color-ink);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* IBM Plex Sans Thai Looped stacks Thai marks 1.22em above the line and 0.37em below it: Thai lines are kept
+   at least 1.6 apart */
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-main) 30%, white);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-main);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-main);
+    color: white;
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* a wash of sky between the 3D playground and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-sky) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-sky) 85%, transparent) 44%,
+      transparent 64%
+    );
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 58vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-sky) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-sky) 72%, transparent) 56%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-sky) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-sky) 60%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 5.4; /* ผลัก ดึง ไถล: 5.1em at 600 */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 7.8; /* Push, Pull, Slide: 7.4em at 600 */
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-sky) 90%, transparent);
+  }
+
+  /*
+   * Chakra Petch is cut square like the numbers on a sports shirt. Its stacked Thai marks (ปั้, ที่) reach 1.19em
+   * above the baseline and its vowels below (ดุ, ปู) 0.37em under it, so Thai lines in it are kept 1.55 apart or
+   * a mark touches the vowel on the line above.
+   */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.05;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.12;
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    }
+    .display-2 {
+      font-size: 1.45rem;
+    }
+  }
+
+  /* upright screens: a tall block of text gets its own card so the playground behind it doesn't get in the way */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .phone-card {
+      padding: 1.1rem 1.15rem 1rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+    /* the playground can reach up behind a heading here, so headings get a firmer glow to stand on */
+    .reading :is(.display-1, .display-2) {
+      text-shadow:
+        0 0 2px color-mix(in srgb, var(--color-sky) 95%, transparent),
+        0 0 8px color-mix(in srgb, var(--color-sky) 90%, transparent),
+        0 0 18px color-mix(in srgb, var(--color-sky) 80%, transparent);
+    }
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a white card with a stripe down its side in the colour of the section's force */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem 1.5rem;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(var(--tone), var(--tone)) left / 0.4rem 100% no-repeat,
+      color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 50%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.55;
+    color: var(--tone);
+  }
+  :lang(en) .step-title {
+    line-height: 1.3;
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem 1.25rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+  }
+
+  /* step markers: little balls that fill in as the section goes on; the one being told wears Rolly's white band */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.42rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    background: white;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease,
+      scale 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: color-mix(in srgb, var(--tone) 35%, white);
+  }
+  .step-dot[aria-current]::before {
+    background:
+      linear-gradient(transparent 40%, white 40% 60%, transparent 60%),
+      var(--tone);
+    border-color: var(--tone);
+    scale: 1.3;
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--tone);
+    color: white;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-main {
+    background: var(--color-main);
+    color: white;
+    box-shadow:
+      0 3px 0 var(--color-main-dark),
+      0 10px 24px -10px
+        color-mix(in srgb, var(--color-main-dark) 80%, transparent);
+  }
+  .btn-main:hover {
+    background: #d65a14;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to things in the playground: a force's name wears its arrow's colour */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.05rem 0.8rem 0.1rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: color-mix(in srgb, white 92%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 4px 14px -8px
+      color-mix(in srgb, var(--color-ink) 60%, transparent);
+    user-select: none;
+  }
+  :lang(en) .label {
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .label {
+      font-size: 0.8125rem;
+      padding-inline: 0.6rem;
+    }
+  }
+  .label-rolly {
+    background: white;
+    border-color: var(--color-ink);
+  }
+  .label-push {
+    border-color: var(--color-main);
+    color: var(--color-main-dark);
+  }
+  .label-gravity {
+    border-color: var(--color-gravity);
+    color: #5634ab;
+  }
+  .label-friction {
+    border-color: var(--color-friction);
+    color: #a3244b;
+  }
+  .label-magnet {
+    border-color: var(--color-magnet);
+    color: #1c4ea6;
+  }
+  .label-wall {
+    border-color: var(--color-wall);
+    color: #0a6457;
+  }
+  .label-net {
+    border-color: var(--color-gold);
+    color: var(--color-net);
+  }
+  .label-north {
+    border-color: #e2412f;
+    color: #b3261e;
+  }
+  .label-south {
+    border-color: #2f6fd8;
+    color: #1c4ea6;
+  }
+
+  /* loading: Rolly bouncing on the spot */
+  .loader-ball {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background:
+      linear-gradient(transparent 40%, white 40% 58%, transparent 58%), #f07a1a;
+    box-shadow: inset -0.3rem -0.35rem 0 rgb(0 0 0 / 0.1);
+    transform-origin: 50% 100%;
+    animation: bounce 0.9s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+  }
+  @keyframes bounce {
+    from {
+      transform: translateY(0) scale(1.14, 0.84);
+    }
+    30% {
+      transform: translateY(-0.4rem) scale(1, 1);
+    }
+    to {
+      transform: translateY(-1.5rem) scale(0.96, 1.05) rotate(-20deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-ball {
+      animation: none;
+    }
+  }
+
+  /* the playground */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pick {
+    min-height: 2.6rem;
+    padding: 0.2rem 0.95rem;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: white;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .pick {
+    line-height: 1.4;
+  }
+  .pick:hover {
+    border-color: var(--color-ink);
+  }
+  .pick[aria-pressed="true"] {
+    border-color: var(--color-main);
+    background: color-mix(in srgb, var(--color-main) 12%, white);
+    color: var(--color-main-dark);
+  }
+  .result {
+    padding: 0.7rem 1rem 0.8rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-shadow: none;
+  }
+  :lang(en) .result {
+    line-height: 1.5;
+  }
+  .verdict {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--color-main);
+  }
+  :lang(en) .verdict {
+    line-height: 1.35;
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 90%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 45%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.45rem;
+    background: var(--color-main);
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: white;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .answer {
+    line-height: 1.45;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 14%, white);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+  }
+
+  /* the maker's credit: a tiny ball; point at it and it bounces to show the name */
+  .credit {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+  .credit-mark {
+    flex-shrink: 0;
+    overflow: visible;
+    opacity: 0.6;
+    transition: opacity 400ms ease;
+  }
+  .credit-ball {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 380ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .credit-shadow {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    transition: transform 380ms ease;
+  }
+  .credit-name {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-muted) 60%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  .credit-link:hover .credit-mark,
+  .credit-link:focus-visible .credit-mark {
+    opacity: 1;
+  }
+  .credit-link:hover .credit-ball,
+  .credit-link:focus-visible .credit-ball {
+    transform: translateY(-6px) rotate(-40deg);
+  }
+  .credit-link:hover .credit-shadow,
+  .credit-link:focus-visible .credit-shadow {
+    transform: scale(0.6);
+  }
+  /* on touch screens there is no hover, so the name stays quietly in view */
+  @media (hover: hover) {
+    .credit-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+    }
+    .credit-link:hover .credit-text,
+    .credit-link:focus-visible .credit-text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credit-ball,
+    .credit-shadow,
+    .credit-text {
+      transition-property: opacity;
+    }
+    .credit-text,
+    .credit-link:hover .credit-ball,
+    .credit-link:focus-visible .credit-ball,
+    .credit-link:hover .credit-shadow,
+    .credit-link:focus-visible .credit-shadow {
+      transform: none;
+    }
+  }
+}

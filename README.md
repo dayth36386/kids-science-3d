@@ -39,7 +39,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/matter/README.md">The Kitchen Lab</a></b> (ครัววิทยาศาสตร์)<br>
       Materials and how they change: melting, dissolving and separating mixtures. At <a href="https://kids-science-3d.vercel.app/matter/th">/matter/th</a> and <a href="https://kids-science-3d.vercel.app/matter/en">/matter/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/force/en"><img src="docs/force/demo.webp" alt="Scrolling through the school playground: Rolly pushing and pulling the cart, bouncing off the wall, squashing the clay, then climbing the tower and falling off, faster and faster"></a>
+      <p><b><a href="docs/force/README.md">Push, Pull, Slide</a></b> (ผลัก ดึง ไถล)<br>
+      Forces and motion: pushes and pulls, gravity, friction, magnets and several forces at once. At <a href="https://kids-science-3d.vercel.app/force/th">/force/th</a> and <a href="https://kids-science-3d.vercel.app/force/en">/force/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -61,7 +65,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body` and `/matter` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter` and `/force` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -88,6 +92,7 @@ src/
     life/[lang]/       animal life-cycle lesson, at /life/th and /life/en
     body/[lang]/       body and digestion lesson, at /body/th and /body/en
     matter/[lang]/     materials lesson, at /matter/th and /matter/en
+    force/[lang]/      forces lesson, at /force/th and /force/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -102,14 +107,15 @@ src/
   life/                animal life-cycle lesson: components and lib
   body/                body and digestion lesson: components and lib
   matter/              materials lesson: components and lib
-  proxy.ts             /, /sky, /water, /life, /body and /matter to the reader's language
+  force/               forces lesson: components and lib
+  proxy.ts             /, /sky, /water, /life, /body, /matter and /force to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/
+  sky/, water/, life/, body/, matter/, force/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/
+  sky/, water/, life/, body/, matter/, force/
                        each lesson's README, demo and screenshots
 ```
 

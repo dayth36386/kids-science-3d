@@ -4,6 +4,7 @@ The site follows the seven areas of the Thai primary-school science curriculum. 
 
 Topics the live lessons already teach are not made again:
 
+- **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
 - **Materials and their properties, melting and setting, dissolving, and separating mixtures** are in [The Kitchen Lab](matter/README.md).
 - **The body, food and digestion** are in [One Bite's Journey](body/README.md).
 - **Animal life cycles** are in [Round and Round We Grow](life/README.md).
@@ -17,7 +18,7 @@ Topics the live lessons already teach are not made again:
 
 ## Phase 2: a first lesson in every empty area
 
-One Bite's Journey and The Kitchen Lab are live. The other two are next.
+One Bite's Journey, The Kitchen Lab and Push, Pull, Slide are live. My Shadow is next.
 
 | Area                         | Lesson                       | Topics                                                                  |
 | ---------------------------- | ---------------------------- | ----------------------------------------------------------------------- |
