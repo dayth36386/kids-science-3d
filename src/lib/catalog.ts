@@ -418,12 +418,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "light",
     category: "energy",
-    status: "soon",
+    status: "live",
     emoji: "🔦",
     name: { th: "เงาของฉัน", en: "My Shadow" },
     blurb: {
-      th: "ทำไมเงาเปลี่ยนขนาดได้ แสงผ่านกระจกได้แต่ผ่านไม้ไม่ได้ ลองส่องไฟแล้วดูเงาเปลี่ยนกัน",
-      en: "Why do shadows grow and shrink? Light goes through glass but not wood. Shine a torch and watch the shadows change.",
+      th: "ทำไมเงาเปลี่ยนขนาดได้ แสงผ่านกระจกได้แต่ผ่านไม้ไม่ได้ ส่องไฟฉายในห้องนอนตอนกลางคืน ดูเงาเปลี่ยน แล้วให้แสงสะท้อนกระจกเงากัน",
+      en: "Why do shadows grow and shrink? Light goes through glass but not wood. Shine a torch round a bedroom at night, watch the shadows change and bounce light off a mirror.",
     },
     keywords: {
       th: [
@@ -440,6 +440,10 @@ export const LESSONS: Lesson[] = [
         "การเคลื่อนที่ของแสง",
         "การสะท้อนของแสง",
         "กระจกเงา",
+        "แสงเดินทางเป็นเส้นตรง",
+        "ขนาดของเงา",
+        "เงายาว",
+        "เงาสั้น",
       ],
       en: [
         "light",
@@ -451,6 +455,9 @@ export const LESSONS: Lesson[] = [
         "flashlight",
         "reflection",
         "mirror",
+        "straight lines",
+        "shadow size",
+        "long shadow",
       ],
     },
   },

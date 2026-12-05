@@ -45,6 +45,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       Forces and motion: pushes and pulls, gravity, friction, magnets and several forces at once. At <a href="https://kids-science-3d.vercel.app/force/th">/force/th</a> and <a href="https://kids-science-3d.vercel.app/force/en">/force/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/light/en"><img src="docs/light/demo.webp" alt="Scrolling through the dark bedroom: the torch's straight beam, three cards whose holes line up, clear glass, tracing paper and a wooden board in the beam, then a cardboard rabbit whose shadow appears on the wall"></a>
+      <p><b><a href="docs/light/README.md">My Shadow</a></b> (เงาของฉัน)<br>
+      Light and shadows: straight lines, what light gets through, how shadows form and change size, and mirrors. At <a href="https://kids-science-3d.vercel.app/light/th">/light/th</a> and <a href="https://kids-science-3d.vercel.app/light/en">/light/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -65,7 +73,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter` and `/force` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force` and `/light` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -93,6 +101,7 @@ src/
     body/[lang]/       body and digestion lesson, at /body/th and /body/en
     matter/[lang]/     materials lesson, at /matter/th and /matter/en
     force/[lang]/      forces lesson, at /force/th and /force/en
+    light/[lang]/      light and shadows lesson, at /light/th and /light/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -108,14 +117,15 @@ src/
   body/                body and digestion lesson: components and lib
   matter/              materials lesson: components and lib
   force/               forces lesson: components and lib
-  proxy.ts             /, /sky, /water, /life, /body, /matter and /force to the reader's language
+  light/               light and shadows lesson: components and lib
+  proxy.ts             /, /sky, /water, /life, /body, /matter, /force and /light to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/
+  sky/, water/, life/, body/, matter/, force/, light/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/
+  sky/, water/, life/, body/, matter/, force/, light/
                        each lesson's README, demo and screenshots
 ```
 

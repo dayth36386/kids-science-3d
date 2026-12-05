@@ -4,6 +4,7 @@ The site follows the seven areas of the Thai primary-school science curriculum. 
 
 Topics the live lessons already teach are not made again:
 
+- **Light travelling in straight lines, transparent, translucent and opaque materials, how shadows form and change size and length, and mirrors** are in [My Shadow](light/README.md).
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
 - **Materials and their properties, melting and setting, dissolving, and separating mixtures** are in [The Kitchen Lab](matter/README.md).
 - **The body, food and digestion** are in [One Bite's Journey](body/README.md).
@@ -16,16 +17,16 @@ Topics the live lessons already teach are not made again:
 - The home page groups the lessons into the seven areas, with a row of buttons to jump to each one.
 - Search finds lessons by name, by curriculum topic and by the sections and steps inside them, in Thai or English. It forgives missing or wrong tone marks, and each match links straight to its section.
 
-## Phase 2: a first lesson in every empty area
+## Phase 2: a first lesson in every empty area (done)
 
-One Bite's Journey, The Kitchen Lab and Push, Pull, Slide are live. My Shadow is next.
+Every area now has a live lesson: One Bite's Journey, The Kitchen Lab, Push, Pull, Slide and My Shadow joined the first three.
 
 | Area                         | Lesson                       | Topics                                                                  |
 | ---------------------------- | ---------------------------- | ----------------------------------------------------------------------- |
 | 🫀 The human body            | One Bite's Journey (`/body`) | Organs and what they do, food and nutrients, the path from mouth to gut |
 | 🧊 Materials and matter      | The Kitchen Lab (`/matter`)  | Wood, metal and rubber, melting and freezing, dissolving, separating    |
 | 🧲 Forces and motion         | Push, Pull, Slide (`/force`) | Pushing and pulling, gravity, friction, magnets, several forces at once |
-| 💡 Light, sound, electricity | My Shadow (`/light`)         | How shadows form, transparent, translucent and opaque materials         |
+| 💡 Light, sound, electricity | My Shadow (`/light`)         | Straight lines, see-through materials, shadows and their sizes, mirrors |
 
 ## Phase 3: filling out the areas
 
