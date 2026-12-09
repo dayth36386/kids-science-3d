@@ -75,7 +75,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/circuit/README.md">Light It Up!</a></b> (ไฟติดแล้ว!)<br>
       Simple circuits, switches, conductors and insulators, bulbs in series and in parallel, and staying safe with electricity. At <a href="https://kids-science-3d.vercel.app/circuit/th">/circuit/th</a> and <a href="https://kids-science-3d.vercel.app/circuit/en">/circuit/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/wind/en"><img src="docs/wind/demo.webp" alt="Scrolling along the beach: arrows of cool air blow in off the sea and warm air rises over the land, then night falls and the arrows turn round to blow out to sea"></a>
+      <p><b><a href="docs/wind/README.md">Where the Wind Comes From</a></b> (ลมพัดมาจากไหน)<br>
+      What wind is, why warm air rises, land and sea breezes, dew and fog at dawn, and the monsoons. At <a href="https://kids-science-3d.vercel.app/wind/th">/wind/th</a> and <a href="https://kids-science-3d.vercel.app/wind/en">/wind/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -97,7 +101,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound` and `/circuit` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit` and `/wind` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -130,6 +134,7 @@ src/
     food-chain/[lang]/ food chains lesson, at /food-chain/th and /food-chain/en
     sound/[lang]/      sound lesson, at /sound/th and /sound/en
     circuit/[lang]/    electric circuits lesson, at /circuit/th and /circuit/en
+    wind/[lang]/       wind lesson, at /wind/th and /wind/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -150,14 +155,15 @@ src/
   food-chain/          food chains lesson: components and lib
   sound/               sound lesson: components and lib
   circuit/             electric circuits lesson: components and lib
+  wind/                wind lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/
                        each lesson's README, demo and screenshots
 ```
 

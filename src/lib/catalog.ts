@@ -639,12 +639,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "wind",
     category: "earth",
-    status: "soon",
+    status: "live",
     emoji: "🪁",
     name: { th: "ลมพัดมาจากไหน", en: "Where the Wind Comes From" },
     blurb: {
-      th: "กลางวันลมพัดจากทะเลเข้าฝั่ง กลางคืนพัดกลับ เช้ามืดมีหมอกลอยต่ำ มาดูอากาศที่ชายทะเลทั้งวันกัน",
-      en: "By day the breeze blows in from the sea, at night it blows back out, and at dawn the fog hangs low. Watch a day of weather at the beach.",
+      th: "กลางวันลมพัดจากทะเลเข้าฝั่ง กลางคืนพัดกลับ เช้ามืดมีหมอกลอยต่ำ ไปชายทะเลกับน้องว่าว ดูว่าลมเกิดจากอะไร ลมมรสุมนำฤดูฝนมาอย่างไร แล้วลองหมุนเวลาดูลมเอง",
+      en: "By day the breeze blows in from the sea, at night it blows back out, and at dawn the fog hangs low. Spend a day at the beach with Kit the kite, find out what makes the wind blow and how monsoons bring the rain, then turn the day yourself.",
     },
     keywords: {
       th: [
