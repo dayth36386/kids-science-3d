@@ -93,6 +93,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       Floods, landslides, earthquakes, tsunamis and storms: how they happen and how to stay safe, with an emergency bag and a safety drill. At <a href="https://kids-science-3d.vercel.app/hazards/th">/hazards/th</a> and <a href="https://kids-science-3d.vercel.app/hazards/en">/hazards/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/planets/en"><img src="docs/planets/demo.webp" alt="Scrolling from the whole Solar System going round the Sun in to Earth turning with its Moon, then out to Saturn and its rings"></a>
+      <p><b><a href="docs/planets/README.md">The Sun's Family</a></b> (ครอบครัวดวงอาทิตย์)<br>
+      The Sun, the eight planets, the asteroid belt, Pluto and a comet, with Nova the rocket and a trip round the planets. At <a href="https://kids-science-3d.vercel.app/planets/th">/planets/th</a> and <a href="https://kids-science-3d.vercel.app/planets/en">/planets/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -113,7 +121,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks` and `/hazards` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards` and `/planets` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -149,6 +157,7 @@ src/
     wind/[lang]/       wind lesson, at /wind/th and /wind/en
     rocks/[lang]/      rocks lesson, at /rocks/th and /rocks/en
     hazards/[lang]/    natural hazards lesson, at /hazards/th and /hazards/en
+    planets/[lang]/    Solar System lesson, at /planets/th and /planets/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -172,16 +181,17 @@ src/
   wind/                wind lesson: components and lib
   rocks/               rocks and fossils lesson: components and lib
   hazards/             natural hazards lesson: components and lib
+  planets/             Solar System lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/
+  hazards/, planets/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/
+  hazards/, planets/
                        each lesson's README, demo and screenshots
 ```
 

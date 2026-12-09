@@ -487,6 +487,12 @@ body {
     --plate-ink: #12301f;
   }
 
+  .door-planets {
+    --glow: #ffb547;
+    --plate: #e9ecf7;
+    --plate-ink: #111c3d;
+  }
+
   /* an arch: a half circle on top of a tall frame, leaning towards the pointer */
   .door-arch {
     position: relative;

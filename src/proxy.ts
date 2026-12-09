@@ -30,5 +30,6 @@ export const config = {
     "/wind",
     "/rocks",
     "/hazards",
+    "/planets",
   ],
 };

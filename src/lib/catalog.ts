@@ -760,12 +760,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "planets",
     category: "space",
-    status: "soon",
+    status: "live",
     emoji: "🪐",
     name: { th: "ครอบครัวดวงอาทิตย์", en: "The Sun's Family" },
     blurb: {
-      th: "ดาวเคราะห์ 8 ดวงโคจรรอบดวงอาทิตย์ ดวงไหนร้อน ดวงไหนหนาว ดวงไหนมีวงแหวน มาบินเที่ยวระบบสุริยะกัน",
-      en: "Eight planets go round the Sun. Which are hot, which are cold, which have rings? Take a trip through the Solar System.",
+      th: "ดาวเคราะห์ 8 ดวงโคจรรอบดวงอาทิตย์ ดวงไหนร้อน ดวงไหนหนาว ดวงไหนมีวงแหวน ขึ้นจรวดไปกับน้องโนวา แล้วดูว่าไปชั่งน้ำหนักบนดาวดวงอื่นจะได้เท่าไร",
+      en: "Eight planets go round the Sun. Which are hot, which are cold, which have rings? Fly round the Solar System with Nova the rocket, then find out what you'd weigh on other planets.",
     },
     keywords: {
       th: [
