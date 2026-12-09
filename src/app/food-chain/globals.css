@@ -1,0 +1,765 @@
+@import "tailwindcss";
+
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it
+ * is tall the text sits on the left with the field beside it ("side"); on an upright screen, phone or
+ * tablet, the text sits at the bottom with the field above it.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the field */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
+
+/* Rice fields under a clear afternoon sky: the pale blue-green of the sky over wet paddies for the page, deep paddy
+   green for words, and Zip the dragonfly's turquoise for buttons. Each section wears a colour from the field: the
+   earth of the meadow for the food chain, buffalo brown for the eaters, mushroom plum for the decomposers, rice green
+   for the food web and pond blue for animal homes. Every one of them is dark enough to read as a heading on white. */
+@theme {
+  --color-mist: #e7f1ee; /* page */
+  --color-panel: #ffffff; /* cards on top of the stage */
+  --color-ink: #17322a; /* primary text */
+  --color-muted: #4a6158; /* secondary text */
+  --color-main: #36c0c9; /* Zip the dragonfly: buttons */
+  --color-main-dark: #138f99;
+  --color-main-ink: #0b6a72; /* Zip's turquoise, dark enough to read as text */
+  --color-on-main: #03292c; /* words on Zip's turquoise */
+  --color-chain: #a64b14;
+  --color-eaters: #7e5420;
+  --color-decomposers: #7a3f86;
+  --color-web: #2e7a2c;
+  --color-homes: #1a68a3;
+  --color-zip: #36c0c9; /* Zip's body */
+  --color-shade: #17322a; /* soft shadows under cards */
+  --color-leaf: #2f8f3e; /* right answers */
+  --color-coral: #c0392b; /* wrong answers */
+
+  --font-display: var(--font-kodchasan), ui-rounded, sans-serif;
+  --font-sans: var(--font-plex-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* each section of the lesson wears the colour of its corner of the field */
+:root,
+[data-tone="chain"] {
+  --tone: var(--color-chain);
+}
+[data-tone="eaters"] {
+  --tone: var(--color-eaters);
+}
+[data-tone="decomposers"] {
+  --tone: var(--color-decomposers);
+}
+[data-tone="web"] {
+  --tone: var(--color-web);
+}
+[data-tone="homes"] {
+  --tone: var(--color-homes);
+}
+
+html {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* IBM Plex Sans Thai Looped stacks Thai marks 1.22em above the line and 0.37em below it: Thai lines are kept
+   at least 1.6 apart */
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-main) 40%, white);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* a wash of mist between the 3D field and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-mist) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 85%, transparent) 44%,
+      transparent 64%
+    );
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 58vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-mist) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-mist) 72%, transparent) 56%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-mist) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 60%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 4.9; /* ใครกินใคร: 4.69em */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 8.7; /* Who Eats Whom?: 8.54em */
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-mist) 90%, transparent);
+  }
+
+  /*
+   * Kodchasan is round and friendly, with looped Thai letters, like the hand-lettered signs at a village market. At
+   * 600 its stacked Thai marks (ปั้, ฟื้) reach 1.19em above the baseline and its low vowels and tails (ฎ, กู) 0.35em
+   * under it, so Thai lines in it need 1.54 between them or a mark touches the line above; they get 1.55. English
+   * needs 1.25.
+   */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.25;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.25;
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    }
+    .display-2 {
+      font-size: 1.45rem;
+    }
+  }
+
+  /* upright screens: a tall block of text gets its own card so the field behind it doesn't get in the way */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .phone-card {
+      padding: 1.1rem 1.15rem 1rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+    /* the field can reach up behind a heading here, so headings get a firmer glow to stand on */
+    .reading :is(.display-1, .display-2) {
+      text-shadow:
+        0 0 2px color-mix(in srgb, var(--color-mist) 95%, transparent),
+        0 0 8px color-mix(in srgb, var(--color-mist) 90%, transparent),
+        0 0 18px color-mix(in srgb, var(--color-mist) 80%, transparent);
+    }
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a white card with a stripe down its side in the colour of the section's part */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem 1.5rem;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(var(--tone), var(--tone)) left / 0.4rem 100% no-repeat,
+      color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 50%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.55;
+    color: var(--tone);
+  }
+  :lang(en) .step-title {
+    line-height: 1.3;
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem 1.25rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+  }
+
+  /* step markers: seeds that fill in as the section goes on; the one being told grows bigger */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    background: white;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease,
+      scale 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: color-mix(in srgb, var(--tone) 35%, white);
+  }
+  .step-dot[aria-current]::before {
+    background: var(--tone);
+    border-color: var(--tone);
+    scale: 1.3;
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--tone);
+    color: white;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-main {
+    background: var(--color-main);
+    color: var(--color-on-main);
+    box-shadow:
+      0 3px 0 var(--color-main-dark),
+      0 10px 24px -10px
+        color-mix(in srgb, var(--color-main-dark) 80%, transparent);
+  }
+  .btn-main:hover {
+    background: #ffc23f;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to things in the field: white pills, edged in the colour of what they name */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.05rem 0.8rem 0.1rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: color-mix(in srgb, white 93%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 4px 14px -8px
+      color-mix(in srgb, var(--color-shade) 70%, transparent);
+    user-select: none;
+  }
+  :lang(en) .label {
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .label {
+      font-size: 0.8125rem;
+      padding-inline: 0.6rem;
+    }
+  }
+  .label-zip {
+    background: #e4fbfc;
+    border-color: var(--color-main-dark);
+  }
+  .label-plant {
+    border-color: var(--color-web);
+    color: #22611f;
+  }
+  .label-animal {
+    border-color: var(--color-eaters);
+    color: #6a4519;
+  }
+  .label-role {
+    background: #fff7e0;
+    border-color: #e39a12;
+    color: #7a4a00;
+  }
+  .label-sun {
+    background: #fff8e0;
+    border-color: #f4b01b;
+    color: #7d5300;
+  }
+  .label-rot {
+    border-color: var(--color-decomposers);
+    color: #66326f;
+  }
+  .label-water {
+    border-color: #2f86d6;
+    color: #1d5f9e;
+  }
+
+  /* loading: Zip darting to and fro, wings a blur */
+  .loader-zip {
+    position: relative;
+    width: 2.6rem;
+    height: 0.5rem;
+    border-radius: 0.25rem 0.5rem 0.5rem 0.25rem;
+    background: linear-gradient(90deg, #138f99, var(--color-zip) 60%, #1b5d8f);
+    animation: dart 2.6s ease-in-out infinite;
+  }
+  .loader-zip::before,
+  .loader-zip::after {
+    content: "";
+    position: absolute;
+    left: 1.2rem;
+    width: 1.1rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, white 75%, #bfeff3);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    animation: whirr 0.1s linear infinite alternate;
+  }
+  .loader-zip::before {
+    top: -0.55rem;
+    rotate: -14deg;
+  }
+  .loader-zip::after {
+    bottom: -0.55rem;
+    rotate: 14deg;
+  }
+  @keyframes dart {
+    0%,
+    100% {
+      transform: translate(-1.4rem, 0);
+    }
+    40% {
+      transform: translate(1.2rem, -0.4rem);
+    }
+    55% {
+      transform: translate(1.2rem, -0.4rem);
+    }
+    80% {
+      transform: translate(-0.6rem, 0.4rem);
+    }
+  }
+  @keyframes whirr {
+    to {
+      scale: 1 0.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-zip,
+    .loader-zip::before,
+    .loader-zip::after {
+      animation: none;
+    }
+  }
+
+  /* the playground: who disappears from the paddy, and how many of each are left */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pick {
+    min-height: 2.6rem;
+    padding: 0.2rem 0.95rem;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: white;
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .pick {
+    line-height: 1.4;
+  }
+  .pick:hover {
+    border-color: var(--color-ink);
+  }
+  .pick[aria-pressed="true"] {
+    border-color: var(--color-main-dark);
+    background: color-mix(in srgb, var(--color-main) 22%, white);
+    color: var(--color-main-ink);
+  }
+  .result {
+    padding: 0.7rem 1rem 0.8rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-shadow: none;
+  }
+  :lang(en) .result {
+    line-height: 1.5;
+  }
+  .verdict {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--color-web);
+  }
+  :lang(en) .verdict {
+    line-height: 1.35;
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 45%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.45rem;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: white;
+    color: var(--color-ink);
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .answer {
+    line-height: 1.45;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 14%, white);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+  }
+
+  /* the maker's credit: a tiny leaf; point at it and a caterpillar peeks out to show the name */
+  .credit {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+  .credit-mark {
+    flex-shrink: 0;
+    overflow: visible;
+    opacity: 0.65;
+    transition: opacity 400ms ease;
+  }
+  .credit-bug {
+    transform: translate(-7px, 9px) scale(0.6);
+    transform-origin: 16px 24px;
+    transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .credit-leaf {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    transition: transform 300ms ease;
+  }
+  .credit-name {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-muted) 60%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  .credit-link:hover .credit-mark,
+  .credit-link:focus-visible .credit-mark {
+    opacity: 1;
+  }
+  .credit-link:hover .credit-bug,
+  .credit-link:focus-visible .credit-bug {
+    transform: none;
+  }
+  .credit-link:hover .credit-leaf,
+  .credit-link:focus-visible .credit-leaf {
+    transform: rotate(10deg);
+  }
+  /* on touch screens there is no hover, so the name stays quietly in view */
+  @media (hover: hover) {
+    .credit-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+    }
+    .credit-link:hover .credit-text,
+    .credit-link:focus-visible .credit-text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credit-sprout,
+    .credit-seed,
+    .credit-text {
+      transition-property: opacity;
+    }
+    .credit-text,
+    .credit-link:hover .credit-seed,
+    .credit-link:focus-visible .credit-seed {
+      transform: none;
+    }
+  }
+}
+
+@layer components {
+  .tally {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tally-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-web) 10%, white);
+    font-size: 0.9375rem;
+  }
+  .tally-item dd {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-web);
+    font-variant-numeric: tabular-nums;
+  }
+}

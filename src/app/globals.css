@@ -451,6 +451,12 @@ body {
     --plate-ink: #173b2a;
   }
 
+  .door-food-chain {
+    --glow: #36c0c9;
+    --plate: #e7f1ee;
+    --plate-ink: #17322a;
+  }
+
   /* an arch: a half circle on top of a tall frame, leaning towards the pointer */
   .door-arch {
     position: relative;

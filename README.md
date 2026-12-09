@@ -57,6 +57,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       What each part of a plant does: roots, the stem, leaves making food, and flowers turning into fruit and seeds. At <a href="https://kids-science-3d.vercel.app/plant/th">/plant/th</a> and <a href="https://kids-science-3d.vercel.app/plant/en">/plant/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/food-chain/en"><img src="docs/food-chain/demo.webp" alt="Scrolling into the meadow: the sun shining on the grass, then orange arrows joining the grass, the grasshopper, the frog, the snake on its rock and the hawk on its post"></a>
+      <p><b><a href="docs/food-chain/README.md">Who Eats Whom?</a></b> (ใครกินใคร)<br>
+      Food chains and food webs, plant-eaters and meat-eaters, decomposers, and how animals fit where they live. At <a href="https://kids-science-3d.vercel.app/food-chain/th">/food-chain/th</a> and <a href="https://kids-science-3d.vercel.app/food-chain/en">/food-chain/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -77,7 +85,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light` and `/plant` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant` and `/food-chain` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -107,6 +115,7 @@ src/
     force/[lang]/      forces lesson, at /force/th and /force/en
     light/[lang]/      light and shadows lesson, at /light/th and /light/en
     plant/[lang]/      parts of a plant lesson, at /plant/th and /plant/en
+    food-chain/[lang]/ food chains lesson, at /food-chain/th and /food-chain/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -124,14 +133,15 @@ src/
   force/               forces lesson: components and lib
   light/               light and shadows lesson: components and lib
   plant/               parts of a plant lesson: components and lib
-  proxy.ts             /, /sky, /water, /life, /body, /matter, /force and /light to the reader's language
+  food-chain/          food chains lesson: components and lib
+  proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/
                        each lesson's README, demo and screenshots
 ```
 

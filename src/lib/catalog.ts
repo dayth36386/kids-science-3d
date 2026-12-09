@@ -512,12 +512,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "food-chain",
     category: "living",
-    status: "soon",
+    status: "live",
     emoji: "🦅",
     name: { th: "ใครกินใคร", en: "Who Eats Whom?" },
     blurb: {
-      th: "หญ้า ตั๊กแตน กบ งู เหยี่ยว ต่อกันเป็นโซ่อาหาร แล้วสัตว์แต่ละชนิดก็ปรับตัวให้อยู่ในบ้านของมันได้",
-      en: "Grass, grasshopper, frog, snake, hawk: links in a food chain. And each animal is built to live where it lives.",
+      th: "หญ้า ตั๊กแตน กบ งู เหยี่ยว ต่อกันเป็นโซ่อาหาร บินสำรวจทุ่งนากับน้องปอแมลงปอ ดูผู้ย่อยสลายทำงาน แล้วลองเอาสัตว์ออกจากนาข้าวสักชนิด",
+      en: "Grass, grasshopper, frog, snake, hawk: links in a food chain. Walk a rice field with Zip the dragonfly, watch the decomposers at work, then take one animal out of the paddy.",
     },
     keywords: {
       th: [

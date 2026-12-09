@@ -24,5 +24,6 @@ export const config = {
     "/force",
     "/light",
     "/plant",
+    "/food-chain",
   ],
 };

@@ -1,4 +1,5 @@
 import { LESSONS as BODY } from "@/body/lib/content";
+import { LESSONS as FOOD_CHAIN } from "@/food-chain/lib/content";
 import { LESSONS as FORCE } from "@/force/lib/content";
 import { LESSONS as LIFE } from "@/life/lib/content";
 import { LESSONS as LIGHT } from "@/light/lib/content";
@@ -28,6 +29,7 @@ const SECTIONS: Record<string, Section[]> = {
   force: FORCE,
   light: LIGHT,
   plant: PLANT,
+  "food-chain": FOOD_CHAIN,
 };
 
 /** Every lesson, ready for search in one language. Built on the server; only titles and folded text go to the page. */
