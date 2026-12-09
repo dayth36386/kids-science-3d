@@ -1,0 +1,780 @@
+@import "tailwindcss";
+
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it
+ * is tall the text sits on the left with the room beside it ("side"); on an upright screen, phone or
+ * tablet, the text sits at the bottom with the room above it.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the room */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
+
+/* A safety drill: cool rain-cloud grey for the page, deep navy for words, and the green of an emergency-exit sign
+   for buttons, the way to safety. Each section wears the colour of its hazard: exit green for getting ready, river
+   blue for floods, mud brown for landslides, warning red for earthquakes, deep sea teal for tsunamis, and storm
+   indigo for storms. Every one of them is dark enough to read as a heading on white. */
+@theme {
+  --color-mist: #eef1f4; /* page */
+  --color-panel: #ffffff; /* cards on top of the stage */
+  --color-ink: #1d2a35; /* primary text */
+  --color-muted: #4d5b66; /* secondary text */
+  --color-main: #3fcf82; /* an exit sign's green: buttons */
+  --color-main-dark: #16a05a;
+  --color-main-ink: #0f7a43; /* the green, dark enough to read as text */
+  --color-on-main: #062814; /* words on the green */
+  --color-ready: #0f7a43;
+  --color-flood: #1f63a8;
+  --color-landslide: #8a5424;
+  --color-quake: #b8322a;
+  --color-tsunami: #0d6c84;
+  --color-storm: #4a4aa8;
+  --color-tao: #4f8a35; /* Tao's shell green */
+  --color-shade: #1d2a35; /* soft shadows under cards */
+  --color-leaf: #2f8f3e; /* right answers */
+  --color-coral: #c0392b; /* wrong answers */
+
+  --font-display: var(--font-prompt), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-plex-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* each section of the lesson wears the colour of its hazard */
+:root,
+[data-tone="ready"] {
+  --tone: var(--color-ready);
+}
+[data-tone="flood"] {
+  --tone: var(--color-flood);
+}
+[data-tone="landslide"] {
+  --tone: var(--color-landslide);
+}
+[data-tone="quake"] {
+  --tone: var(--color-quake);
+}
+[data-tone="tsunami"] {
+  --tone: var(--color-tsunami);
+}
+[data-tone="storm"] {
+  --tone: var(--color-storm);
+}
+html {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* IBM Plex Sans Thai Looped stacks Thai marks 1.22em above the line and 0.37em below it: Thai lines are kept
+   at least 1.6 apart */
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-main) 40%, white);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* a wash of paper between the 3D room and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-mist) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 85%, transparent) 44%,
+      transparent 64%
+    );
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 58vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-mist) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-mist) 72%, transparent) 56%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-mist) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 60%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 7.4; /* รู้ทันภัยธรรมชาติ: 7.06em */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 16.9; /* Staying Safe When Nature Strikes: 16.49em */
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-mist) 90%, transparent);
+  }
+
+  /*
+   * Prompt is plain and sturdy, like the words on a safety sign; it is set in its semibold. Its stacked Thai marks
+   * (ปั้, ฟื้) reach 1.03em above the baseline and its tails (ฎ, กู) 0.28em under it, so Thai lines in it need 1.31
+   * between them; they get 1.6 to breathe. English needs 1.15.
+   */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.2;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.2vw, 3rem);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.2;
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    }
+    .display-2 {
+      font-size: 1.45rem;
+    }
+  }
+
+  /* upright screens: a tall block of text gets its own card so the room behind it doesn't get in the way */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .phone-card {
+      padding: 1.1rem 1.15rem 1rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+    /* the room can reach up behind a heading here, so headings get a firmer glow to stand on */
+    .reading :is(.display-1, .display-2) {
+      text-shadow:
+        0 0 2px color-mix(in srgb, var(--color-mist) 95%, transparent),
+        0 0 8px color-mix(in srgb, var(--color-mist) 90%, transparent),
+        0 0 18px color-mix(in srgb, var(--color-mist) 80%, transparent);
+    }
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a white card with a stripe down its side in the colour of the section's part */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem 1.5rem;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(var(--tone), var(--tone)) left / 0.4rem 100% no-repeat,
+      color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 50%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--tone);
+  }
+  :lang(en) .step-title {
+    line-height: 1.2;
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem 1.25rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+  }
+
+  /* step markers: seeds that fill in as the section goes on; the one being told grows bigger */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    background: white;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease,
+      scale 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: color-mix(in srgb, var(--tone) 35%, white);
+  }
+  .step-dot[aria-current]::before {
+    background: var(--tone);
+    border-color: var(--tone);
+    scale: 1.3;
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--tone);
+    color: white;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-main {
+    background: var(--color-main);
+    color: var(--color-on-main);
+    box-shadow:
+      0 3px 0 var(--color-main-dark),
+      0 10px 24px -10px
+        color-mix(in srgb, var(--color-main-dark) 80%, transparent);
+  }
+  .btn-main:hover {
+    background: #ff9a62;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to things in the room: white pills, edged in the colour of what they name */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.05rem 0.8rem 0.1rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: color-mix(in srgb, white 93%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 4px 14px -8px
+      color-mix(in srgb, var(--color-shade) 70%, transparent);
+    user-select: none;
+  }
+  :lang(en) .label {
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .label {
+      font-size: 0.8125rem;
+      padding-inline: 0.6rem;
+    }
+  }
+  .label-tao {
+    background: #eef7e6;
+    border-color: var(--color-tao);
+    color: #2f5a1f;
+  }
+  .label-thing {
+    border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+  .label-water {
+    background: #eaf3ff;
+    border-color: #2f7fd6;
+    color: #1d4f8c;
+  }
+  .label-mud {
+    background: #f8efe4;
+    border-color: #a8692e;
+    color: #6b3f16;
+  }
+  .label-quake {
+    background: #fdeceb;
+    border-color: #d23b2f;
+    color: #8f2219;
+  }
+  .label-sea {
+    background: #e6f5f7;
+    border-color: #148aa6;
+    color: #0b5566;
+  }
+  .label-storm {
+    background: #eeeefb;
+    border-color: #5c5cc4;
+    color: #34348a;
+  }
+  .label-safe {
+    background: #e6f8ee;
+    border-color: #16a05a;
+    color: #0c6236;
+  }
+
+  /* loading: a glow spreading out from a lit dot, ring after ring */
+  .loader-glow {
+    position: relative;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--color-main-dark);
+  }
+  .loader-glow::before,
+  .loader-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-main-dark);
+    animation: ring 1.6s ease-out infinite;
+  }
+  .loader-glow::after {
+    animation-delay: 0.8s;
+  }
+  @keyframes ring {
+    from {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(4.2);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-glow::before,
+    .loader-glow::after {
+      animation: none;
+      transform: scale(2.2);
+      opacity: 0.5;
+    }
+  }
+
+  /* the safety drill: pick a hazard, then pick what Tao should do */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pick {
+    min-height: 2.6rem;
+    padding: 0.2rem 0.95rem;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: white;
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .pick {
+    line-height: 1.4;
+  }
+  .pick:hover {
+    border-color: var(--color-ink);
+  }
+  .pick[aria-pressed="true"] {
+    border-color: var(--color-main-dark);
+    background: color-mix(in srgb, var(--color-main) 22%, white);
+    color: var(--color-main-ink);
+  }
+  /* each hazard wears a dot of its section's colour */
+  .pick-dot {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    vertical-align: 0.05em;
+    background: var(--dot);
+  }
+  [data-hazard="flood"] {
+    --dot: var(--color-flood);
+  }
+  [data-hazard="landslide"] {
+    --dot: var(--color-landslide);
+  }
+  [data-hazard="quake"] {
+    --dot: var(--color-quake);
+  }
+  [data-hazard="tsunami"] {
+    --dot: var(--color-tsunami);
+  }
+  [data-hazard="storm"] {
+    --dot: var(--color-storm);
+  }
+  .what {
+    color: var(--color-muted);
+  }
+  /* the three things Tao could do, one under another */
+  .choice-list {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .choice {
+    border-radius: 0.9rem;
+    text-align: left;
+    padding-block: 0.35rem;
+  }
+  .choice[data-ok="true"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 12%, white);
+    color: #1f5f29;
+  }
+  .choice[data-ok="false"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+    color: #8a2419;
+  }
+  .result {
+    padding: 0.7rem 1rem 0.8rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-shadow: none;
+  }
+  :lang(en) .result {
+    line-height: 1.5;
+  }
+  .verdict {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--color-main-ink);
+  }
+  :lang(en) .verdict {
+    line-height: 1.2;
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 45%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.45rem;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: white;
+    color: var(--color-ink);
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .answer {
+    line-height: 1.45;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 14%, white);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+  }
+
+  /* the maker's credit: a tiny turtle; point at it and it tucks its head in to show the name */
+  .credit {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+  .credit-mark {
+    flex-shrink: 0;
+    overflow: visible;
+    opacity: 0.65;
+    transition: opacity 400ms ease;
+  }
+  .credit-head {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    transition: transform 350ms cubic-bezier(0.3, 1.3, 0.5, 1);
+  }
+  .credit-name {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-muted) 60%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  .credit-link:hover .credit-mark,
+  .credit-link:focus-visible .credit-mark {
+    opacity: 1;
+  }
+  .credit-link:hover .credit-head,
+  .credit-link:focus-visible .credit-head {
+    transform: scale(0.35);
+  }
+  /* on touch screens there is no hover, so the name stays quietly in view */
+  @media (hover: hover) {
+    .credit-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+    }
+    .credit-link:hover .credit-text,
+    .credit-link:focus-visible .credit-text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credit-text {
+      transition-property: opacity;
+      transform: none;
+    }
+    .credit-head {
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  /* the drill's answer: green when Tao is safe, red when it was dangerous */
+  .result[data-ok="true"] .verdict {
+    color: var(--color-leaf);
+  }
+  .result[data-ok="false"] .verdict {
+    color: var(--color-coral);
+  }
+}

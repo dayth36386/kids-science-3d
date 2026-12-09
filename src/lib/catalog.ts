@@ -721,12 +721,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "hazards",
     category: "earth",
-    status: "soon",
+    status: "live",
     emoji: "⛑️",
     name: { th: "รู้ทันภัยธรรมชาติ", en: "Staying Safe When Nature Strikes" },
     blurb: {
-      th: "น้ำท่วม ดินถล่ม แผ่นดินไหว สึนามิ และพายุ เกิดขึ้นได้ยังไง และเราควรทำตัวยังไงให้ปลอดภัย",
-      en: "Floods, landslides, earthquakes, tsunamis and storms: how they happen, and how to keep yourself safe.",
+      th: "น้ำท่วม ดินถล่ม แผ่นดินไหว สึนามิ และพายุ เกิดขึ้นได้ยังไง ผ่าดูใต้ดินกับน้องเต่า แล้วลองซ้อมรับมือภัยว่าควรทำอะไรให้ปลอดภัย",
+      en: "Floods, landslides, earthquakes, tsunamis and storms: how they happen and how to stay safe. Look under the ground with Tao the turtle, then try the safety drill yourself.",
     },
     keywords: {
       th: [

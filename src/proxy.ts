@@ -29,5 +29,6 @@ export const config = {
     "/circuit",
     "/wind",
     "/rocks",
+    "/hazards",
   ],
 };

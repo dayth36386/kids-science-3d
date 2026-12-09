@@ -87,7 +87,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/rocks/README.md">Secrets in the Rocks</a></b> (ความลับในก้อนหิน)<br>
       What rocks are made of, igneous, sedimentary and metamorphic rocks, rocks wearing away, layers, fossils, and the rock cycle. At <a href="https://kids-science-3d.vercel.app/rocks/th">/rocks/th</a> and <a href="https://kids-science-3d.vercel.app/rocks/en">/rocks/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/hazards/en"><img src="docs/hazards/demo.webp" alt="Scrolling down to the cut face of a block of land: rock slips along a crack under the village and rings of shaking spread out, then a tsunami runs up the beach"></a>
+      <p><b><a href="docs/hazards/README.md">Staying Safe When Nature Strikes</a></b> (รู้ทันภัยธรรมชาติ)<br>
+      Floods, landslides, earthquakes, tsunamis and storms: how they happen and how to stay safe, with an emergency bag and a safety drill. At <a href="https://kids-science-3d.vercel.app/hazards/th">/hazards/th</a> and <a href="https://kids-science-3d.vercel.app/hazards/en">/hazards/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -109,7 +113,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind` and `/rocks` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks` and `/hazards` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -144,6 +148,7 @@ src/
     circuit/[lang]/    electric circuits lesson, at /circuit/th and /circuit/en
     wind/[lang]/       wind lesson, at /wind/th and /wind/en
     rocks/[lang]/      rocks lesson, at /rocks/th and /rocks/en
+    hazards/[lang]/    natural hazards lesson, at /hazards/th and /hazards/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -166,14 +171,17 @@ src/
   circuit/             electric circuits lesson: components and lib
   wind/                wind lesson: components and lib
   rocks/               rocks and fossils lesson: components and lib
+  hazards/             natural hazards lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
+  hazards/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
+  hazards/
                        each lesson's README, demo and screenshots
 ```
 
