@@ -81,6 +81,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       What wind is, why warm air rises, land and sea breezes, dew and fog at dawn, and the monsoons. At <a href="https://kids-science-3d.vercel.app/wind/th">/wind/th</a> and <a href="https://kids-science-3d.vercel.app/wind/en">/wind/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/rocks/en"><img src="docs/rocks/demo.webp" alt="Scrolling down to the cut face of a block of land: magma glows under a volcano cut in half, then lava cools into black basalt columns"></a>
+      <p><b><a href="docs/rocks/README.md">Secrets in the Rocks</a></b> (ความลับในก้อนหิน)<br>
+      What rocks are made of, igneous, sedimentary and metamorphic rocks, rocks wearing away, layers, fossils, and the rock cycle. At <a href="https://kids-science-3d.vercel.app/rocks/th">/rocks/th</a> and <a href="https://kids-science-3d.vercel.app/rocks/en">/rocks/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -101,7 +109,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit` and `/wind` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind` and `/rocks` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -135,6 +143,7 @@ src/
     sound/[lang]/      sound lesson, at /sound/th and /sound/en
     circuit/[lang]/    electric circuits lesson, at /circuit/th and /circuit/en
     wind/[lang]/       wind lesson, at /wind/th and /wind/en
+    rocks/[lang]/      rocks lesson, at /rocks/th and /rocks/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -156,14 +165,15 @@ src/
   sound/               sound lesson: components and lib
   circuit/             electric circuits lesson: components and lib
   wind/                wind lesson: components and lib
+  rocks/               rocks and fossils lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/
                        each lesson's README, demo and screenshots
 ```
 

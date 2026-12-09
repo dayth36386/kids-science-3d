@@ -5,6 +5,7 @@ import { LESSONS as LIFE } from "@/life/lib/content";
 import { LESSONS as LIGHT } from "@/light/lib/content";
 import { LESSONS as CIRCUIT } from "@/circuit/lib/content";
 import { LESSONS as WIND } from "@/wind/lib/content";
+import { LESSONS as ROCKS } from "@/rocks/lib/content";
 import { LESSONS as PLANT } from "@/plant/lib/content";
 import { LESSONS as SOUND } from "@/sound/lib/content";
 import { LESSONS as MATTER } from "@/matter/lib/content";
@@ -36,6 +37,7 @@ const SECTIONS: Record<string, Section[]> = {
   sound: SOUND,
   circuit: CIRCUIT,
   wind: WIND,
+  rocks: ROCKS,
 };
 
 /** Every lesson, ready for search in one language. Built on the server; only titles and folded text go to the page. */

@@ -8,6 +8,7 @@ Topics the live lessons already teach are not made again:
 - **How shaking makes sound, sound travelling through air and along a string, high and low notes, loud and soft sounds and how they fade with distance, the parts of the ear, echoes, and protecting your ears from loud noise** are in [Where Sounds Come From](sound/README.md).
 - **Simple circuits and what a battery's + and − ends are, what happens at a gap, inside a filament bulb, switches, conductors and insulators, what a cable is made of, more batteries, bulbs in series and in parallel, and safety with sockets and worn cables** are in [Light It Up!](circuit/README.md).
 - **What wind is, why warm air rises, land and sea breezes and why they turn round between day and night, how fishing boats once sailed with them, dew and fog at dawn, and the southwest and northeast monsoons** are in [Where the Wind Comes From](wind/README.md).
+- **What rocks are made of, igneous rocks from magma and lava, rocks wearing away and being carried by rivers, sediment settling into layers, fossils and digging up dinosaurs, metamorphic rocks, and the rock cycle** are in [Secrets in the Rocks](rocks/README.md).
 - **The parts of a plant and what each does: roots holding on and taking in water, the stem carrying water and holding leaves up to the light, leaves making food from sunlight, water and air, and flowers, pollination, fruit, seeds and sprouting** are in [A Plant's Team](plant/README.md). How water leaves through the leaves is in A Drop's Journey.
 - **Light travelling in straight lines, transparent, translucent and opaque materials, how shadows form and change size and length, and mirrors** are in [My Shadow](light/README.md).
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
@@ -46,12 +47,12 @@ All four lessons in this phase are live.
 
 ## Phase 4: Earth and space
 
-Where the Wind Comes From is live. The rest are still being made.
+Where the Wind Comes From and Secrets in the Rocks are live. The rest are still being made.
 
 | Area                    | Lesson                                        | Topics                                            |
 | ----------------------- | --------------------------------------------- | ------------------------------------------------- |
 | 🌧️ Water, air and Earth | Where the Wind Comes From (`/wind`), live     | Land and sea breezes, fog, monsoons               |
-| 🌧️ Water, air and Earth | Secrets in the Rocks (`/rocks`)               | The rock cycle, fossils                           |
+| 🌧️ Water, air and Earth | Secrets in the Rocks (`/rocks`), live         | The rock cycle, fossils                           |
 | 🌧️ Water, air and Earth | Staying Safe When Nature Strikes (`/hazards`) | Floods, landslides, earthquakes, tsunamis, storms |
 | 🌙 Sky and space        | The Sun's Family (`/planets`)                 | The Solar System and its planets                  |
 | 🌙 Sky and space        | The Night Sky (`/night-sky`)                  | Phases of the Moon, constellations                |

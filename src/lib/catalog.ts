@@ -676,12 +676,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "rocks",
     category: "earth",
-    status: "soon",
+    status: "live",
     emoji: "🦕",
     name: { th: "ความลับในก้อนหิน", en: "Secrets in the Rocks" },
     blurb: {
-      th: "หินหนืดเย็นตัวเป็นหิน หินแตกเป็นทราย ทรายทับถมเป็นหินใหม่ และบางก้อนเก็บซากไดโนเสาร์ไว้นับล้านปี",
-      en: "Lava cools into rock, rock breaks into sand, sand piles up into new rock, and some rocks keep dinosaur bones for millions of years.",
+      th: "หินหนืดเย็นตัวเป็นหิน หินแตกเป็นทราย ทรายทับถมเป็นหินใหม่ และบางก้อนเก็บซากไดโนเสาร์ไว้นับล้านปี ผ่าเปลือกโลกดูข้างในกับน้องกรวด แล้วลองเปลี่ยนหินเองในโรงเปลี่ยนหิน",
+      en: "Lava cools into rock, rock breaks into sand, sand piles up into new rock, and some rocks keep dinosaur bones for millions of years. Cut open the Earth's crust with Pip the pebble, then change some rocks yourself.",
     },
     keywords: {
       th: [

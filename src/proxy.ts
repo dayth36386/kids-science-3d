@@ -28,5 +28,6 @@ export const config = {
     "/sound",
     "/circuit",
     "/wind",
+    "/rocks",
   ],
 };
