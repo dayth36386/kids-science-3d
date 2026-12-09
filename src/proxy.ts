@@ -25,5 +25,6 @@ export const config = {
     "/light",
     "/plant",
     "/food-chain",
+    "/sound",
   ],
 };

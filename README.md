@@ -63,7 +63,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/food-chain/README.md">Who Eats Whom?</a></b> (ใครกินใคร)<br>
       Food chains and food webs, plant-eaters and meat-eaters, decomposers, and how animals fit where they live. At <a href="https://kids-science-3d.vercel.app/food-chain/th">/food-chain/th</a> and <a href="https://kids-science-3d.vercel.app/food-chain/en">/food-chain/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/sound/en"><img src="docs/sound/demo.webp" alt="Scrolling into the music room: the big red drum is struck, its skin bounces, the rice on it jumps and rings of sound spread out"></a>
+      <p><b><a href="docs/sound/README.md">Where Sounds Come From</a></b> (เสียงมาจากไหน)<br>
+      Sound: how shaking makes it, how it travels, high and low, loud and soft, and hearing, with real sounds to play. At <a href="https://kids-science-3d.vercel.app/sound/th">/sound/th</a> and <a href="https://kids-science-3d.vercel.app/sound/en">/sound/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -85,7 +89,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant` and `/food-chain` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain` and `/sound` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -116,6 +120,7 @@ src/
     light/[lang]/      light and shadows lesson, at /light/th and /light/en
     plant/[lang]/      parts of a plant lesson, at /plant/th and /plant/en
     food-chain/[lang]/ food chains lesson, at /food-chain/th and /food-chain/en
+    sound/[lang]/      sound lesson, at /sound/th and /sound/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -134,14 +139,15 @@ src/
   light/               light and shadows lesson: components and lib
   plant/               parts of a plant lesson: components and lib
   food-chain/          food chains lesson: components and lib
+  sound/               sound lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/
                        each lesson's README, demo and screenshots
 ```
 

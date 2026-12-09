@@ -552,12 +552,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "sound",
     category: "energy",
-    status: "soon",
+    status: "live",
     emoji: "🥁",
     name: { th: "เสียงมาจากไหน", en: "Where Sounds Come From" },
     blurb: {
-      th: "เสียงเกิดจากการสั่น ดีดยางเส้นสั้นได้เสียงสูง ตีกลองแรงได้เสียงดัง มาลองเล่นดนตรีแล้วดูเสียงเดินทางกัน",
-      en: "Sound comes from shaking. A short band twangs high, a hard drum hit is loud. Play some music and watch the sound travel.",
+      th: "เสียงเกิดจากการสั่น ลูกระนาดสั้นเสียงสูง ตีกลองแรงเสียงดัง เดินห้องดนตรีกับน้องหรีดจิ้งหรีด ดูเสียงเดินทางเข้าหู แล้วลองดีดสายฟังเสียงจริง",
+      en: "Sound comes from shaking. A short ranat bar plays high, a hard drum hit is loud. Look round a music room with Chirp the cricket, follow a sound into the ear, then pluck a string and hear it.",
     },
     keywords: {
       th: [

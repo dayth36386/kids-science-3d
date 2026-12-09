@@ -5,6 +5,7 @@ The site follows the seven areas of the Thai primary-school science curriculum. 
 Topics the live lessons already teach are not made again:
 
 - **Food chains and food webs, producers and consumers, plant-eaters, meat-eaters and animals that eat both, decomposers returning nutrients to the soil, what happens when one animal is taken away, and how animals are built for where they live** are in [Who Eats Whom?](food-chain/README.md).
+- **How shaking makes sound, sound travelling through air and along a string, high and low notes, loud and soft sounds and how they fade with distance, the parts of the ear, echoes, and protecting your ears from loud noise** are in [Where Sounds Come From](sound/README.md).
 - **The parts of a plant and what each does: roots holding on and taking in water, the stem carrying water and holding leaves up to the light, leaves making food from sunlight, water and air, and flowers, pollination, fruit, seeds and sprouting** are in [A Plant's Team](plant/README.md). How water leaves through the leaves is in A Drop's Journey.
 - **Light travelling in straight lines, transparent, translucent and opaque materials, how shadows form and change size and length, and mirrors** are in [My Shadow](light/README.md).
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
@@ -32,14 +33,14 @@ Every area now has a live lesson: One Bite's Journey, The Kitchen Lab, Push, Pul
 
 ## Phase 3: filling out the areas
 
-A Plant's Team and Who Eats Whom? are live. The rest are still being made.
+A Plant's Team, Who Eats Whom? and Where Sounds Come From are live. The rest are still being made.
 
-| Area                         | Lesson                               | Topics                                               |
-| ---------------------------- | ------------------------------------ | ---------------------------------------------------- |
-| 🌱 Plants and animals        | A Plant's Team (`/plant`), live      | What roots, stems, leaves and flowers do             |
-| 🌱 Plants and animals        | Who Eats Whom? (`/food-chain`), live | Food chains, and how animals fit where they live     |
-| 💡 Light, sound, electricity | Where Sounds Come From (`/sound`)    | Vibration, high and low, loud and soft               |
-| 💡 Light, sound, electricity | Light It Up! (`/circuit`)            | Simple circuits, switches, conductors and insulators |
+| Area                         | Lesson                                  | Topics                                               |
+| ---------------------------- | --------------------------------------- | ---------------------------------------------------- |
+| 🌱 Plants and animals        | A Plant's Team (`/plant`), live         | What roots, stems, leaves and flowers do             |
+| 🌱 Plants and animals        | Who Eats Whom? (`/food-chain`), live    | Food chains, and how animals fit where they live     |
+| 💡 Light, sound, electricity | Where Sounds Come From (`/sound`), live | Vibration, high and low, loud and soft               |
+| 💡 Light, sound, electricity | Light It Up! (`/circuit`)               | Simple circuits, switches, conductors and insulators |
 
 ## Phase 4: Earth and space
 
