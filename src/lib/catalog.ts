@@ -809,12 +809,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "night-sky",
     category: "space",
-    status: "soon",
+    status: "live",
     emoji: "🔭",
     name: { th: "ฟ้ายามค่ำคืน", en: "The Night Sky" },
     blurb: {
-      th: "ทำไมดวงจันทร์เปลี่ยนรูปทุกคืน ข้างขึ้นข้างแรมคืออะไร แล้วลองหากลุ่มดาวที่เห็นจากเมืองไทยกัน",
-      en: "Why does the Moon change shape every night? Learn the phases of the Moon, then find the star patterns you can see from Thailand.",
+      th: "ทำไมดวงจันทร์เปลี่ยนรูปทุกคืน ข้างขึ้นข้างแรมคืออะไร ขึ้นเนินเขาไปดูดาวกับน้องฮูก แล้วหาดาวไถ ดาวลูกไก่ และดาวเหนือกัน",
+      en: "Why does the Moon change shape every night? Stargaze on a hilltop with Huk the owl, learn the Moon's phases, and find Orion, the Pleiades and the Pole Star.",
     },
     keywords: {
       th: [

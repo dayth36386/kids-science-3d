@@ -99,7 +99,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/planets/README.md">The Sun's Family</a></b> (ครอบครัวดวงอาทิตย์)<br>
       The Sun, the eight planets, the asteroid belt, Pluto and a comet, with Nova the rocket and a trip round the planets. At <a href="https://kids-science-3d.vercel.app/planets/th">/planets/th</a> and <a href="https://kids-science-3d.vercel.app/planets/en">/planets/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/night-sky/en"><img src="docs/night-sky/demo.webp" alt="Scrolling from the constellations into the turning sky, its star trails round the Pole Star and on to the Milky Way"></a>
+      <p><b><a href="docs/night-sky/README.md">The Night Sky</a></b> (ฟ้ายามค่ำคืน)<br>
+      The Moon's phases, the Thai Moon calendar, Orion, the Pleiades and the Pole Star, stargazing on a hilltop with Huk the owl. At <a href="https://kids-science-3d.vercel.app/night-sky/th">/night-sky/th</a> and <a href="https://kids-science-3d.vercel.app/night-sky/en">/night-sky/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -121,7 +125,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards` and `/planets` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards`, `/planets` and `/night-sky` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -158,6 +162,7 @@ src/
     rocks/[lang]/      rocks lesson, at /rocks/th and /rocks/en
     hazards/[lang]/    natural hazards lesson, at /hazards/th and /hazards/en
     planets/[lang]/    Solar System lesson, at /planets/th and /planets/en
+    night-sky/[lang]/  night sky lesson, at /night-sky/th and /night-sky/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -182,16 +187,17 @@ src/
   rocks/               rocks and fossils lesson: components and lib
   hazards/             natural hazards lesson: components and lib
   planets/             Solar System lesson: components and lib
+  night-sky/           night sky lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/
+  hazards/, planets/, night-sky/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/
+  hazards/, planets/, night-sky/
                        each lesson's README, demo and screenshots
 ```
 

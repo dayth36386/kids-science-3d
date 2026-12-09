@@ -11,6 +11,7 @@ Topics the live lessons already teach are not made again:
 - **What rocks are made of, igneous rocks from magma and lava, rocks wearing away and being carried by rivers, sediment settling into layers, fossils and digging up dinosaurs, metamorphic rocks, and the rock cycle** are in [Secrets in the Rocks](rocks/README.md).
 - **Floods, landslides, earthquakes and faults, tsunamis, lightning and strong winds, and what to do to stay safe in each, with an emergency bag and a safety drill** are in [Staying Safe When Nature Strikes](hazards/README.md).
 - **The Sun, the eight planets and what each one is like, day and night on a turning Earth, the asteroid belt, Pluto and comets, and what you'd weigh on other planets** are in [The Sun's Family](planets/README.md).
+- **Why it gets dark and the stars come out, stars as faraway suns, how the Moon is lit by the Sun, waxing and waning, the Moon's month and the Thai lunar calendar, the constellations and finding north by the Pole Star, the sky turning through the night, the Milky Way and shooting stars** are in [The Night Sky](night-sky/README.md).
 - **The parts of a plant and what each does: roots holding on and taking in water, the stem carrying water and holding leaves up to the light, leaves making food from sunlight, water and air, and flowers, pollination, fruit, seeds and sprouting** are in [A Plant's Team](plant/README.md). How water leaves through the leaves is in A Drop's Journey.
 - **Light travelling in straight lines, transparent, translucent and opaque materials, how shadows form and change size and length, and mirrors** are in [My Shadow](light/README.md).
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
@@ -49,7 +50,7 @@ All four lessons in this phase are live.
 
 ## Phase 4: Earth and space
 
-Where the Wind Comes From, Secrets in the Rocks, Staying Safe When Nature Strikes and The Sun's Family are live. The rest are still being made.
+All five lessons are live: Where the Wind Comes From, Secrets in the Rocks, Staying Safe When Nature Strikes, The Sun's Family and The Night Sky. Phase 4 is complete.
 
 | Area                    | Lesson                                              | Topics                                            |
 | ----------------------- | --------------------------------------------------- | ------------------------------------------------- |
@@ -57,6 +58,6 @@ Where the Wind Comes From, Secrets in the Rocks, Staying Safe When Nature Strike
 | 🌧️ Water, air and Earth | Secrets in the Rocks (`/rocks`), live               | The rock cycle, fossils                           |
 | 🌧️ Water, air and Earth | Staying Safe When Nature Strikes (`/hazards`), live | Floods, landslides, earthquakes, tsunamis, storms |
 | 🌙 Sky and space        | The Sun's Family (`/planets`), live                 | The Solar System and its planets                  |
-| 🌙 Sky and space        | The Night Sky (`/night-sky`)                        | Phases of the Moon, constellations                |
+| 🌙 Sky and space        | The Night Sky (`/night-sky`), live                  | Phases of the Moon, constellations                |
 
 When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).
