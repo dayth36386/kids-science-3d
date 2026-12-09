@@ -466,12 +466,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "plant",
     category: "living",
-    status: "soon",
+    status: "live",
     emoji: "🌻",
     name: { th: "ต้นไม้ทำงานเป็นทีม", en: "A Plant's Team" },
     blurb: {
-      th: "รากดูดน้ำ ลำต้นส่งน้ำ ใบทำอาหาร ดอกกลายเป็นผลและเมล็ด มาดูว่าแต่ละส่วนของต้นไม้ทำหน้าที่อะไร",
-      en: "Roots drink, the stem carries, leaves make food, and flowers turn into fruit and seeds. See what each part of a plant does.",
+      th: "รากดูดน้ำ ลำต้นส่งน้ำ ใบทำอาหาร ดอกกลายเป็นผลและเมล็ด เดินดูต้นไม้ในเรือนกระจกกับน้องผึ้ง แล้วลองปลูกถั่วเองสักต้น",
+      en: "Roots drink, the stem carries, leaves make food, and flowers turn into fruit and seeds. Walk round a glasshouse with Bumble the bee, then grow a bean of your own.",
     },
     keywords: {
       th: [

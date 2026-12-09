@@ -23,5 +23,6 @@ export const config = {
     "/matter",
     "/force",
     "/light",
+    "/plant",
   ],
 };

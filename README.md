@@ -51,7 +51,11 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       <p><b><a href="docs/light/README.md">My Shadow</a></b> (เงาของฉัน)<br>
       Light and shadows: straight lines, what light gets through, how shadows form and change size, and mirrors. At <a href="https://kids-science-3d.vercel.app/light/th">/light/th</a> and <a href="https://kids-science-3d.vercel.app/light/en">/light/en</a>.</p>
     </td>
-    <td width="50%" valign="top"></td>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/plant/en"><img src="docs/plant/demo.webp" alt="Scrolling through the glasshouse: the sunflower in its glass-fronted planter, its roots, stem, leaves and flower named, water climbing the stem and food coming down, then the fan blowing while the roots hold on"></a>
+      <p><b><a href="docs/plant/README.md">A Plant's Team</a></b> (ต้นไม้ทำงานเป็นทีม)<br>
+      What each part of a plant does: roots, the stem, leaves making food, and flowers turning into fruit and seeds. At <a href="https://kids-science-3d.vercel.app/plant/th">/plant/th</a> and <a href="https://kids-science-3d.vercel.app/plant/en">/plant/en</a>.</p>
+    </td>
   </tr>
 </table>
 
@@ -73,7 +77,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force` and `/light` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light` and `/plant` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -102,6 +106,7 @@ src/
     matter/[lang]/     materials lesson, at /matter/th and /matter/en
     force/[lang]/      forces lesson, at /force/th and /force/en
     light/[lang]/      light and shadows lesson, at /light/th and /light/en
+    plant/[lang]/      parts of a plant lesson, at /plant/th and /plant/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -118,6 +123,7 @@ src/
   matter/              materials lesson: components and lib
   force/               forces lesson: components and lib
   light/               light and shadows lesson: components and lib
+  plant/               parts of a plant lesson: components and lib
   proxy.ts             /, /sky, /water, /life, /body, /matter, /force and /light to the reader's language
 public/
   og/                  home link-preview cards
