@@ -69,6 +69,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       Sound: how shaking makes it, how it travels, high and low, loud and soft, and hearing, with real sounds to play. At <a href="https://kids-science-3d.vercel.app/sound/th">/sound/th</a> and <a href="https://kids-science-3d.vercel.app/sound/en">/sound/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/circuit/en"><img src="docs/circuit/demo.webp" alt="Scrolling into the workshop: a battery, wires and a bulb on the bench, the black wire pulled off and the bulb dark, then the wire goes back on and the bulb lights up"></a>
+      <p><b><a href="docs/circuit/README.md">Light It Up!</a></b> (ไฟติดแล้ว!)<br>
+      Simple circuits, switches, conductors and insulators, bulbs in series and in parallel, and staying safe with electricity. At <a href="https://kids-science-3d.vercel.app/circuit/th">/circuit/th</a> and <a href="https://kids-science-3d.vercel.app/circuit/en">/circuit/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -89,7 +97,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain` and `/sound` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound` and `/circuit` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -121,6 +129,7 @@ src/
     plant/[lang]/      parts of a plant lesson, at /plant/th and /plant/en
     food-chain/[lang]/ food chains lesson, at /food-chain/th and /food-chain/en
     sound/[lang]/      sound lesson, at /sound/th and /sound/en
+    circuit/[lang]/    electric circuits lesson, at /circuit/th and /circuit/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -140,14 +149,15 @@ src/
   plant/               parts of a plant lesson: components and lib
   food-chain/          food chains lesson: components and lib
   sound/               sound lesson: components and lib
+  circuit/             electric circuits lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
-  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/
+  sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/
                        each lesson's README, demo and screenshots
 ```
 

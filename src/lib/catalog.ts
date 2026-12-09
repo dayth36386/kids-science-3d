@@ -597,12 +597,12 @@ export const LESSONS: Lesson[] = [
   {
     id: "circuit",
     category: "energy",
-    status: "soon",
+    status: "live",
     emoji: "🔋",
     name: { th: "ไฟติดแล้ว!", en: "Light It Up!" },
     blurb: {
-      th: "ต่อถ่าน สายไฟ และหลอดไฟให้ครบวง ไฟก็ติด ลองเปิดปิดสวิตช์ และดูว่าวัสดุอะไรนำไฟฟ้าได้",
-      en: "Join a battery, wires and a bulb in a loop and the light comes on. Flip the switch, and find which materials let electricity through.",
+      th: "ต่อถ่าน สายไฟ และหลอดไฟให้ครบวง ไฟก็ติด เข้าห้องช่างกับน้องหิ่งห้อย เปิดปิดสวิตช์ ทดสอบว่าอะไรนำไฟฟ้า ต่อหลอดแบบอนุกรมและขนาน แล้วลองต่อวงจรเอง",
+      en: "Join a battery, wires and a bulb in a loop and the light comes on. Step into a workshop with Glim the firefly, flip switches, test what lets electricity through, join bulbs in series and parallel, then build a circuit yourself.",
     },
     keywords: {
       th: [

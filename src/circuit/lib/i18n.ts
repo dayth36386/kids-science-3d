@@ -1,0 +1,158 @@
+export const LANGS = ["th", "en"] as const;
+export type Lang = (typeof LANGS)[number];
+export const DEFAULT_LANG: Lang = "th";
+
+export const hasLang = (value: string): value is Lang =>
+  (LANGS as readonly string[]).includes(value);
+
+/** A string in every language the site speaks. */
+export type Text = Record<Lang, string>;
+
+const th = {
+  brand: "ไฟติดแล้ว!",
+  title: "ไฟติดแล้ว! วงจรไฟฟ้า สวิตช์ ตัวนำและฉนวน สำหรับเด็ก",
+  description:
+    "เข้าห้องช่างประดิษฐ์กับน้องหิ่งห้อย ต่อถ่าน สายไฟ และหลอดไฟให้ครบวงแล้วไฟก็ติด ดูข้างในหลอดไฟ เปิดปิดสวิตช์ ทดสอบว่าอะไรนำไฟฟ้า ต่อหลอดแบบอนุกรมและขนาน แล้วลองต่อวงจรเอง",
+  /** headline lines, each split into phrases that must not break apart */
+  heroLines: [["ไฟติด"], ["แล้ว!"]],
+  heroBody:
+    "แค่ต่อถ่าน สายไฟ และหลอดไฟให้ถูก หลอดไฟก็สว่างวาบ ไฟฟ้าไหลไปทางไหน แล้วทำไมบางทีไฟถึงไม่ติด ไปห้องช่างกับน้องหิ่งห้อยกันเลย",
+  start: "ไปต่อไฟกัน",
+  tapHint: "ลองแตะสวิตช์ หลอดไฟ หรือน้องหิ่งห้อยดูสิ",
+  loading: "กำลังเปิดห้องช่าง",
+  stepOf: (i: number, n: number) => `ขั้นที่ ${i} จาก ${n}`,
+  stepsLabel: (title: string) => `ขั้นตอนในหัวข้อ${title}`,
+  goToStep: (i: number) => `ไปขั้นที่ ${i}`,
+  fact: "รู้ไหม",
+  navLabel: "หัวข้อ",
+  nav: [
+    { href: "#loop", label: "วงจรไฟฟ้า" },
+    { href: "#switch", label: "สวิตช์" },
+    { href: "#conduct", label: "ตัวนำ ฉนวน" },
+    { href: "#more", label: "เพิ่มถ่าน เพิ่มหลอด" },
+    { href: "#safe", label: "ปลอดภัย" },
+    { href: "#play", label: "ลองเล่น" },
+  ],
+  otherLang: "EN",
+  otherLangLabel: "Read in English",
+  labels: {
+    glim: "น้องหิ่งห้อย",
+    battery: "ถ่านไฟฉาย",
+    plus: "ขั้วบวก (+)",
+    minus: "ขั้วลบ (−)",
+    wire: "สายไฟ",
+    bulb: "หลอดไฟ",
+    gap: "ช่องขาด ไฟไม่ไหล",
+    flow: "ไฟฟ้าไหลครบรอบ",
+    filament: "ไส้หลอดร้อนจนเรืองแสง",
+    glass: "กระเปาะแก้ว",
+    switch: "สวิตช์",
+    conductor: "ตัวนำ ไฟติด",
+    insulator: "ฉนวน ไฟไม่ติด",
+    copper: "ลวดทองแดง ตัวนำ",
+    plastic: "พลาสติก ฉนวน",
+    oneCell: "ถ่าน 1 ก้อน",
+    twoCells: "ถ่าน 2 ก้อน สว่างกว่า",
+    series: "อนุกรม ดับทั้งคู่",
+    parallel: "ขนาน อีกดวงยังติด",
+    out: "ถอดหลอดออก",
+    socket: "เต้ารับ",
+    plug: "จับที่หัวปลั๊ก",
+    frayed: "สายไฟฉีก ห้ามจับ",
+    water: "น้ำ",
+  },
+  play: {
+    item: "วางอะไรในช่องว่าง",
+    cells: "ใช้ถ่านกี่ก้อน",
+    switch: "สวิตช์",
+    on: "เปิดอยู่",
+    off: "ปิดอยู่",
+    light: "ความสว่าง",
+  },
+  quiz: {
+    correct: "ถูกต้อง!",
+    wrong: "ยังไม่ใช่ ลองอีกที",
+    score: (s: number, n: number) => `ตอบถูก ${s} จาก ${n} ข้อ`,
+    perfect: "เก่งมาก ตอบถูกครบทุกข้อ!",
+    reset: "เล่นใหม่",
+  },
+  skip: "ข้ามไปที่เนื้อหา",
+  again: "เล่นอีกรอบ",
+  madeBy: "ทำโดย",
+  moreLessons: "บทเรียนอื่น",
+};
+
+const en: typeof th = {
+  brand: "Light It Up!",
+  title: "Light It Up! Circuits, switches, conductors and insulators, for kids",
+  description:
+    "Step into a workshop with Glim the firefly. Join a battery, wires and a bulb in a loop and the light comes on. Look inside a bulb, flip a switch, test what lets electricity through, join bulbs in series and in parallel, then build a circuit yourself.",
+  heroLines: [["Light"], ["it up!"]],
+  heroBody:
+    "Join a battery, some wires and a bulb the right way and the bulb lights up. Where does the electricity go, and why does the light sometimes stay off? Come into the workshop with Glim and find out.",
+  start: "Let's light up",
+  tapHint: "Tap a switch, a bulb or Glim.",
+  loading: "Opening the workshop",
+  stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
+  stepsLabel: (title: string) => `Steps in ${title}`,
+  goToStep: (i: number) => `Go to step ${i}`,
+  fact: "Did you know?",
+  navLabel: "Sections",
+  nav: [
+    { href: "#loop", label: "Circuits" },
+    { href: "#switch", label: "Switches" },
+    { href: "#conduct", label: "Conductors" },
+    { href: "#more", label: "More bulbs" },
+    { href: "#safe", label: "Safety" },
+    { href: "#play", label: "Play" },
+  ],
+  otherLang: "ไทย",
+  otherLangLabel: "อ่านภาษาไทย",
+  labels: {
+    glim: "Glim",
+    battery: "Battery",
+    plus: "Positive end (+)",
+    minus: "Negative end (−)",
+    wire: "Wire",
+    bulb: "Bulb",
+    gap: "A gap: no flow",
+    flow: "Electricity flows round",
+    filament: "The filament glows",
+    glass: "Glass",
+    switch: "Switch",
+    conductor: "Conductors: light",
+    insulator: "Insulators: dark",
+    copper: "Copper: a conductor",
+    plastic: "Plastic: an insulator",
+    oneCell: "One battery",
+    twoCells: "Two batteries: brighter",
+    series: "In series: both go out",
+    parallel: "In parallel: one stays on",
+    out: "Bulb taken out",
+    socket: "Socket",
+    plug: "Hold the plug",
+    frayed: "Split cable: don't touch",
+    water: "Water",
+  },
+  play: {
+    item: "What goes in the gap?",
+    cells: "How many batteries?",
+    switch: "Switch",
+    on: "On",
+    off: "Off",
+    light: "How bright",
+  },
+  quiz: {
+    correct: "That's right!",
+    wrong: "Not quite, try again",
+    score: (s: number, n: number) => `${s} out of ${n} right`,
+    perfect: "Brilliant, you got them all!",
+    reset: "Play again",
+  },
+  skip: "Skip to the lesson",
+  again: "Play it all again",
+  madeBy: "Made by",
+  moreLessons: "More lessons",
+};
+
+export const UI = { th, en };

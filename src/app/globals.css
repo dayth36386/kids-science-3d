@@ -463,6 +463,12 @@ body {
     --plate-ink: #2a1d33;
   }
 
+  .door-circuit {
+    --glow: #ffbf3c;
+    --plate: #eef2f7;
+    --plate-ink: #17233d;
+  }
+
   /* an arch: a half circle on top of a tall frame, leaning towards the pointer */
   .door-arch {
     position: relative;
