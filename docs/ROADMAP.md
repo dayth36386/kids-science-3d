@@ -15,6 +15,7 @@ Topics the live lessons already teach are not made again:
 - **The parts of a plant and what each does: roots holding on and taking in water, the stem carrying water and holding leaves up to the light, leaves making food from sunlight, water and air, and flowers, pollination, fruit, seeds and sprouting** are in [A Plant's Team](plant/README.md). How water leaves through the leaves is in A Drop's Journey.
 - **Light travelling in straight lines, transparent, translucent and opaque materials, how shadows form and change size and length, and mirrors** are in [My Shadow](light/README.md).
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
+- **What magnets attract and what they don't, the N and S poles, like poles pushing and unlike poles pulling, the magnetic field shown by iron filings, magnetic force through glass and water, the compass and the Earth as a magnet, and magnets in everyday life** are in [Magnet Fair](magnet/README.md).
 - **Materials and their properties, melting and setting, dissolving, and separating mixtures** are in [The Kitchen Lab](matter/README.md).
 - **The body, food and digestion** are in [One Bite's Journey](body/README.md).
 - **The nose and airways, breathing with the diaphragm and ribs, the air sacs and gas exchange, the heart's four rooms and valves, the lung loop and the body loop, the pulse and exercise, and PM2.5 dust** are in [Every Breath, Every Beat](breath/README.md).
@@ -67,8 +68,9 @@ When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).
 
 Lessons that take a topic from an earlier lesson further, with real photos beside the 3D.
 
-| Area    | Lesson                                     | Topics                                        |
-| ------- | ------------------------------------------ | --------------------------------------------- |
-| 🫀 Body | Every Breath, Every Beat (`/breath`), live | Breathing, the heart, circulation, your pulse |
+| Area      | Lesson                                     | Topics                                          |
+| --------- | ------------------------------------------ | ----------------------------------------------- |
+| 🫀 Body   | Every Breath, Every Beat (`/breath`), live | Breathing, the heart, circulation, your pulse   |
+| 🧲 Forces | Magnet Fair (`/magnet`), live              | Magnets, poles, the magnetic field, the compass |
 
 When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).

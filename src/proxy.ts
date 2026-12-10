@@ -33,5 +33,6 @@ export const config = {
     "/planets",
     "/night-sky",
     "/breath",
+    "/magnet",
   ],
 };

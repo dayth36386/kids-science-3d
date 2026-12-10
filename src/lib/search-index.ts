@@ -4,6 +4,7 @@ import { LESSONS as FOOD_CHAIN } from "@/food-chain/lib/content";
 import { LESSONS as FORCE } from "@/force/lib/content";
 import { LESSONS as LIFE } from "@/life/lib/content";
 import { LESSONS as LIGHT } from "@/light/lib/content";
+import { LESSONS as MAGNET } from "@/magnet/lib/content";
 import { LESSONS as CIRCUIT } from "@/circuit/lib/content";
 import { LESSONS as WIND } from "@/wind/lib/content";
 import { LESSONS as HAZARDS } from "@/hazards/lib/content";
@@ -36,6 +37,7 @@ const SECTIONS: Record<string, Section[]> = {
   breath: BREATH,
   matter: MATTER,
   force: FORCE,
+  magnet: MAGNET,
   light: LIGHT,
   plant: PLANT,
   "food-chain": FOOD_CHAIN,

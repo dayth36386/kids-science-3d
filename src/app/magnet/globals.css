@@ -1,0 +1,750 @@
+@import "tailwindcss";
+
+/*
+ * Two layouts, picked the same way the camera picks its framing (src/lib/stage.ts): on a screen wider than it
+ * is tall the text sits on the left with the fair beside it ("side"); on an upright screen, phone or
+ * tablet, the text sits at the bottom with the fair above it.
+ */
+@custom-variant side (@media (min-width: 35rem) and (min-aspect-ratio: 1/1));
+@custom-variant side-lg (@media (min-width: 64rem) and (min-aspect-ratio: 1/1));
+/* side screens with little height (laptops), where the sticky panels tighten up to fit under the header */
+@custom-variant short (@media (min-width: 35rem) and (min-aspect-ratio: 1/1) and (max-height: 50rem));
+/* a phone on its side: only the essentials fit beside the fair */
+@custom-variant tiny (@media (min-aspect-ratio: 1/1) and (max-height: 30rem));
+/* an upright screen without much height (most phones): the step panels drop what has already been read */
+@custom-variant cramped (@media (max-aspect-ratio: 1/1) and (max-height: 52rem));
+
+/* A temple fair late in the afternoon: a blush of warm light for the page, deep indigo ink for words as the evening
+   comes on, and the two colours painted on every school magnet, south-pole blue for buttons and north-pole red for
+   the things that matter most. Each part of the lesson wears its own colour: rust for iron, north red for the poles,
+   violet for the field you can't see, compass teal and lantern amber. Every one is dark enough to read as a heading
+   on white. */
+@theme {
+  --color-mist: #fdf0ec; /* page */
+  --color-panel: #ffffff; /* cards on top of the stage */
+  --color-ink: #22264a; /* primary text */
+  --color-muted: #55597a; /* secondary text */
+  --color-main: #2f5fd0; /* the south pole's blue: buttons */
+  --color-main-dark: #1f3f96;
+  --color-main-ink: #2448a8; /* the blue, dark enough to read as text */
+  --color-on-main: #ffffff; /* words on the blue */
+  --color-north: #d8333f;
+  --color-attract: #a8432a;
+  --color-poles: #c42c3c;
+  --color-field: #6a45c0;
+  --color-compass: #1f7a6e;
+  --color-uses: #a8580a;
+  --color-shade: #22264a; /* soft shadows under cards */
+  --color-leaf: #2f8f3e; /* right answers */
+  --color-coral: #c0392b; /* wrong answers */
+
+  --font-display: var(--font-pattaya), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-plex-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* each section of the lesson wears its own colour */
+:root,
+[data-tone="attract"] {
+  --tone: var(--color-attract);
+}
+[data-tone="poles"] {
+  --tone: var(--color-poles);
+}
+[data-tone="field"] {
+  --tone: var(--color-field);
+}
+[data-tone="compass"] {
+  --tone: var(--color-compass);
+}
+[data-tone="uses"] {
+  --tone: var(--color-uses);
+}
+
+html {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  color-scheme: light;
+  scroll-behavior: smooth;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* IBM Plex Sans Thai Looped stacks Thai marks 1.22em above the line and 0.37em below it: Thai lines are kept
+   at least 1.6 apart */
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+:lang(en) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-main) 40%, white);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 40;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* a wash of warm light between the 3D fair and the text, so every line sits on a calm ground */
+  .reading-band {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-mist) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 85%, transparent) 44%,
+      transparent 64%
+    );
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .reading-band {
+      inset: 0 auto 0 0;
+      width: min(52rem, 58vw);
+      background: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-mist) 90%, transparent) 0%,
+        color-mix(in srgb, var(--color-mist) 72%, transparent) 56%,
+        transparent 100%
+      );
+    }
+  }
+
+  .site-header {
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-mist) 92%, transparent) 0%,
+      color-mix(in srgb, var(--color-mist) 60%, transparent) 65%,
+      transparent 100%
+    );
+    padding-bottom: 1.25rem;
+  }
+
+  /* The lesson's name stays on one line beside the language switch. It is --name-em wide in its own face,
+     and gets the width of the screen less 9.5rem (the margins, its mark and the switch), up to 1.25rem.
+     If a font ever comes out wider than measured, the name ends in "…" rather than run under the switch. */
+  .brand-name {
+    --name-em: 5.7; /* แม่เหล็กหรรษา: 5.36em */
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.75rem, (100vw - 9.5rem) / var(--name-em), 1.25rem);
+  }
+  :lang(en) .brand-name {
+    --name-em: 5.2; /* Magnet Fair: 4.82em */
+  }
+
+  .nav-link {
+    color: var(--color-muted);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .reading {
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-mist) 90%, transparent);
+  }
+
+  /*
+   * Pattaya is a round brush face with one weight, like the painted signs over the stalls: it is never made bold.
+   * Its Thai marks sit high (ปั้, ฟื้) and its tails low (ฎ, กู), so Thai lines get 1.5 between them; English much less.
+   */
+  .display-1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :lang(en) .display-1 {
+    line-height: 1.1;
+  }
+
+  .display-2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  :lang(en) .display-2 {
+    line-height: 1.12;
+  }
+
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .display-1 {
+      font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    }
+    .display-2 {
+      font-size: 1.45rem;
+    }
+  }
+
+  /* upright screens: a tall block of text gets its own card so the fair behind it doesn't get in the way */
+  @media not all and (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .phone-card {
+      padding: 1.1rem 1.15rem 1rem;
+      border-radius: 1.5rem;
+      background: color-mix(in srgb, var(--color-panel) 88%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+      backdrop-filter: blur(6px);
+      text-shadow: none;
+    }
+    /* the fair can reach up behind a heading here, so headings get a firmer glow to stand on */
+    .reading :is(.display-1, .display-2) {
+      text-shadow:
+        0 0 2px color-mix(in srgb, var(--color-mist) 95%, transparent),
+        0 0 8px color-mix(in srgb, var(--color-mist) 90%, transparent),
+        0 0 18px color-mix(in srgb, var(--color-mist) 80%, transparent);
+    }
+  }
+
+  .lede {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+    max-width: 46ch;
+  }
+
+  /* the step being told: a white card with a stripe down its side in the colour of the section's part */
+  .step-card {
+    max-width: 30rem;
+    padding: 1rem 1.25rem 1.1rem 1.5rem;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(var(--tone), var(--tone)) left / 0.4rem 100% no-repeat,
+      color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 50%, transparent);
+    text-shadow: none;
+    backdrop-filter: blur(6px);
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+    line-height: 1.55;
+    color: var(--tone);
+  }
+  :lang(en) .step-title {
+    line-height: 1.3;
+  }
+  .step-body {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  :lang(en) .step-body {
+    line-height: 1.55;
+  }
+  @media (min-width: 35rem) and (min-aspect-ratio: 1/1) {
+    .step-body {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (max-aspect-ratio: 1/1) and (max-height: 52rem) {
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+    :lang(en) .step-body {
+      line-height: 1.5;
+    }
+  }
+  @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+    .step-card {
+      padding: 0.55rem 1rem 0.65rem 1.25rem;
+    }
+    .step-title {
+      font-size: 1.25rem;
+    }
+    .step-body {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+    }
+    :lang(en) .step-body {
+      line-height: 1.45;
+    }
+    .fact {
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+  }
+
+  /* step markers: dots that fill in as the section goes on; the one being told grows bigger */
+  .step-dot {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    position: relative;
+    cursor: pointer;
+  }
+  .step-dot::before {
+    content: "";
+    position: absolute;
+    inset: 0.45rem;
+    border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+    background: white;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease,
+      scale 200ms ease;
+  }
+  .step-dot[data-done]::before {
+    background: color-mix(in srgb, var(--tone) 35%, white);
+  }
+  .step-dot[aria-current]::before {
+    background: var(--tone);
+    border-color: var(--tone);
+    scale: 1.3;
+  }
+
+  .fact {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    color: color-mix(in srgb, var(--color-ink) 92%, transparent);
+  }
+  .fact-tag {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.6rem;
+    border-radius: 999px;
+    background: var(--tone);
+    color: white;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-shadow: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 70%, transparent);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition: border-color 150ms ease;
+  }
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    text-shadow: none;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-main {
+    background: var(--color-main);
+    color: var(--color-on-main);
+    box-shadow:
+      0 3px 0 var(--color-main-dark),
+      0 10px 24px -10px
+        color-mix(in srgb, var(--color-main-dark) 80%, transparent);
+  }
+  .btn-main:hover:not(:disabled) {
+    background: #3a6ee6;
+  }
+  .btn-line {
+    border: 2px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
+    background: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line:hover {
+    border-color: var(--color-ink);
+  }
+
+  /* names floating next to things at the fair: white pills, edged in the colour of what they name */
+  .label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0.05rem 0.8rem 0.1rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+    background: color-mix(in srgb, white 93%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    box-shadow: 0 4px 14px -8px
+      color-mix(in srgb, var(--color-shade) 70%, transparent);
+    user-select: none;
+  }
+  :lang(en) .label {
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .label {
+      font-size: 0.8125rem;
+      padding-inline: 0.6rem;
+    }
+  }
+  .label-mag {
+    background: #fde7e8;
+    border-color: var(--color-north);
+    color: #8e1a26;
+  }
+  .label-north {
+    background: #fde7e8;
+    border-color: #d8333f;
+    color: #a51d2d;
+  }
+  .label-south {
+    background: #e6edfd;
+    border-color: #2f5fd0;
+    color: #1f3f96;
+  }
+  .label-pole {
+    border-color: #8a6fc4;
+    color: #3d2f78;
+  }
+  .label-iron {
+    background: #eef0f3;
+    border-color: #6b727c;
+    color: #323843;
+  }
+  .label-not {
+    background: #eef7ea;
+    border-color: #6aaa62;
+    color: #2a6326;
+  }
+  .label-field {
+    background: #f1ebfd;
+    border-color: #8a5cff;
+    color: #4b2ca0;
+  }
+
+  /* loading: a red pole and a blue pole pulling together, letting go, pulling together */
+  .loader-magnet {
+    position: relative;
+    width: 4rem;
+    height: 1.4rem;
+  }
+  .loader-magnet::before,
+  .loader-magnet::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1.6rem;
+    height: 1.4rem;
+    border-radius: 0.35rem;
+    animation: pull 1.4s ease-in-out infinite;
+  }
+  .loader-magnet::before {
+    left: 0;
+    background: var(--color-north);
+  }
+  .loader-magnet::after {
+    right: 0;
+    background: var(--color-main);
+  }
+  @keyframes pull {
+    0%,
+    100% {
+      translate: 0;
+    }
+    45%,
+    55% {
+      translate: 0.4rem;
+    }
+  }
+  .loader-magnet::after {
+    animation-name: pull-back;
+    animation-direction: normal;
+  }
+  @keyframes pull-back {
+    0%,
+    100% {
+      translate: 0;
+    }
+    45%,
+    55% {
+      translate: -0.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loader-magnet::before,
+    .loader-magnet::after {
+      animation: none;
+    }
+  }
+
+  /* the playground: things on the tray to pick, the test, and what happened */
+  .play-panel {
+    max-width: 30rem;
+  }
+  .pick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .pick {
+    min-height: 2.6rem;
+    padding: 0.2rem 0.95rem;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+    background: white;
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    text-shadow: none;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .pick {
+    line-height: 1.4;
+  }
+  .pick:hover {
+    border-color: var(--color-ink);
+  }
+  /* a thing already tested wears a small dot */
+  .pick[data-tested]::after {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-left: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-main);
+    vertical-align: 0.1em;
+  }
+  .pick[aria-pressed="true"] {
+    border-color: var(--color-main-dark);
+    background: color-mix(in srgb, var(--color-main) 16%, white);
+    color: var(--color-main-ink);
+  }
+  .result {
+    padding: 0.7rem 1rem 0.8rem;
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    text-shadow: none;
+  }
+  .result[data-sticks] {
+    border-color: color-mix(in srgb, var(--color-main) 55%, transparent);
+  }
+  :lang(en) .result {
+    line-height: 1.5;
+  }
+  .verdict {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #2a6326;
+  }
+  .result[data-sticks] .verdict {
+    color: var(--color-main-ink);
+  }
+  :lang(en) .verdict {
+    line-height: 1.35;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+
+  /* the quiz */
+  .quiz-card {
+    padding: 1rem 1.15rem 0.6rem;
+    border-radius: 1.5rem;
+    background: color-mix(in srgb, var(--color-panel) 92%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow: 0 10px 30px -16px
+      color-mix(in srgb, var(--color-shade) 45%, transparent);
+    text-shadow: none;
+  }
+  .quiz-q {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1.0625rem;
+  }
+  .quiz-n {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.45rem;
+    background: var(--color-main);
+    color: var(--color-on-main);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+    transform: translateY(0.1em);
+  }
+  .answer {
+    min-height: 2.9rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 1rem;
+    border: 2px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    background: white;
+    color: var(--color-ink);
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  :lang(en) .answer {
+    line-height: 1.45;
+  }
+  .answer:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .answer:disabled {
+    opacity: 0.45;
+  }
+  .answer[data-result="right"] {
+    border-color: var(--color-leaf);
+    background: color-mix(in srgb, var(--color-leaf) 14%, white);
+  }
+  .answer[data-result="wrong"] {
+    border-color: var(--color-coral);
+    background: color-mix(in srgb, var(--color-coral) 10%, white);
+  }
+
+  /* the maker's credit: a tiny resting magnet; point at it and it pulls a filing up to show the name */
+  .credit {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .credit-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0;
+  }
+  .credit-mark {
+    flex-shrink: 0;
+    overflow: visible;
+    opacity: 0.65;
+    transition: opacity 400ms ease;
+  }
+  .credit-pull {
+    transition: translate 350ms cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  .credit-name {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-muted) 60%,
+      transparent
+    );
+    text-underline-offset: 4px;
+  }
+  .credit-link:hover .credit-mark,
+  .credit-link:focus-visible .credit-mark {
+    opacity: 1;
+  }
+  .credit-link:hover .credit-pull,
+  .credit-link:focus-visible .credit-pull {
+    translate: 0 -6px;
+  }
+  /* on touch screens there is no hover, so the name stays quietly in view */
+  @media (hover: hover) {
+    .credit-text {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition:
+        opacity 300ms ease,
+        transform 300ms ease;
+    }
+    .credit-link:hover .credit-text,
+    .credit-link:focus-visible .credit-text {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .credit-text {
+      transition-property: opacity;
+      transform: none;
+    }
+    .credit-pull {
+      transition: none;
+    }
+  }
+}
