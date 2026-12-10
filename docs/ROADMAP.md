@@ -17,6 +17,7 @@ Topics the live lessons already teach are not made again:
 - **Pushes and pulls, gravity and weight, friction, magnets, and balanced and unbalanced forces** are in [Push, Pull, Slide](force/README.md).
 - **Materials and their properties, melting and setting, dissolving, and separating mixtures** are in [The Kitchen Lab](matter/README.md).
 - **The body, food and digestion** are in [One Bite's Journey](body/README.md).
+- **The nose and airways, breathing with the diaphragm and ribs, the air sacs and gas exchange, the heart's four rooms and valves, the lung loop and the body loop, the pulse and exercise, and PM2.5 dust** are in [Every Breath, Every Beat](breath/README.md).
 - **Animal life cycles** are in [Round and Round We Grow](life/README.md).
 - **The water cycle, clouds and rain**, and water's three forms, are in [A Drop's Journey](water/README.md).
 - **Solar and lunar eclipses**, and how the Sun, Earth and Moon line up, are in [Hide & Seek in the Sky](sky/README.md).
@@ -59,5 +60,15 @@ All five lessons are live: Where the Wind Comes From, Secrets in the Rocks, Stay
 | 🌧️ Water, air and Earth | Staying Safe When Nature Strikes (`/hazards`), live | Floods, landslides, earthquakes, tsunamis, storms |
 | 🌙 Sky and space        | The Sun's Family (`/planets`), live                 | The Solar System and its planets                  |
 | 🌙 Sky and space        | The Night Sky (`/night-sky`), live                  | Phases of the Moon, constellations                |
+
+When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).
+
+## Phase 5: Going deeper
+
+Lessons that take a topic from an earlier lesson further, with real photos beside the 3D.
+
+| Area    | Lesson                                     | Topics                                        |
+| ------- | ------------------------------------------ | --------------------------------------------- |
+| 🫀 Body | Every Breath, Every Beat (`/breath`), live | Breathing, the heart, circulation, your pulse |
 
 When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).

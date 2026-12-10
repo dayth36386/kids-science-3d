@@ -105,6 +105,14 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       The Moon's phases, the Thai Moon calendar, Orion, the Pleiades and the Pole Star, stargazing on a hilltop with Huk the owl. At <a href="https://kids-science-3d.vercel.app/night-sky/th">/night-sky/th</a> and <a href="https://kids-science-3d.vercel.app/night-sky/en">/night-sky/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/breath/en"><img src="docs/breath/demo.webp" alt="Scrolling across the school field to the see-through statue: air going in at the nose, down the windpipe and into the branching airways, then the lungs filling as the diaphragm pulls down"></a>
+      <p><b><a href="docs/breath/README.md">Every Breath, Every Beat</a></b> (ลมหายใจกับหัวใจ)<br>
+      Breathing, the air sacs, the heart's four rooms, the blood's two loops and your pulse when you run, inside a giant see-through statue with Rosy the red blood cell. At <a href="https://kids-science-3d.vercel.app/breath/th">/breath/th</a> and <a href="https://kids-science-3d.vercel.app/breath/en">/breath/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
 The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
@@ -125,7 +133,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards`, `/planets` and `/night-sky` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards`, `/planets`, `/night-sky` and `/breath` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -163,6 +171,7 @@ src/
     hazards/[lang]/    natural hazards lesson, at /hazards/th and /hazards/en
     planets/[lang]/    Solar System lesson, at /planets/th and /planets/en
     night-sky/[lang]/  night sky lesson, at /night-sky/th and /night-sky/en
+    breath/[lang]/     breathing and heart lesson, at /breath/th and /breath/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -188,16 +197,17 @@ src/
   hazards/             natural hazards lesson: components and lib
   planets/             Solar System lesson: components and lib
   night-sky/           night sky lesson: components and lib
+  breath/              breathing and heart lesson: components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/, night-sky/
+  hazards/, planets/, night-sky/, breath/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/, night-sky/
+  hazards/, planets/, night-sky/, breath/
                        each lesson's README, demo and screenshots
 ```
 

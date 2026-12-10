@@ -32,5 +32,6 @@ export const config = {
     "/hazards",
     "/planets",
     "/night-sky",
+    "/breath",
   ],
 };
