@@ -18,6 +18,8 @@ export const UI = {
     otherLang: "EN",
     otherLangLabel: "Read in English",
     madeBy: "ทำโดย",
+    toNight: "เปลี่ยนเป็นโหมดกลางคืน",
+    toDay: "เปลี่ยนเป็นโหมดกลางวัน",
   },
   en: {
     brand: "Kids' Science in 3D",
@@ -31,6 +33,8 @@ export const UI = {
     otherLang: "ไทย",
     otherLangLabel: "อ่านเป็นภาษาไทย",
     madeBy: "Made by",
+    toNight: "Switch to night mode",
+    toDay: "Switch to day mode",
   },
 } satisfies Record<Lang, Record<string, string>>;
 

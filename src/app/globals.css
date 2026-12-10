@@ -2,22 +2,40 @@
 
 /*
  * The home page: the question and a search box beside a big arched window that shows each lesson's world in turn,
- * then a panel for each area of the curriculum, washed in its colour, and in it an arched door for each lesson,
- * opening onto its world (the eclipse in a night sky, the water cycle's island in the rain, the life
- * cycles' garden). A lesson still being made is a door drawn as a plan, in its area's colour. All on the pale day
- * sky the water lesson uses. Each lesson keeps its own stylesheet in src/app/<lesson>/globals.css.
+ * then a panel for each area of the curriculum, and in it an arched door for each lesson, opening onto its world. A
+ * lesson still being made is a door drawn as a plan, in its area's colour. Each lesson keeps its own stylesheet in
+ * src/app/<lesson>/globals.css.
+ *
+ * Two skies, like the site's mark of the Sun and Moon: a clear day, and a night with a few stars. The page follows
+ * the device's setting until someone picks one with the sun-and-moon button, and remembers that choice.
  */
 @theme {
-  --color-day: #e3f4ff; /* page */
-  --color-ink: #13314f; /* words */
-  --color-muted: #4d6886; /* secondary words */
-  --color-sun: #ffc233; /* buttons on the day card */
+  --color-day: #f3f8fd; /* page */
+  --color-ink: #17294a; /* words */
+  --color-muted: #566782; /* secondary words */
+  --color-sun: #ffbe2e;
   --color-night: #0e0b2b; /* the eclipse card */
-  --color-gold: #ffc23d; /* buttons on the night card */
+  --color-gold: #ffc23d;
   --color-sea: #19b3d6;
 
   --font-display: var(--font-itim), ui-rounded, sans-serif;
   --font-sans: var(--font-noto-looped), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --enter: 0s; /* how long the page waits for the opening */
+  --surface: #ffffff; /* cards, plates and buttons */
+  --sky-top: #dbeefe;
+  --moon: #17294a; /* the moon in the mark */
+}
+:root[data-theme="dark"] {
+  --color-day: #0b1130;
+  --color-ink: #e9eeff;
+  --color-muted: #a2acd2;
+  --color-sea: #5fd4ef;
+  --surface: #161e48;
+  --sky-top: #070b22;
+  --moon: #2c3770;
 }
 
 html {
@@ -27,27 +45,37 @@ html {
   color-scheme: light;
   font-synthesis: none;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+:root[data-intro="play"] {
+  --enter: 2.1s;
+}
 
 body {
   min-height: 100svh;
   overflow-x: clip; /* the window's glow spreads past the edge of a phone */
-  /* a brighter sky overhead, with two soft patches of light */
-  background:
-    radial-gradient(
-      56rem 26rem at 8% -8rem,
-      rgb(255 255 255 / 0.85),
-      transparent 70%
-    ),
-    radial-gradient(
-      48rem 24rem at 96% -2rem,
-      rgb(255 255 255 / 0.7),
-      transparent 70%
-    ),
-    linear-gradient(#c6e5ff, var(--color-day) 36rem);
+  background: linear-gradient(var(--sky-top), var(--color-day) 32rem);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.75; /* Thai stacks vowels and tone marks above and below the line */
   -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
+}
+/* at night a few stars come out over the top of the page */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(1.5px 1.5px at 12% 8rem, #fff 60%, transparent),
+    radial-gradient(1px 1px at 27% 3rem, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 44% 14rem, #ffe9a8 60%, transparent),
+    radial-gradient(1px 1px at 63% 5rem, #fff 60%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 11rem, #fff 60%, transparent),
+    radial-gradient(1px 1px at 91% 2.5rem, #cfe0ff 60%, transparent),
+    radial-gradient(1px 1px at 5% 20rem, #fff 60%, transparent),
+    radial-gradient(1px 1px at 86% 22rem, #fff 60%, transparent),
+    linear-gradient(var(--sky-top), var(--color-day) 32rem);
 }
 
 :lang(en) body {
@@ -92,6 +120,15 @@ body {
     font-family: var(--font-display);
     font-size: 1.25rem;
   }
+  .hub-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .hub-moon {
+    fill: var(--moon);
+    transition: fill 400ms ease;
+  }
   .hub-chip {
     display: inline-flex;
     align-items: center;
@@ -99,7 +136,7 @@ body {
     padding: 0 0.95rem;
     border-radius: 999px;
     border: 1.5px solid color-mix(in srgb, var(--color-ink) 30%, transparent);
-    background: color-mix(in srgb, #fff 70%, transparent);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
     font-weight: 600;
     font-size: 0.9375rem;
     transition: border-color 150ms ease;
@@ -119,7 +156,7 @@ body {
     font-size: clamp(2.5rem, 1.4rem + 4vw, 4.75rem);
     line-height: 1.22;
     text-wrap: balance;
-    animation: hub-in 700ms ease both;
+    animation: hub-in 700ms var(--enter) ease both;
   }
   .hub-lede {
     margin: 0.9rem auto 0;
@@ -127,11 +164,12 @@ body {
     color: var(--color-muted);
     font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
     text-wrap: pretty;
-    animation: hub-in 700ms 80ms ease both;
+    animation: hub-in 700ms calc(var(--enter) + 80ms) ease both;
   }
   @keyframes hub-in {
     from {
       opacity: 0;
+      translate: 0 0.6rem;
     }
   }
 
@@ -152,13 +190,13 @@ body {
     margin-bottom: 0.9rem;
     padding: 0.2rem 0.9rem;
     border-radius: 999px;
-    background: color-mix(in srgb, #fff 70%, transparent);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
     box-shadow: inset 0 0 0 1.5px
       color-mix(in srgb, var(--color-sea) 30%, transparent);
     color: color-mix(in srgb, var(--color-sea) 45%, var(--color-ink));
     font-weight: 600;
     font-size: 0.9375rem;
-    animation: hub-in 700ms ease both;
+    animation: hub-in 700ms var(--enter) ease both;
   }
   @media (min-width: 60rem) {
     .hub-hero {
@@ -184,7 +222,7 @@ body {
     justify-items: center;
     width: min(78%, 17rem);
     justify-self: center;
-    animation: hub-in 900ms 200ms ease both;
+    animation: hub-in 900ms calc(var(--enter) + 200ms) ease both;
   }
   .show::before {
     content: "";
@@ -201,7 +239,7 @@ body {
   }
   .show-arch {
     --glow: #6a4ff0;
-    --frame: color-mix(in srgb, var(--glow) 14%, #fff);
+    --frame: color-mix(in srgb, var(--glow) 14%, var(--surface));
     position: relative;
     display: block;
     width: 100%;
@@ -209,7 +247,7 @@ body {
     overflow: hidden;
     isolation: isolate;
     border-radius: 50% 50% 2.25rem 2.25rem / 40% 40% 2.25rem 2.25rem;
-    background: #fff;
+    background: var(--surface);
     box-shadow:
       0 0 0 8px var(--frame),
       0 0 0 10px color-mix(in srgb, var(--glow) 45%, transparent),
@@ -262,7 +300,7 @@ body {
     margin-top: -2.2rem;
     padding: 0.55rem 1.6rem 0.65rem;
     border-radius: 1.75rem;
-    background: #fff;
+    background: var(--surface);
     text-align: center;
     box-shadow:
       0 18px 34px -20px color-mix(in srgb, var(--color-ink) 60%, transparent),
@@ -303,7 +341,7 @@ body {
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 999px;
-    background: color-mix(in srgb, #fff 75%, transparent);
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
     color: var(--color-ink);
     box-shadow: inset 0 0 0 1.5px
       color-mix(in srgb, var(--color-ink) 18%, transparent);
@@ -311,7 +349,7 @@ body {
     transition: background 150ms ease;
   }
   .show-btn:hover {
-    background: #fff;
+    background: var(--surface);
   }
   .show-btn svg {
     width: 1.25rem;
@@ -343,7 +381,7 @@ body {
     position: relative;
     max-width: 36rem;
     margin: clamp(1.5rem, 4vh, 2.25rem) auto 0;
-    animation: hub-in 700ms 160ms ease both;
+    animation: hub-in 700ms calc(var(--enter) + 160ms) ease both;
   }
   .seek-input {
     width: 100%;
@@ -351,7 +389,7 @@ body {
     padding: 0 3.6rem 0 3.6rem;
     border-radius: 999px;
     border: 2px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
-    background: #fff;
+    background: var(--surface);
     color: var(--color-ink);
     font: inherit;
     font-size: 1.125rem;
@@ -363,7 +401,7 @@ body {
       box-shadow 150ms ease;
   }
   .seek-input::placeholder {
-    color: color-mix(in srgb, var(--color-muted) 75%, #fff);
+    color: color-mix(in srgb, var(--color-muted) 75%, var(--surface));
   }
   .seek-input::-webkit-search-cancel-button {
     display: none;
@@ -443,7 +481,7 @@ body {
     min-height: 2.5rem;
     padding: 0 1rem 0 0.8rem;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--cat) 12%, #fff);
+    background: color-mix(in srgb, var(--cat) 12%, var(--surface));
     color: color-mix(in srgb, var(--cat) 58%, var(--color-ink));
     font-weight: 600;
     font-size: 0.9375rem;
@@ -455,7 +493,7 @@ body {
       transform 150ms ease;
   }
   .jump:hover {
-    background: color-mix(in srgb, var(--cat) 22%, #fff);
+    background: color-mix(in srgb, var(--cat) 22%, var(--surface));
     transform: translateY(-1px);
   }
 
@@ -504,20 +542,9 @@ body {
     --pad: clamp(1.1rem, 3vw, 2.25rem);
     padding: var(--pad) var(--pad) 0;
     border-radius: 2rem;
-    background:
-      radial-gradient(
-        40rem 16rem at 0% 0%,
-        color-mix(in srgb, var(--cat) 16%, #fff),
-        transparent 70%
-      ),
-      linear-gradient(
-        170deg,
-        color-mix(in srgb, var(--cat) 9%, #fff),
-        color-mix(in srgb, var(--cat) 4%, rgb(255 255 255 / 0.55))
-      );
-    box-shadow:
-      inset 0 0 0 1.5px color-mix(in srgb, var(--cat) 16%, transparent),
-      0 34px 60px -50px color-mix(in srgb, var(--cat) 90%, #000);
+    background: color-mix(in srgb, var(--cat) 5%, var(--surface));
+    box-shadow: inset 0 0 0 1.5px
+      color-mix(in srgb, var(--cat) 18%, transparent);
     scroll-margin-top: 1.25rem;
   }
   .shelf-head {
@@ -533,13 +560,11 @@ body {
     width: 3.5rem;
     aspect-ratio: 1;
     border-radius: 1.1rem;
-    background: color-mix(in srgb, var(--cat) 15%, #fff);
+    background: color-mix(in srgb, var(--cat) 15%, var(--surface));
     font-size: 1.9rem;
     line-height: 1;
     rotate: -5deg;
-    box-shadow:
-      inset 0 0 0 2px color-mix(in srgb, var(--cat) 30%, transparent),
-      0 12px 22px -14px var(--cat);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cat) 30%, transparent);
   }
   .shelf-name {
     font-family: var(--font-display);
@@ -610,7 +635,7 @@ body {
     flex: 0 0 min(64vw, 16rem);
     scroll-snap-align: start;
     animation: door-rise 850ms cubic-bezier(0.2, 0.9, 0.3, 1.12) both;
-    animation-delay: calc(160ms + var(--i, 0) * 110ms);
+    animation-delay: calc(var(--enter) + 160ms + var(--i, 0) * 110ms);
   }
   @keyframes door-rise {
     from {
@@ -649,7 +674,7 @@ body {
     --glow: #6a4ff0;
     --plate: #ffffff;
     --plate-ink: var(--color-ink);
-    --frame: color-mix(in srgb, var(--glow) 16%, #fff);
+    --frame: color-mix(in srgb, var(--glow) 16%, var(--surface));
     --lift: 0px;
     display: flex;
     flex-direction: column;
@@ -885,7 +910,7 @@ body {
     --glow: var(--cat);
     --plate: #fff;
     --plate-ink: color-mix(in srgb, var(--cat) 62%, var(--color-ink));
-    --frame: color-mix(in srgb, var(--cat) 9%, #fff);
+    --frame: color-mix(in srgb, var(--cat) 9%, var(--surface));
   }
   .door-plan {
     background:
@@ -953,6 +978,188 @@ body {
       inset 0 0 0 2px color-mix(in srgb, var(--cat) 22%, transparent);
   }
 
+  /* the sky button: a sun by day; at night the moon slides over it and leaves a crescent */
+  .sky-btn {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    color: #f5a300;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      color 400ms ease;
+  }
+  .sky-btn:hover {
+    border-color: var(--color-ink);
+  }
+  .sky-btn svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    overflow: visible;
+  }
+  .sky-rays {
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transform-origin: 12px 12px;
+    transition:
+      transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1),
+      opacity 300ms ease;
+  }
+  .sky-bite {
+    transition: transform 500ms cubic-bezier(0.3, 1.2, 0.5, 1);
+    transform: translate(9px, -9px);
+  }
+  .sky-body {
+    transform-origin: 12px 12px;
+    transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  :root[data-theme="dark"] .sky-btn {
+    color: #ffe08a;
+  }
+  :root[data-theme="dark"] .sky-rays {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.4);
+  }
+  :root[data-theme="dark"] .sky-bite {
+    transform: translate(3.5px, -3px);
+  }
+  :root[data-theme="dark"] .sky-body {
+    transform: scale(1.35);
+  }
+
+  /*
+   * The opening, once a visit: a night sky, the moon slides over the sun, the corona flares, and then the dark moon
+   * opens like a window onto the page. It never catches a click, and is skipped when motion is turned off.
+   */
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    background: radial-gradient(
+        60rem 40rem at 50% 50%,
+        #1a2160,
+        transparent 70%
+      )
+      #070b22;
+    pointer-events: none;
+    -webkit-mask: radial-gradient(
+      circle at 50% 50%,
+      transparent calc(var(--hole) - 1px),
+      #000 var(--hole)
+    );
+    mask: radial-gradient(
+      circle at 50% 50%,
+      transparent calc(var(--hole) - 1px),
+      #000 var(--hole)
+    );
+    animation: intro-open 1000ms 1650ms cubic-bezier(0.75, 0, 0.25, 1) forwards;
+  }
+  :root[data-intro="play"] .intro {
+    display: block;
+  }
+  @property --hole {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
+  @keyframes intro-open {
+    to {
+      --hole: 150vmax;
+    }
+  }
+  .intro-eclipse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(8rem, 22vmin, 13rem);
+    height: clamp(8rem, 22vmin, 13rem);
+    translate: -50% -50%;
+    overflow: visible;
+  }
+  .intro-sun {
+    fill: #ffc23d;
+    filter: drop-shadow(0 0 18px #ffb22e);
+    animation: intro-sun 700ms ease-out both;
+  }
+  @keyframes intro-sun {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
+  .intro-sun,
+  .intro-corona {
+    transform-origin: 60px 60px;
+  }
+  .intro-moon {
+    fill: #070b22;
+    translate: -110px 0;
+    animation: intro-moon 1000ms 250ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+  @keyframes intro-moon {
+    to {
+      translate: 0 0;
+    }
+  }
+  .intro-corona {
+    fill: none;
+    stroke: #fff4cf;
+    stroke-width: 2.5;
+    opacity: 0;
+    filter: drop-shadow(0 0 10px #ffe7a0) drop-shadow(0 0 28px #ffb22e);
+    animation: intro-corona 900ms 1150ms ease-out forwards;
+  }
+  @keyframes intro-corona {
+    30% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      scale: 1.12;
+    }
+  }
+  /* the diamond ring: one bright bead of sunlight on the edge, just before the corona */
+  .intro-bead {
+    fill: #fff;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 22px #ffd36b);
+    animation: intro-bead 700ms 1000ms ease-out forwards;
+  }
+  @keyframes intro-bead {
+    40% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  .intro-name {
+    position: absolute;
+    top: calc(50% + clamp(5.5rem, 14vmin, 8.5rem));
+    left: 0;
+    right: 0;
+    color: #fff4cf;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    text-align: center;
+    opacity: 0;
+    animation: intro-name 600ms 1050ms ease-out forwards;
+  }
+  @keyframes intro-name {
+    from {
+      translate: 0 0.6rem;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
   /* search results: a card for each lesson, with the matching sections as buttons straight into it */
   .finds-count {
     min-height: 1.75rem;
@@ -974,7 +1181,7 @@ body {
     gap: 1.1rem;
     padding: 1rem 1.25rem 1.1rem 1rem;
     border-radius: 1.5rem;
-    background: #fff;
+    background: var(--surface);
     box-shadow:
       0 16px 32px -24px color-mix(in srgb, var(--cat) 75%, #000),
       inset 0 0 0 1.5px color-mix(in srgb, var(--cat) 16%, transparent);
@@ -1033,7 +1240,7 @@ body {
   .find-soon {
     padding: 0 0.6rem;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--cat) 12%, #fff);
+    background: color-mix(in srgb, var(--cat) 12%, var(--surface));
     font-size: 0.75rem;
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cat) 25%, transparent);
   }
@@ -1071,7 +1278,7 @@ body {
     min-height: 2.1rem;
     padding: 0 0.85rem;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--cat) 10%, #fff);
+    background: color-mix(in srgb, var(--cat) 10%, var(--surface));
     color: color-mix(in srgb, var(--cat) 60%, var(--color-ink));
     font-size: 0.875rem;
     font-weight: 600;
@@ -1081,7 +1288,7 @@ body {
   }
   a.find-chip:hover,
   button.find-chip:hover {
-    background: color-mix(in srgb, var(--cat) 20%, #fff);
+    background: color-mix(in srgb, var(--cat) 20%, var(--surface));
   }
   button.find-chip {
     cursor: pointer;
@@ -1148,8 +1355,17 @@ body {
   .hub-lede,
   .seek,
   .hub-door,
-  .find {
+  .find,
+  .intro {
     animation: none;
+  }
+  .intro {
+    display: none !important;
+  }
+  .sky-rays,
+  .sky-bite,
+  .sky-body {
+    transition: none;
   }
   .door-arch,
   .door-world,
