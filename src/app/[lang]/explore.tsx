@@ -111,11 +111,17 @@ export default function Explore({
   lang,
   docs,
   jumps,
+  intro,
+  aside,
   children,
 }: {
   lang: Lang;
   docs: Doc[];
   jumps: Jump[];
+  /** the heading and words above the search box */
+  intro: React.ReactNode;
+  /** what stands beside them on a wide screen */
+  aside: React.ReactNode;
   children: React.ReactNode;
 }) {
   const t = SEARCH_UI[lang];
@@ -133,48 +139,54 @@ export default function Explore({
 
   return (
     <>
-      <form
-        role="search"
-        className="seek"
-        onSubmit={(e) => {
-          e.preventDefault();
-          // on a phone, put the keyboard away so the results show
-          box.current?.blur();
-        }}
-      >
-        <label htmlFor={`${id}-q`} className="sr-only">
-          {t.label}
-        </label>
-        <svg className="seek-icon" viewBox="0 0 24 24" aria-hidden>
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m15.5 15.5 5 5" />
-        </svg>
-        <input
-          ref={box}
-          id={`${id}-q`}
-          className="seek-input"
-          type="search"
-          value={query}
-          placeholder={t.placeholder}
-          autoComplete="off"
-          spellCheck={false}
-          enterKeyHint="search"
-          onChange={(e) => writeQuery(e.target.value)}
-          onKeyDown={(e) => e.key === "Escape" && writeQuery("")}
-        />
-        {searching && (
-          <button
-            type="button"
-            className="seek-clear"
-            aria-label={t.clear}
-            onClick={() => ask("")}
+      <div className="hub-hero">
+        <div className="hub-hero-text">
+          {intro}
+          <form
+            role="search"
+            className="seek"
+            onSubmit={(e) => {
+              e.preventDefault();
+              // on a phone, put the keyboard away so the results show
+              box.current?.blur();
+            }}
           >
-            <svg viewBox="0 0 24 24" aria-hidden>
-              <path d="m7 7 10 10M17 7 7 17" />
+            <label htmlFor={`${id}-q`} className="sr-only">
+              {t.label}
+            </label>
+            <svg className="seek-icon" viewBox="0 0 24 24" aria-hidden>
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5" />
             </svg>
-          </button>
-        )}
-      </form>
+            <input
+              ref={box}
+              id={`${id}-q`}
+              className="seek-input"
+              type="search"
+              value={query}
+              placeholder={t.placeholder}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              onChange={(e) => writeQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Escape" && writeQuery("")}
+            />
+            {searching && (
+              <button
+                type="button"
+                className="seek-clear"
+                aria-label={t.clear}
+                onClick={() => ask("")}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d="m7 7 10 10M17 7 7 17" />
+                </svg>
+              </button>
+            )}
+          </form>
+        </div>
+        {aside}
+      </div>
 
       <p className="finds-count" role="status">
         {searching && finds.length > 0 ? t.found(finds.length) : ""}

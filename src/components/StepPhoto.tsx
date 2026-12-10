@@ -71,6 +71,13 @@ export default function StepPhoto({
         // a tap on the dim backdrop (outside the card) closes it
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
       >
+        <form method="dialog">
+          <button className="photo-x" aria-label={t.close}>
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />
+            </svg>
+          </button>
+        </form>
         <Image
           className="photo-big"
           src={photo.src}

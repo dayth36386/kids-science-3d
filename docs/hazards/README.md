@@ -128,6 +128,7 @@ src/
     room.ts          the shape of the land, and where each station stands
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -138,4 +139,17 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib) and [N8AO](https://github.com/N8python/n8ao) (ISC).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the block of land, Tao, the sounds, and the lessons in Thai and English. There are no model files, pictures or sound files to download: it is all built in the browser.
+Everything else was written for this project: the code, the block of land, Tao, the sounds, and the lessons in Thai and English. There are no model files or sound files to download: the 3D world is all built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/hazards/photos/`, and their credits are kept with them in [src/hazards/lib/photos.ts](../../src/hazards/lib/photos.ts).
+
+| Shown with                   | Photo by                        | License                                                         | Source                                                                                                                                                                               |
+| ---------------------------- | ------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| An emergency bag             | ABORISADEADETONA                | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Standard_First_Aid_Kit_and_Essential_Emergency_Medical_Supplies_01.jpg)                                                  |
+| The river overflows          | Donavanik                       | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2011_Thailand_Floods_03.jpg)                                                                                             |
+| Soaked soil on a steep slope | USGS                            | Public domain                                                   | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Mud_Creek_Landslide_(southeast_of_Gorda,_California,_USA).jpg>)                                                         |
+| Rock slips underground       | Office of the President, Taiwan | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)        | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rescue_workers_near_the_semi-collapsed_ten-story_Uranus_Building_on_Xuanyuan_Road_after_the_2024_Hualien_earthquake.jpg) |
+| Sea pulls back? Run uphill   | Alexander Klink                 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)        | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_Evacuation_Route_Sign_Thailand.jpg)                                                                              |
+| Thunder and lightning        | C. Clark, NOAA                  | Public domain                                                   | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lightning_NOAA.jpg)                                                                                                      |

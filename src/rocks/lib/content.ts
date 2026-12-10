@@ -198,7 +198,7 @@ export const LESSONS: Section[] = [
         title: { th: "ถูกบีบและเผา", en: "Squeezed and baked" },
         body: {
           th: "เมื่อหินจมลงไปลึกมาก หรืออยู่ใกล้แมกมา ความร้อนและแรงบีบมหาศาลทำให้แร่ในหินเรียงตัวใหม่โดยไม่ละลาย ชั้นหินจึงคดโค้ง หินปูนกลายเป็นหินอ่อน หินดินดานกลายเป็นหินชนวน",
-          en: "When rock sinks very deep, or sits near magma, huge heat and squeezing rearrange its minerals without melting them. The layers bend and fold. Limestone becomes marble, and shale becomes slate.",
+          en: "When rock sinks very deep, or sits near magma, huge heat and squeezing rearrange its minerals without melting them, bending the layers. Limestone becomes marble, and shale becomes slate.",
         },
       },
       {

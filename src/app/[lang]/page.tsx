@@ -5,6 +5,7 @@ import { searchDocs } from "@/lib/search-index";
 import { AUTHOR, RELEASES_URL, VERSION } from "@/lib/site";
 import Door from "./door";
 import Explore from "./explore";
+import Showcase from "./showcase";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -13,6 +14,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const s = SEARCH_UI[lang];
   const other: Lang = lang === "th" ? "en" : "th";
   const rows = shelves();
+  const shows = rows.flatMap(({ category: c, lessons }) =>
+    lessons
+      .filter((l) => l.status === "live")
+      .map((l) => ({
+        id: l.id,
+        href: `/${l.id}/${lang}`,
+        name: l.name[lang],
+        area: { emoji: c.emoji, short: c.short[lang] },
+      })),
+  );
 
   return (
     <div className="hub">
@@ -40,11 +51,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </header>
 
       <main className="hub-main">
-        <h1 className="hub-title">{t.heading}</h1>
-        <p className="hub-lede">{t.lede}</p>
-
         <Explore
           lang={lang}
+          intro={
+            <>
+              <p className="hub-tally">{s.tally(shows.length, rows.length)}</p>
+              <h1 className="hub-title">{t.heading}</h1>
+              <p className="hub-lede">{t.lede}</p>
+            </>
+          }
+          aside={<Showcase items={shows} lang={lang} />}
           docs={searchDocs(lang)}
           jumps={rows.map(({ category: c }) => ({
             id: c.id,
@@ -91,7 +107,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                             href={`/${lesson.id}/${lang}`}
                             name={lesson.name[lang]}
                             blurb={lesson.blurb[lang]}
-                            start={t.start}
                             priority={row === 0}
                           />
                         ) : (
@@ -122,18 +137,21 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
 
       <footer className="hub-foot">
-        {t.madeBy}{" "}
-        <a href={AUTHOR.url} target="_blank" rel="noreferrer">
-          {AUTHOR.name}
-        </a>
-        <a
-          href={RELEASES_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="ml-4 text-muted tabular-nums no-underline hover:underline"
-        >
-          {VERSION}
-        </a>
+        <p className="hub-foot-about">{s.footAbout}</p>
+        <p className="hub-foot-by">
+          {t.madeBy}{" "}
+          <a href={AUTHOR.url} target="_blank" rel="noreferrer">
+            {AUTHOR.name}
+          </a>
+          <a
+            href={RELEASES_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="hub-foot-version"
+          >
+            {VERSION}
+          </a>
+        </p>
       </footer>
     </div>
   );

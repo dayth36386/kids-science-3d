@@ -123,6 +123,7 @@ src/
     room.ts          where each planet goes round, and how big it is
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -133,4 +134,21 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the planets' faces, Nova, the sounds, and the lessons in Thai and English. There are no model files, pictures or sound files to download: it is all built in the browser.
+Everything else was written for this project: the code, the planets' faces, Nova, the sounds, and the lessons in Thai and English. There are no model files or sound files to download: the 3D world is all built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/planets/photos/`, and their credits are kept with them in [src/planets/lib/photos.ts](../../src/planets/lib/photos.ts).
+
+| Shown with                   | Photo by                                         | License                                                  | Source                                                                                                                            |
+| ---------------------------- | ------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| The Sun is a star            | NASA/SDO, ALMA (ESO/NAOJ/NRAO)                   | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Full_disk_of_the_Sun_(eso1703e-comparisona).jpg>)                    |
+| Mercury: baking and freezing | NASA/JHUAPL/Carnegie Institution of Washington   | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg)                                            |
+| Venus: the hottest           | NASA/JPL-Caltech                                 | Public domain                                            | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608_(cropped).jpg>) |
+| Not too hot, not too cold    | NASA, Apollo 17 crew                             | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg)                                    |
+| The red planet               | NASA/USGS                                        | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mars_globe.jpg)                                                       |
+| The asteroid belt            | NASA/JPL/MPS/DLR/IDA, processed by Björn Jónsson | Public domain                                            | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Vesta_in_natural_color_(cropped).jpg>)                               |
+| Jupiter: the biggest         | NASA, ESA, A. Simon (GSFC)                       | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jupiter_and_its_shrunken_Great_Red_Spot.jpg)                          |
+| Saturn's rings               | NASA/JPL-Caltech/SSI, colour by Gordan Ugarkovic | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open.jpg)                      |
+| The blue ice giants          | NASA/JPL                                         | Public domain                                            | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Neptune_Full_(original).jpg>)                                        |
+| Dwarf planets and comets     | NASA/JHUAPL/SwRI/Alex Parker                     | Public domain                                            | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg)                                   |

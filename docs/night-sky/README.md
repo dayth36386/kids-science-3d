@@ -124,6 +124,7 @@ src/
     room.ts          the hill, the river, and where the stars are
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -135,4 +136,18 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the sky, the Moon, Huk, the sounds, and the lessons in Thai and English. There are no model files, pictures or sound files to download: it is all built in the browser.
+Everything else was written for this project: the code, the sky, the Moon, Huk, the sounds, and the lessons in Thai and English. There are no model files or sound files to download: the 3D world is all built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/night-sky/photos/`, and their credits are kept with them in [src/night-sky/lib/photos.ts](../../src/night-sky/lib/photos.ts).
+
+| Shown with                                 | Photo by              | License                                                                      | Source                                                                                                                                                                                                                                        |
+| ------------------------------------------ | --------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stars are faraway suns                     | 卓珺 黄               | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)               | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Double_Meteor_(134048953).jpeg>)                                                                                                                                                 |
+| The Moon has no light of its own           | Luc Viatour           | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)               | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Full_Moon_Luc_Viatour.jpg)                                                                                                                                                        |
+| Waxing: the Moon grows                     | Dnalor 01             | [CC BY-SA 3.0 AT](https://creativecommons.org/licenses/by-sa/3.0/at/deed.en) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waxing_crescent_moon_and_evening_star_4.JPG)                                                                                                                                      |
+| Full moon night                            | PattayaPatrol         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)               | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DSC_5942_Hands_light_incense_and_a_candle_on_intricately_folded_floral_floats_krathong_during_a_nighttime_river_ceremony_as_another_person_holds_a_second_decorated_krathong.jpg) |
+| The turtle, the plough and the chicks      | Rogelio Bernal Andreo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)               | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Orion_Head_to_Toe.jpg)                                                                                                                                                            |
+| Stars rise in the east and set in the west | TedQuackenbush        | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)               | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Circumpolar_Star_Trails_With_High_Flyer.jpg)                                                                                                                                      |
+| The Milky Way and shooting stars           | Astrobond             | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)               | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Milky_Way_arch_in_the_steppes_of_Kazakhstan.jpg)                                                                                                                              |

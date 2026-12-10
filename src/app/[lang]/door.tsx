@@ -8,7 +8,6 @@ type Props = {
   href: string;
   name: string;
   blurb: string;
-  start: string;
   /** load the still at once: only for the doors on the first screen */
   priority?: boolean;
 };
@@ -23,7 +22,6 @@ export default function Door({
   href,
   name,
   blurb,
-  start,
   priority = false,
 }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -120,9 +118,6 @@ export default function Door({
       </span>
       <span className="door-name">{name}</span>
       <span className="door-blurb">{blurb}</span>
-      <span className="door-go" aria-hidden>
-        {start}
-      </span>
     </a>
   );
 }

@@ -134,6 +134,7 @@ src/
     room.ts          where each station stands, and the shape of the ground
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -144,4 +145,15 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib) and [N8AO](https://github.com/N8python/n8ao) (ISC).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the beach, Kit and the weather, the sounds, and the lessons in Thai and English. There are no model files, pictures or sound files to download: it is all built in the browser.
+Everything else was written for this project: the code, the beach, Kit and the weather, the sounds, and the lessons in Thai and English. There are no model files or sound files to download: the 3D world is all built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/wind/photos/`, and their credits are kept with them in [src/wind/lib/photos.ts](../../src/wind/lib/photos.ts).
+
+| Shown with            | Photo by       | License                                                        | Source                                                                                                                      |
+| --------------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Warm air is lighter   | Wknight94      | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hot_air_balloons_rising.jpg)                                    |
+| Kite time             | Kiran891       | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Kite_flying_at_South_beach_in_Vero_Beach,_Florida_(2023).jpg>) |
+| Fog                   | Ahoerstemeier  | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Phetchabun_mountains.jpg)                                       |
+| The southwest monsoon | Adityamadhav83 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rain_from_the_clouds_during_monsoon_spotted_at_Rajanagaram.jpg) |

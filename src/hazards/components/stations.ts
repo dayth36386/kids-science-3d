@@ -458,6 +458,158 @@ function desk(
   return g;
 }
 
+/** The darker edge of each row of tiles, one material for each roof colour. */
+const TILE_EDGE = new Map<THREE.Material, THREE.Material>();
+function tileEdge(tile: THREE.Material) {
+  const base =
+    (tile as THREE.MeshStandardMaterial).color ?? new THREE.Color("#b6503a");
+  const m = std(base.clone().multiplyScalar(0.78), { roughness: 0.75 });
+  TILE_EDGE.set(tile, m);
+  return m;
+}
+
+/**
+ * A gable roof along x: two tiled slopes meeting at a ridge, overhanging the walls on every side, with the
+ * triangles at the ends filled in and boards along the eaves. Its base sits at y = 0 of the group it returns.
+ */
+function gableRoof(
+  w: number,
+  d: number,
+  pitch: number,
+  o: {
+    overhang?: number;
+    thick?: number;
+    tile?: THREE.Material;
+    fill?: THREE.Material;
+    trim?: THREE.Material;
+  } = {},
+) {
+  const { overhang = 0.25, thick = 0.06, tile = ROOF, fill, trim } = o;
+  const g = new THREE.Group();
+  const a = Math.atan2(pitch, d / 2);
+  const run = d / 2 + overhang;
+  const len = run / Math.cos(a);
+  const drop = overhang * Math.tan(a);
+  for (const side of [-1, 1]) {
+    const slope = mesh(
+      box(w + overhang * 2, thick, len, 0.008),
+      tile,
+      g,
+      0,
+      pitch - (len / 2) * Math.sin(a) + thick / 2,
+      side * (len / 2) * Math.cos(a),
+    );
+    slope.rotation.x = side * a;
+    // rows of tiles: a slightly darker ridge every hand's width down the slope
+    const course = TILE_EDGE.get(tile) ?? tileEdge(tile);
+    const rows = Math.max(2, Math.round(len / 0.11));
+    for (let i = 1; i < rows; i++)
+      mesh(
+        box(w + overhang * 2 - 0.02, 0.018, 0.022, 0.004),
+        course,
+        slope,
+        0,
+        thick / 2 + 0.004,
+        side * (-len / 2 + (i * len) / rows),
+      );
+    if (trim) {
+      // the board along the eave
+      mesh(
+        box(w + overhang * 2 + 0.02, 0.07, 0.03, 0.004),
+        trim,
+        g,
+        0,
+        -drop + 0.01,
+        side * run,
+      );
+    }
+  }
+  // the ridge cap
+  const cap = mesh(
+    new THREE.CylinderGeometry(thick * 0.75, thick * 0.75, w + overhang * 2, 8),
+    trim ?? tile,
+    g,
+    0,
+    pitch + thick * 0.9,
+    0,
+  );
+  cap.rotation.z = Math.PI / 2;
+  if (fill) {
+    // the triangles under the roof at each end
+    const tri = new THREE.Shape();
+    tri.moveTo(-d / 2, 0);
+    tri.lineTo(d / 2, 0);
+    tri.lineTo(0, pitch);
+    tri.closePath();
+    const geo = new THREE.ExtrudeGeometry(tri, {
+      depth: w,
+      bevelEnabled: false,
+    });
+    geo.rotateY(Math.PI / 2);
+    geo.translate(-w / 2, 0, 0);
+    mesh(geo, fill, g);
+  }
+  // boards up the slopes at both ends
+  if (trim)
+    for (const end of [-1, 1])
+      for (const side of [-1, 1]) {
+        const b = mesh(
+          box(0.03, 0.07, len + 0.02, 0.004),
+          trim,
+          g,
+          end * (w / 2 + overhang + 0.005),
+          pitch - (len / 2) * Math.sin(a) + 0.02,
+          side * (len / 2) * Math.cos(a),
+        );
+        b.rotation.x = side * a;
+      }
+  return g;
+}
+
+/** A window: glass through the wall, a frame and a sill on both faces. */
+function windowIn(
+  parent: THREE.Object3D,
+  x: number,
+  y: number,
+  z: number,
+  wall: number,
+  glass: THREE.Material,
+  frame: THREE.Material,
+  w = 0.36,
+  h = 0.32,
+) {
+  mesh(box(w, h, wall + 0.02, 0.004), glass, parent, x, y, z);
+  for (const f of [-1, 1]) {
+    const fz = z + f * (wall / 2 + 0.008);
+    mesh(
+      box(w + 0.06, 0.035, 0.02, 0.004),
+      frame,
+      parent,
+      x,
+      y + h / 2 + 0.015,
+      fz,
+    );
+    mesh(
+      box(w + 0.1, 0.03, 0.05, 0.004),
+      frame,
+      parent,
+      x,
+      y - h / 2 - 0.02,
+      fz + f * 0.012,
+    );
+    for (const sx of [-1, 1])
+      mesh(
+        box(0.035, h, 0.02, 0.004),
+        frame,
+        parent,
+        x + sx * (w / 2 + 0.012),
+        y,
+        fz,
+      );
+    mesh(box(0.02, h, 0.015, 0.003), frame, parent, x, y, fz);
+  }
+}
+
 function schoolPart(): Part {
   const group = new THREE.Group();
   const school = new THREE.Group();
@@ -466,59 +618,98 @@ function schoolPart(): Part {
   const W = 3.2;
   const D = 1.4;
   const H = 0.85;
-  const cream = std("#f2e6cc", { roughness: 0.75 });
-  const floor = std("#cbb79a", { roughness: 0.7 });
-  const pillar = std("#e9dcc0", { roughness: 0.7 });
-  // two floors and a roof slab, a back wall with windows, end walls, and pillars along the open front
-  for (const y of [0.03, H, H * 2])
-    mesh(box(W, 0.06, D, 0.01), y < 0.1 ? floor : cream, school, 0, y, 0);
-  mesh(box(W, H * 2, 0.06, 0.01), cream, school, 0, H, -D / 2 + 0.03);
+  // a Thai school: pale yellow walls, white bands and columns, a red-tiled roof
+  const wallMat = std("#f4e2ad", { roughness: 0.8 });
+  const white = std("#fbf8ef", { roughness: 0.6 });
+  const floor = std("#d9c6a3", { roughness: 0.7 });
+  const concrete = std("#a9a49a", { roughness: 0.9 });
+  const glass = std("#8fbfd6", { roughness: 0.12, metalness: 0.2 });
+  const blue = std("#2f6fb3", { roughness: 0.55 });
+  // the concrete base it stands on, its top the ground-floor floor
+  mesh(box(W + 0.3, 0.14, D + 0.34, 0.02), concrete, school, 0, -0.01, 0.02);
+  mesh(box(W + 0.02, 0.02, D, 0.005), floor, school, 0, 0.065, 0);
+  // the upstairs floor and the ceiling, each with a white band round its edge
+  for (const y of [H, H * 2]) {
+    mesh(box(W, 0.06, D, 0.01), y < H * 1.5 ? floor : white, school, 0, y, 0);
+    mesh(box(W + 0.1, 0.1, D + 0.1, 0.012), white, school, 0, y + 0.01, 0);
+  }
+  // the back wall and the end walls
+  mesh(box(W, H * 2, 0.07, 0.01), wallMat, school, 0, H, -D / 2 + 0.035);
   for (const s of [-1, 1])
-    mesh(box(0.06, H * 2, D, 0.01), cream, school, (s * W) / 2, H, 0);
-  for (let i = 0; i <= 4; i++)
-    mesh(
-      box(0.07, H * 2, 0.07, 0.01),
-      pillar,
-      school,
-      -W / 2 + (i * W) / 4,
-      H,
-      D / 2 - 0.04,
-    );
-  // the windows in the back wall, upstairs and down
-  const glass = std("#9cc3d6", { roughness: 0.15, metalness: 0.1 });
-  for (const y of [H * 0.55, H * 1.55])
-    for (let i = 0; i < 5; i++)
-      mesh(
-        box(0.34, 0.3, 0.02, 0.004),
-        glass,
-        school,
-        -W / 2 + 0.36 + i * 0.62,
-        y,
-        -D / 2 + 0.07,
-      );
-  // the balcony rail upstairs
-  const rail = std("#7d8c96", { metalness: 0.4, roughness: 0.4 });
-  mesh(box(W, 0.03, 0.03, 0.005), rail, school, 0, H + 0.3, D / 2 - 0.02);
-  for (let i = 0; i < 17; i++)
-    mesh(
-      box(0.015, 0.3, 0.015, 0.003),
-      rail,
-      school,
-      -W / 2 + 0.1 + i * 0.19,
-      H + 0.15,
-      D / 2 - 0.02,
-    );
-  // a hipped roof
-  const top = mesh(
-    new THREE.ConeGeometry(1, 0.55, 4, 1),
-    ROOF,
+    mesh(box(0.07, H * 2, D, 0.01), wallMat, school, (s * W) / 2, H, 0);
+  // square white columns along the open front, each on a little base
+  for (let i = 0; i <= 4; i++) {
+    const x = -W / 2 + (i * W) / 4;
+    mesh(box(0.1, H * 2, 0.1, 0.012), white, school, x, H, D / 2 - 0.05);
+    mesh(box(0.14, 0.08, 0.14, 0.01), white, school, x, 0.1, D / 2 - 0.05);
+  }
+  // framed windows in the back wall, upstairs and down
+  for (const y of [H * 0.52, H * 1.52])
+    for (let i = 0; i < 5; i++) {
+      const x = -W / 2 + 0.36 + i * 0.62;
+      // leave the blackboard clear downstairs
+      if (y < H && Math.abs(x + 0.6) < 0.5) continue;
+      windowIn(school, x, y, -D / 2 + 0.035, 0.07, glass, white);
+    }
+  // windows and a blue door in the end walls
+  for (const s of [-1, 1]) {
+    const g = new THREE.Group();
+    g.position.set((s * W) / 2, 0, 0);
+    g.rotation.y = Math.PI / 2;
+    school.add(g);
+    windowIn(g, 0.25, H * 1.52, 0, 0.07, glass, white);
+    windowIn(g, -0.25, H * 1.52, 0, 0.07, glass, white);
+    if (s < 0) mesh(box(0.34, 0.6, 0.09, 0.006), blue, g, 0, 0.37, 0);
+    else windowIn(g, 0, H * 0.52, 0, 0.07, glass, white);
+  }
+  // the upstairs balcony: a low wall and a rail on posts
+  mesh(box(W, 0.16, 0.05, 0.008), wallMat, school, 0, H + 0.1, D / 2 - 0.05);
+  mesh(
+    box(W + 0.02, 0.025, 0.07, 0.006),
+    white,
     school,
     0,
-    H * 2 + 0.3,
-    0,
+    H + 0.19,
+    D / 2 - 0.05,
   );
-  top.rotation.y = Math.PI / 4;
-  top.scale.set((W / 2 + 0.25) * Math.SQRT2, 1, (D / 2 + 0.25) * Math.SQRT2);
+  const rail = std("#4f7fa8", { metalness: 0.3, roughness: 0.45 });
+  mesh(box(W, 0.03, 0.03, 0.005), rail, school, 0, H + 0.34, D / 2 - 0.05);
+  for (let i = 0; i < 16; i++)
+    mesh(
+      box(0.015, 0.15, 0.015, 0.003),
+      rail,
+      school,
+      -W / 2 + 0.1 + i * 0.2,
+      H + 0.27,
+      D / 2 - 0.05,
+    );
+  // the roof: red tiles, white boards, the ends filled in yellow
+  const roof = gableRoof(W + 0.1, D + 0.1, 0.62, {
+    overhang: 0.26,
+    thick: 0.07,
+    tile: ROOF,
+    fill: wallMat,
+    trim: white,
+  });
+  roof.position.y = H * 2 + 0.06;
+  school.add(roof);
+  // the school's name board under the front eave
+  mesh(
+    box(1.1, 0.17, 0.035, 0.006),
+    blue,
+    school,
+    0,
+    H * 2 - 0.13,
+    D / 2 + 0.02,
+  );
+  mesh(
+    box(0.9, 0.035, 0.04, 0.004),
+    white,
+    school,
+    0,
+    H * 2 - 0.13,
+    D / 2 + 0.025,
+  );
   // stairs at the right-hand end, inside
   for (let i = 0; i < 8; i++)
     mesh(
@@ -526,14 +717,14 @@ function schoolPart(): Part {
       floor,
       school,
       W / 2 - 0.25,
-      0.08 + i * 0.105,
+      0.1 + i * 0.1,
       -0.05 - i * 0.07,
     );
   // desks: the one Tao hides under, and a few more, upstairs and down
   desk(
     school,
     UNDER_DESK[0] - SCHOOL[0],
-    0.06,
+    0.07,
     UNDER_DESK[2] - SCHOOL[2],
     0.44,
   );
@@ -543,21 +734,29 @@ function schoolPart(): Part {
     [0.05, -0.3],
     [-1.25, 0.3],
   ])
-    desk(school, x, 0.06, z);
+    desk(school, x, 0.07, z);
   for (const [x, z] of [
     [-1.2, -0.2],
     [-0.5, -0.2],
     [-1.2, 0.3],
   ])
     desk(school, x, H + 0.03, z);
-  // a blackboard on the back wall downstairs
+  // a blackboard on the back wall downstairs, in a wooden frame
+  mesh(
+    box(0.88, 0.44, 0.02, 0.004),
+    WOOD,
+    school,
+    -0.6,
+    H * 0.55,
+    -D / 2 + 0.075,
+  );
   mesh(
     box(0.8, 0.36, 0.02, 0.004),
     std("#2f5a45", { roughness: 0.9 }),
     school,
     -0.6,
     H * 0.55,
-    -D / 2 + 0.07,
+    -D / 2 + 0.085,
   );
   pickable(school, "school");
 
@@ -1472,37 +1671,119 @@ function seaPart(): Part {
   pickable(tower, "tower");
   const escape = sign(group, SIGN, escapeSignTexture(), 0.15);
   pickable(escape, "sign");
+  // the sala on the headland: a raised wooden deck, red posts, benches, and a two-tiered Thai roof
   const shelter = new THREE.Group();
   shelter.position.set(
     HIGH[0] + 0.3,
     groundY(HIGH[0] + 0.3, HIGH[2] - 0.2),
     HIGH[2] - 0.2,
   );
+  shelter.rotation.y = -0.35;
   group.add(shelter);
+  const deck = std("#b0814f", { roughness: 0.7 });
+  const post = std("#8c2f22", { roughness: 0.6 });
+  const green = std("#2f7a4a", { roughness: 0.6 });
+  const gold = std("#e2b23c", { roughness: 0.35, metalness: 0.5 });
+  const SW = 1.3;
+  const SD = 1.0;
   for (const [x, z] of [
-    [-0.5, -0.4],
-    [0.5, -0.4],
-    [-0.5, 0.4],
-    [0.5, 0.4],
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
   ])
     mesh(
-      new THREE.CylinderGeometry(0.03, 0.03, 0.7, 8),
+      box(0.08, 0.2, 0.08, 0.01),
       WOOD,
       shelter,
-      x,
-      0.35,
-      z,
+      (x * SW) / 2.3,
+      0.06,
+      (z * SD) / 2.3,
     );
-  const cap = mesh(
-    new THREE.ConeGeometry(0.85, 0.4, 4),
-    ROOF,
+  mesh(box(SW + 0.1, 0.07, SD + 0.1, 0.01), deck, shelter, 0, 0.18, 0);
+  // planks
+  for (let i = 0; i < 9; i++)
+    mesh(
+      box(0.01, 0.005, SD + 0.08, 0.002),
+      WOOD,
+      shelter,
+      -SW / 2 + 0.07 + i * 0.145,
+      0.218,
+      0,
+    );
+  mesh(box(0.42, 0.05, 0.2, 0.008), deck, shelter, 0, 0.08, SD / 2 + 0.16);
+  const PH = 0.78;
+  for (const [x, z] of [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ]) {
+    mesh(
+      box(0.08, PH, 0.08, 0.012),
+      post,
+      shelter,
+      (x * SW) / 2.15,
+      0.21 + PH / 2,
+      (z * SD) / 2.15,
+    );
+    mesh(
+      box(0.12, 0.05, 0.12, 0.01),
+      gold,
+      shelter,
+      (x * SW) / 2.15,
+      0.21 + PH - 0.03,
+      (z * SD) / 2.15,
+    );
+  }
+  // benches along the back and the ends
+  mesh(
+    box(SW * 0.86, 0.04, 0.16, 0.006),
+    deck,
     shelter,
     0,
-    0.9,
-    0,
+    0.42,
+    -SD / 2 + 0.12,
   );
-  cap.rotation.y = Math.PI / 4;
-  cap.scale.set(1, 1, 0.85);
+  for (const x of [-1, 1])
+    mesh(
+      box(0.16, 0.04, SD * 0.6, 0.006),
+      deck,
+      shelter,
+      (x * SW) / 2 - x * 0.12,
+      0.42,
+      -0.05,
+    );
+  // the roof in two tiers, red with green boards, gold horns at the ridge ends
+  const lower = gableRoof(SW, SD, 0.36, {
+    overhang: 0.24,
+    thick: 0.05,
+    tile: ROOF,
+    trim: green,
+  });
+  lower.position.y = 0.21 + PH;
+  shelter.add(lower);
+  const upper = gableRoof(SW * 0.62, SD * 0.56, 0.4, {
+    overhang: 0.12,
+    thick: 0.05,
+    tile: ROOF,
+    fill: green,
+    trim: green,
+  });
+  upper.position.y = 0.21 + PH + 0.22;
+  shelter.add(upper);
+  for (const end of [-1, 1]) {
+    const horn = mesh(
+      new THREE.ConeGeometry(0.035, 0.2, 8),
+      gold,
+      shelter,
+      end * (SW * 0.31 + 0.13),
+      0.21 + PH + 0.22 + 0.4 + 0.12,
+      0,
+    );
+    horn.rotation.z = -end * 0.55;
+  }
+  pickable(shelter, "shelter");
 
   // palm trees along the beach
   const crowns = [
@@ -1573,7 +1854,7 @@ function seaPart(): Part {
         [0, 0.35, 0],
       );
       mark(["wave"], "tower", TOWER, [0, 2.95, 0]);
-      mark(["wave"], "highGround", shelter.position, [0, 1.35, 0]);
+      mark(["wave"], "highGround", shelter.position, [0.95, 0.85, 0]);
       mark(["hazards"], "tsunami", [10.2, SEA, -2.5], [0, 0.6, 0]);
     },
   };

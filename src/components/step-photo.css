@@ -58,10 +58,27 @@
     --size: 5.5rem;
   }
 }
-/* a phone on its side: the step card has little height, so the photo gives its words more width */
+/*
+ * A phone on its side: the step card has little height, so the photo shrinks to a small print in the card's top
+ * corner and only the title makes room for it; the words below get the card's full width. The credit is in the
+ * big view, a tap away.
+ */
 @media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
-  .photo {
-    --size: 5rem;
+  .step-card:has(> .photo) {
+    position: relative;
+  }
+  .step-card > .photo {
+    --size: 3.4rem;
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+  }
+  .step-card:has(> .photo) .step-title,
+  .step-card:has(> .photo) .text-sm {
+    padding-right: 3.6rem;
+  }
+  .step-card > .photo .photo-credit {
+    display: none;
   }
 }
 
@@ -122,15 +139,61 @@
 .photo-full-credit a:hover {
   color: var(--color-ink);
 }
+/* the lesson's own button colours, or the sun yellow of the first lessons, which have none */
 .photo-close {
+  --btn: var(--color-main, var(--color-sun, #ffc233));
+  --btn-ink: var(--color-on-main, #1b1a2e);
+  --btn-edge: var(--color-main-dark, color-mix(in srgb, var(--btn) 70%, #000));
   min-height: 2.75rem;
+  min-width: 7rem;
   margin-top: 0.9rem;
   padding: 0 1.6rem;
   border-radius: 999px;
-  background: var(--color-sun);
-  color: #1b1a2e;
+  background: var(--btn);
+  color: var(--btn-ink);
   font-weight: 700;
-  box-shadow: 0 3px 0 #e0a100;
+  font-size: 1rem;
+  box-shadow: 0 3px 0 var(--btn-edge);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.photo-close:hover {
+  transform: translateY(-1px);
+}
+.photo-close:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--btn-edge);
+}
+/* a round ✕ in the card's top corner, on the photo, so closing is found at a glance */
+.photo-x {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.92);
+  color: #14182b;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.6);
+  cursor: pointer;
+}
+.photo-x:hover {
+  background: #fff;
+}
+.photo-x svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.photo-x:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 .photo-close:focus-visible {
   outline: 3px solid var(--color-ink);

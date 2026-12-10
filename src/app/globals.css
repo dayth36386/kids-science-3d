@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
- * The home page: a search box, then a shelf for each area of the curriculum, and on it an arched door for each
- * lesson, opening onto its world (the eclipse in a night sky, the water cycle's island in the rain, the life
+ * The home page: the question and a search box beside a big arched window that shows each lesson's world in turn,
+ * then a panel for each area of the curriculum, washed in its colour, and in it an arched door for each lesson,
+ * opening onto its world (the eclipse in a night sky, the water cycle's island in the rain, the life
  * cycles' garden). A lesson still being made is a door drawn as a plan, in its area's colour. All on the pale day
  * sky the water lesson uses. Each lesson keeps its own stylesheet in src/app/<lesson>/globals.css.
  */
@@ -29,6 +30,7 @@ html {
 
 body {
   min-height: 100svh;
+  overflow-x: clip; /* the window's glow spreads past the edge of a phone */
   /* a brighter sky overhead, with two soft patches of light */
   background:
     radial-gradient(
@@ -130,6 +132,209 @@ body {
   @keyframes hub-in {
     from {
       opacity: 0;
+    }
+  }
+
+  /*
+   * The opening: the question and the search box, and beside them (below them on a phone) a big arched window
+   * that shows each lesson's world in turn. On a wide screen the words sit on the left, read from the left.
+   */
+  .hub-hero {
+    display: grid;
+    justify-items: center;
+    gap: clamp(2.5rem, 6vw, 3.5rem);
+  }
+  .hub-hero-text {
+    width: 100%;
+  }
+  .hub-tally {
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #fff 70%, transparent);
+    box-shadow: inset 0 0 0 1.5px
+      color-mix(in srgb, var(--color-sea) 30%, transparent);
+    color: color-mix(in srgb, var(--color-sea) 45%, var(--color-ink));
+    font-weight: 600;
+    font-size: 0.9375rem;
+    animation: hub-in 700ms ease both;
+  }
+  @media (min-width: 60rem) {
+    .hub-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      justify-items: stretch;
+      gap: 4rem;
+      text-align: left;
+    }
+    .hub-hero .hub-lede,
+    .hub-hero .seek {
+      margin-left: 0;
+    }
+    .hub-title {
+      font-size: clamp(3rem, 1.6rem + 3.4vw, 4.9rem);
+    }
+  }
+
+  /* the window: one tall arch with a sunny glow behind it, its world fading from lesson to lesson */
+  .show {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: min(78%, 17rem);
+    justify-self: center;
+    animation: hub-in 900ms 200ms ease both;
+  }
+  .show::before {
+    content: "";
+    position: absolute;
+    inset: -12% -22% 18%;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-sun) 55%, #fff) 0%,
+      color-mix(in srgb, var(--color-sun) 22%, transparent) 55%,
+      transparent 100%
+    );
+    filter: blur(6px);
+  }
+  .show-arch {
+    --glow: #6a4ff0;
+    --frame: color-mix(in srgb, var(--glow) 14%, #fff);
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 50% 50% 2.25rem 2.25rem / 40% 40% 2.25rem 2.25rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 8px var(--frame),
+      0 0 0 10px color-mix(in srgb, var(--glow) 45%, transparent),
+      0 46px 80px -36px color-mix(in srgb, var(--glow) 85%, #000),
+      0 20px 140px -10px color-mix(in srgb, var(--glow) 60%, transparent);
+    transition: box-shadow 900ms ease;
+  }
+  .show-arch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 2px rgb(255 255 255 / 0.5),
+      inset 0 0 0 14px rgb(255 255 255 / 0.08);
+    pointer-events: none;
+  }
+  .show-arch:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 14px;
+  }
+  .show-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+  .show-layer[data-on] {
+    opacity: 1;
+  }
+  .show-world {
+    object-fit: cover;
+    transform: scale(1.04);
+  }
+  .show-moving {
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+  .show-moving[data-show] {
+    opacity: 1;
+  }
+  .show-plate {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    min-width: 72%;
+    max-width: 100%;
+    margin-top: -2.2rem;
+    padding: 0.55rem 1.6rem 0.65rem;
+    border-radius: 1.75rem;
+    background: #fff;
+    text-align: center;
+    box-shadow:
+      0 18px 34px -20px color-mix(in srgb, var(--color-ink) 60%, transparent),
+      inset 0 0 0 2px color-mix(in srgb, var(--color-ink) 10%, transparent);
+  }
+  .show-area {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .show-name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .show-name a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .show-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+  .show-count {
+    min-width: 4.5rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .show-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, #fff 75%, transparent);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px
+      color-mix(in srgb, var(--color-ink) 18%, transparent);
+    cursor: pointer;
+    transition: background 150ms ease;
+  }
+  .show-btn:hover {
+    background: #fff;
+  }
+  .show-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .show-btn .show-fill {
+    fill: currentColor;
+    stroke-width: 1.5;
+  }
+  @media (min-width: 40rem) {
+    .show {
+      width: min(100%, 22rem);
+    }
+  }
+  @media (min-width: 60rem) {
+    .show {
+      width: min(100%, 26rem);
+      justify-self: end;
     }
   }
 
@@ -265,7 +470,7 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(3rem, 7vw, 5.5rem) var(--gap);
-    margin-top: clamp(2.5rem, 7vh, 4.5rem);
+    margin-top: clamp(2.5rem, 7vh, 4rem);
     text-align: left;
   }
   /*
@@ -294,7 +499,25 @@ body {
       --cols: 4;
     }
   }
+  /* each area is a panel washed in its own colour, so the page reads as seven places rather than one long list */
   .shelf {
+    --pad: clamp(1.1rem, 3vw, 2.25rem);
+    padding: var(--pad) var(--pad) 0;
+    border-radius: 2rem;
+    background:
+      radial-gradient(
+        40rem 16rem at 0% 0%,
+        color-mix(in srgb, var(--cat) 16%, #fff),
+        transparent 70%
+      ),
+      linear-gradient(
+        170deg,
+        color-mix(in srgb, var(--cat) 9%, #fff),
+        color-mix(in srgb, var(--cat) 4%, rgb(255 255 255 / 0.55))
+      );
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--cat) 16%, transparent),
+      0 34px 60px -50px color-mix(in srgb, var(--cat) 90%, #000);
     scroll-margin-top: 1.25rem;
   }
   .shelf-head {
@@ -338,6 +561,21 @@ body {
     text-wrap: pretty;
   }
   @media (min-width: 46rem) {
+    .shelf[data-lessons="1"] .shelf-badge {
+      grid-row: span 1;
+      width: 3rem;
+      font-size: 1.6rem;
+    }
+    .shelf[data-lessons="1"] .shelf-name {
+      font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.85rem);
+    }
+    .shelf[data-lessons="1"] .shelf-count,
+    .shelf[data-lessons="1"] .shelf-about {
+      grid-column: 1 / -1;
+    }
+    .shelf[data-lessons="1"] .shelf-count {
+      margin-top: 0.5rem;
+    }
     .shelf:not([data-lessons="1"]) .shelf-head {
       grid-template-columns: auto 1fr auto;
     }
@@ -357,12 +595,12 @@ body {
   .shelf-doors {
     display: flex;
     gap: 1.1rem;
-    margin: 0 -1.25rem;
-    padding: 2.25rem 1.25rem 2.75rem;
+    margin: 0 calc(-1 * var(--pad));
+    padding: 2.25rem var(--pad) 2.25rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding: 0 1.25rem;
+    scroll-padding: 0 var(--pad);
     scrollbar-width: none;
   }
   .shelf-doors::-webkit-scrollbar {
@@ -385,13 +623,24 @@ body {
       display: grid;
       grid-template-columns: repeat(
         auto-fill,
-        calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols))
+        calc(
+          (100cqi - 2 * var(--pad) - (var(--cols) - 1) * var(--gap)) /
+            var(--cols)
+        )
       );
       align-items: start;
       gap: var(--gap);
       margin: 0;
-      padding: 2.25rem 0 1rem;
+      padding: 2.25rem 0 2rem;
       overflow: visible;
+    }
+    /* an area with one lesson is a third of the row: its door fills its panel */
+    .shelf[data-lessons="1"] .shelf-doors {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .shelf[data-lessons="1"] .hub-door {
+      width: min(100%, 16rem);
     }
   }
 
@@ -581,26 +830,9 @@ body {
     max-width: 19rem;
     margin-top: 0.9rem;
     color: var(--color-muted);
-    font-size: 1rem;
+    font-size: 0.975rem;
     text-wrap: pretty;
   }
-  .door-go {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: 1rem;
-    padding: 0 1.6rem;
-    border-radius: 999px;
-    background: var(--color-sun);
-    color: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    box-shadow: 0 3px 0 #e0a100;
-    transition:
-      transform 150ms ease,
-      box-shadow 150ms ease;
-  }
-
   /* awake: lifted, glowing brighter, the world moving and catching the light */
   a.door:hover,
   a.door[data-live] {
@@ -626,14 +858,6 @@ body {
   a.door:hover .door-name,
   a.door[data-live] .door-name {
     transform: translateY(-5px);
-  }
-  a.door:hover .door-go {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 0 #e0a100;
-  }
-  a.door:active .door-go {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #e0a100;
   }
   a.door:focus-visible {
     outline: none;
@@ -873,10 +1097,29 @@ body {
   }
 
   .hub-foot {
-    padding: 0.5rem 0 2rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    padding: 2rem 0 2.5rem;
+    border-top: 1.5px dashed
+      color-mix(in srgb, var(--color-ink) 16%, transparent);
     text-align: center;
     font-size: 0.9375rem;
     color: var(--color-muted);
+  }
+  .hub-foot-about {
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
+  .hub-foot .hub-foot-version {
+    margin-left: 1rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .hub-foot .hub-foot-version:hover {
+    text-decoration: underline;
   }
   .hub-foot a {
     color: var(--color-ink);
@@ -890,6 +1133,8 @@ body {
     scroll-behavior: auto;
   }
   .hub-title,
+  .hub-tally,
+  .show,
   .hub-lede,
   .seek,
   .hub-door,
@@ -899,7 +1144,7 @@ body {
   .door-arch,
   .door-world,
   .door-name,
-  .door-go {
+  .show-world {
     transition: none;
     transform: none !important;
   }

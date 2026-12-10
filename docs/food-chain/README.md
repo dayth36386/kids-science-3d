@@ -122,6 +122,7 @@ src/
     field.ts         where each station stands
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -132,4 +133,17 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib) and [N8AO](https://github.com/N8python/n8ao) (ISC).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the field, Zip and the animals, and the lessons in Thai and English. There are no model files or pictures to download: the whole field is built in the browser.
+Everything else was written for this project: the code, the field, Zip and the animals, and the lessons in Thai and English. There are no model files to download: the whole field is built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/food-chain/photos/`, and their credits are kept with them in [src/food-chain/lib/photos.ts](../../src/food-chain/lib/photos.ts).
+
+| Shown with            | Photo by              | License                                                        | Source                                                                                                                                        |
+| --------------------- | --------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plant eaters          | Zeynel Cebeci         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bubalus_bubalis_-_Water_buffalo_01.jpg)                                           |
+| Meat eaters           | Brian Gratwicke       | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Leptophis_ahaetulla_Snake_Eating_a_Frog_(Craugastor_gollmeri).jpg>)              |
+| Eaters of both        | GerifalteDelSabana    | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Crow_eating_and_slobbering_on_dead_fish.jpg)                                      |
+| Mushrooms and mould   | National Park Service | Public domain                                                  | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Mushrooms_growing_on_a_decaying_log_(c38034ff-a26d-4099-9c65-5b8cfa02e9d6).jpg>) |
+| Living in water       | Marie-Lan Nguyen      | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pelophylax_ridibundus_JdP_2013-06-16.jpg)                                         |
+| Hiding in plain sight | Pavel Kirillov        | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Moss-camouflaged_stick_insect_Parobrimus_sp._(14631766289).jpg>)                 |

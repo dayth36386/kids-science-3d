@@ -1,8 +1,10 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import StepPhoto from "@/components/StepPhoto";
 import { LESSONS } from "@/night-sky/lib/content";
 import { UI, type Lang } from "@/night-sky/lib/i18n";
+import { PHOTOS } from "@/night-sky/lib/photos";
 import { decode, stepStore, timeline } from "@/night-sky/lib/timeline";
 import { scrollForStep } from "./ScrollDirector";
 
@@ -36,6 +38,7 @@ export default function StepPanel({
   const t = UI[lang];
   const title = lesson.title[lang];
   const last = shown === n - 1;
+  const photo = PHOTOS[step.key];
 
   const go = (i: number) =>
     window.scrollTo({
@@ -58,12 +61,14 @@ export default function StepPanel({
 
       <div
         data-keepout
-        className="step-card side:mt-6 short:mt-4 tiny:mt-2 mt-4"
-        aria-live="polite"
+        className="step-card side:mt-6 side:gap-4 short:mt-4 tiny:mt-2 mt-4 flex items-start gap-3"
       >
-        <p className="text-sm text-muted">{t.stepOf(shown + 1, n)}</p>
-        <h3 className="step-title mt-0.5">{step.title[lang]}</h3>
-        <p className="step-body mt-1.5">{step.body[lang]}</p>
+        <div className="min-w-0 flex-1" aria-live="polite">
+          <p className="text-sm text-muted">{t.stepOf(shown + 1, n)}</p>
+          <h3 className="step-title mt-0.5">{step.title[lang]}</h3>
+          <p className="step-body mt-1.5">{step.body[lang]}</p>
+        </div>
+        {photo && <StepPhoto photo={photo} lang={lang} />}
       </div>
 
       <nav

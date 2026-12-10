@@ -137,6 +137,7 @@ src/
     room.ts          the shape of the land, and where each station stands
     keys.ts          scene keys
     timeline.ts      state shared between the page and the render loop
+    photos.ts        the real photo for each step, with its credit
 ```
 
 ## Credits
@@ -147,4 +148,17 @@ Thank you to the people whose work this site builds on.
 - **3D and effects** use [three.js](https://threejs.org) and [React Three Fiber](https://github.com/pmndrs/react-three-fiber) (MIT), plus [postprocessing](https://github.com/pmndrs/postprocessing) (Zlib) and [N8AO](https://github.com/N8python/n8ao) (ISC).
 - **The site itself** is built with [Next.js](https://nextjs.org), [React](https://react.dev) and [Tailwind CSS](https://tailwindcss.com) (MIT).
 
-Everything else was written for this project: the code, the block of land, Pip and the rocks, the sounds, and the lessons in Thai and English. There are no model files, pictures or sound files to download: it is all built in the browser.
+Everything else was written for this project: the code, the block of land, Pip and the rocks, the sounds, and the lessons in Thai and English. There are no model files or sound files to download: the 3D world is all built in the browser. The only pictures are the real photos below.
+
+### Real photos
+
+Each photo sits beside the step it shows, with the photographer's name under it. Tap it to see it bigger, with the full credit, its license and a link to the original. The photos are resized and saved as WebP in `public/rocks/photos/`, and their credits are kept with them in [src/rocks/lib/photos.ts](../../src/rocks/lib/photos.ts).
+
+| Shown with                 | Photo by                       | License                                                        | Source                                                                                                                                                                                                |
+| -------------------------- | ------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rocks are made of minerals | James St. John                 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)       | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%22Columbia_Pink_Granite%22_(porphyritic_granite,_Conway_Granite,_Jurassic;_east_of_Tinkerville,_New_Hampshire,_USA)_(14618798910).jpg>) |
+| Lava cools quickly         | Brocken Inaglory               | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:P%C4%81hoehoe_Lava_flow.JPG)                                                                                                              |
+| Cooling slowly underground | Vyacheslav Argenberg           | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0)       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hampi,_India,_Rocky_landscape_of_Hampi,_Granite_rocks_of_Matanga_Hill.jpg)                                                                |
+| Piled up and pressed       | Gottfried Hoffmann             | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)       | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Balearen,_Ibiza-Westk%C3%BCste,_Wanderung_Cala_Codola_geologische_Verwerfungen_-_panoramio.jpg)                                           |
+| Buried in the layers       | Michael Rowe                   | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ammonite_fossil_3.jpg)                                                                                                                    |
+| Squeezed and baked         | Yann; edited by King of Hearts | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taj_Mahal,_Agra,_India_edit2.jpg)                                                                                                         |
