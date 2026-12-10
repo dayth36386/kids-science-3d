@@ -4,8 +4,9 @@ type Text = Record<Lang, string>;
 type Words = Record<Lang, string[]>;
 
 /**
- * The seven areas of the Thai primary-school science curriculum. Each is a shelf on the home page.
- * `color` tints the shelf and the doors still being built on it.
+ * The seven areas of the Thai primary-school science curriculum, then lower secondary (ม.1 to ม.3) on a shelf of
+ * its own. Each is a shelf on the home page. `color` tints the shelf and the doors still being built on it; a
+ * `stage` of "secondary" keeps a shelf after all the primary ones.
  */
 export const CATEGORIES = [
   {
@@ -85,10 +86,23 @@ export const CATEGORIES = [
       en: "The Moon, the Solar System, planets, constellations, and solar and lunar eclipses.",
     },
   },
+  {
+    id: "secondary",
+    emoji: "🔬",
+    color: "#b0479f",
+    stage: "secondary",
+    name: { th: "ต่อยอด ม.ต้น", en: "On to lower secondary" },
+    short: { th: "ม.ต้น", en: "Secondary" },
+    about: {
+      th: "บทเรียนสำหรับ ม.1 ถึง ม.3 เริ่มจากเซลล์ หน่วยที่เล็กที่สุดของสิ่งมีชีวิต ส่องด้วยกล้องจุลทรรศน์",
+      en: "Lessons for Grades 7 to 9, starting with cells, the smallest units of life, seen down a microscope.",
+    },
+  },
 ] as const satisfies readonly {
   id: string;
   emoji: string;
   color: string;
+  stage?: "secondary";
   name: Text;
   short: Text;
   about: Text;
@@ -551,6 +565,76 @@ export const LESSONS: Lesson[] = [
   },
 
   {
+    id: "cell",
+    category: "secondary",
+    status: "live",
+    emoji: "🔬",
+    name: { th: "ส่องโลกในเซลล์", en: "Inside a Cell" },
+    blurb: {
+      th: "ส่องกล้องจุลทรรศน์ เปิดดูเซลล์สัตว์ผ่าครึ่งแบบ 3 มิติ เทียบกับเซลล์พืช และดูว่าเซลล์รวมกันเป็นเนื้อเยื่อ อวัยวะ และสิ่งมีชีวิตอย่างไร กับน้องมีบา",
+      en: "Look down a microscope, open up an animal cell in 3D, compare it with a plant cell, and see how cells build tissues, organs and living things, with Meeba.",
+    },
+    keywords: {
+      th: [
+        "เซลล์",
+        "เซลล์พืช",
+        "เซลล์สัตว์",
+        "กล้องจุลทรรศน์",
+        "เลนส์ใกล้ตา",
+        "เลนส์ใกล้วัตถุ",
+        "กำลังขยาย",
+        "เยื่อหุ้มเซลล์",
+        "ไซโทพลาซึม",
+        "นิวเคลียส",
+        "ไมโทคอนเดรีย",
+        "แวคิวโอล",
+        "ผนังเซลล์",
+        "คลอโรพลาสต์",
+        "คลอโรฟิลล์",
+        "อะมีบา",
+        "พารามีเซียม",
+        "สิ่งมีชีวิตเซลล์เดียว",
+        "เซลล์เม็ดเลือดแดง",
+        "เซลล์ประสาท",
+        "เซลล์กล้ามเนื้อ",
+        "เนื้อเยื่อ",
+        "อวัยวะ",
+        "ระบบอวัยวะ",
+        "ม.1",
+        "โลกใต้เลนส์",
+      ],
+      en: [
+        "cell",
+        "cells",
+        "plant cell",
+        "animal cell",
+        "microscope",
+        "eyepiece",
+        "objective lens",
+        "magnification",
+        "cell membrane",
+        "cytoplasm",
+        "nucleus",
+        "mitochondria",
+        "vacuole",
+        "cell wall",
+        "chloroplast",
+        "chlorophyll",
+        "amoeba",
+        "paramecium",
+        "single-celled",
+        "red blood cell",
+        "nerve cell",
+        "muscle cell",
+        "tissue",
+        "organ",
+        "organ system",
+        "grade 7",
+      ],
+    },
+  },
+
+  {
     id: "light",
     category: "energy",
     status: "live",
@@ -993,14 +1077,18 @@ const liveCount = (id: CategoryId) =>
 const count = (id: CategoryId) =>
   LESSONS.filter((l) => l.category === id).length;
 
+const secondary = (c: Category) => "stage" in c && c.stage === "secondary";
+
 /**
- * The shelves in the order the home page shows them: areas with lessons to open first, and among the rest, areas
- * with a single lesson last, so they stand side by side. Otherwise the curriculum's order.
+ * The shelves in the order the home page shows them: primary areas before lower secondary; then areas with lessons
+ * to open first, and among the rest, areas with a single lesson last, so they stand side by side. Otherwise the
+ * curriculum's order.
  */
 export const shelves = () =>
   [...CATEGORIES]
     .sort(
       (a, b) =>
+        Number(secondary(a)) - Number(secondary(b)) ||
         liveCount(b.id) - liveCount(a.id) ||
         Number(count(a.id) === 1) - Number(count(b.id) === 1),
     )

@@ -117,9 +117,17 @@ Made by [Dechawiwatwong Detchang](https://github.com/dayth36386).
       What magnets pick up, the N and S poles, iron filings showing the field, the compass and the Earth as a magnet, and magnets at home and in a scrapyard, at a temple fair with Mag the horseshoe magnet. At <a href="https://kids-science-3d.vercel.app/magnet/th">/magnet/th</a> and <a href="https://kids-science-3d.vercel.app/magnet/en">/magnet/en</a>.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kids-science-3d.vercel.app/cell/en"><img src="docs/cell/demo.webp" alt="Scrolling along a school lab bench, past a microscope and a dish of pond water, into a big model of an animal cell cut open to show its nucleus and the parts round it"></a>
+      <p><b><a href="docs/cell/README.md">Inside a Cell</a></b> (ส่องโลกในเซลล์), Grade 7<br>
+      The microscope, single cells in pond water, an animal cell opened up in 3D, what each part does, what plant cells add, cells shaped for their jobs, and the levels from cell to living thing, in a school lab with Meeba the amoeba. At <a href="https://kids-science-3d.vercel.app/cell/th">/cell/th</a> and <a href="https://kids-science-3d.vercel.app/cell/en">/cell/en</a>.</p>
+    </td>
+    <td width="50%" valign="top"></td>
+  </tr>
 </table>
 
-The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum. Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
+The home page at `/th` and `/en` lets kids pick a lesson. Lessons sit on shelves, one for each of the seven areas of the Thai primary-school science curriculum, then a shelf for lower secondary (ม.1 to ม.3). Each lesson is an arched door onto its world, which starts moving when you point at it (on a phone, when the door is in the middle of the screen). Lessons still being made show as doors drawn as plans. A search box finds lessons by name, topic, or the sections inside them, in Thai or English, and forgives missing tone marks. Each lesson has its own page in [docs](docs) with screenshots, how it works, and credits.
 
 What comes next, phase by phase, is in the [roadmap](docs/ROADMAP.md).
 
@@ -137,7 +145,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards`, `/planets`, `/night-sky`, `/breath` and `/magnet` do the same for each lesson.
+Open http://localhost:3000. It redirects to `/th` or `/en` to match the browser's language. `/sky`, `/water`, `/life`, `/body`, `/matter`, `/force`, `/light`, `/plant`, `/food-chain`, `/sound`, `/circuit`, `/wind`, `/rocks`, `/hazards`, `/planets`, `/night-sky`, `/breath`, `/magnet` and `/cell` do the same for each lesson.
 
 In development, add `?k=<key>` to a lesson (for example `/sky/th?k=skyTotal`) to freeze the stage on one scene key.
 
@@ -177,6 +185,7 @@ src/
     night-sky/[lang]/  night sky lesson, at /night-sky/th and /night-sky/en
     breath/[lang]/     breathing and heart lesson, at /breath/th and /breath/en
     magnet/[lang]/     magnet lesson, at /magnet/th and /magnet/en
+    cell/[lang]/       cell lesson (Grade 7), at /cell/th and /cell/en
     globals.css        home styles (each lesson has its own globals.css)
   components/          shared parts: StepPhoto, a real photo with its credit under it
   lib/
@@ -204,16 +213,17 @@ src/
   night-sky/           night sky lesson: components and lib
   breath/              breathing and heart lesson: components and lib
   magnet/              magnet lesson: components and lib
+  cell/                cell lesson (Grade 7): components and lib
   proxy.ts             / and each lesson's address to the reader's language
 public/
   og/                  home link-preview cards
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/, night-sky/, breath/, magnet/
+  hazards/, planets/, night-sky/, breath/, magnet/, cell/
                        each lesson's link-preview cards, its door (a still and a short loop), models, and real photos
 docs/
   ROADMAP.md           the lessons still to make, phase by phase
   sky/, water/, life/, body/, matter/, force/, light/, plant/, food-chain/, sound/, circuit/, wind/, rocks/,
-  hazards/, planets/, night-sky/, breath/, magnet/
+  hazards/, planets/, night-sky/, breath/, magnet/, cell/
                        each lesson's README, demo and screenshots
 ```
 

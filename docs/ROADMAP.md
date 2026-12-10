@@ -1,6 +1,6 @@
 # Roadmap
 
-The site follows the seven areas of the Thai primary-school science curriculum. Each area is a shelf on the home page, and each lesson is a door on its shelf. A lesson that is still being made shows as a sketched door marked "being built", so children can already find it with search. The list of areas and lessons is in [src/lib/catalog.ts](../src/lib/catalog.ts).
+The site follows the seven areas of the Thai primary-school science curriculum, then goes on to lower secondary (ม.1 to ม.3) on a shelf of its own. Each area is a shelf on the home page, and each lesson is a door on its shelf. A lesson that is still being made shows as a sketched door marked "being built", so children can already find it with search. The list of areas and lessons is in [src/lib/catalog.ts](../src/lib/catalog.ts).
 
 Topics the live lessons already teach are not made again:
 
@@ -22,6 +22,7 @@ Topics the live lessons already teach are not made again:
 - **Animal life cycles** are in [Round and Round We Grow](life/README.md).
 - **The water cycle, clouds and rain**, and water's three forms, are in [A Drop's Journey](water/README.md).
 - **Solar and lunar eclipses**, and how the Sun, Earth and Moon line up, are in [Hide & Seek in the Sky](sky/README.md).
+- **The light microscope and magnification, single-celled and many-celled living things, the parts of plant and animal cells and what each does, cells shaped for their jobs, and the levels from cell to living thing** are in [Inside a Cell](cell/README.md).
 
 ## Phase 1: areas and search (done)
 
@@ -72,5 +73,15 @@ Lessons that take a topic from an earlier lesson further, with real photos besid
 | --------- | ------------------------------------------ | ----------------------------------------------- |
 | 🫀 Body   | Every Breath, Every Beat (`/breath`), live | Breathing, the heart, circulation, your pulse   |
 | 🧲 Forces | Magnet Fair (`/magnet`), live              | Magnets, poles, the magnetic field, the compass |
+
+When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).
+
+## Phase 6: On to lower secondary
+
+A shelf for Grades 7 to 9 (ม.1 to ม.3), after all the primary areas, so teachers of older classes can use the site too. Each lesson follows the lower-secondary curriculum and keeps to the parts it names.
+
+| Grade  | Lesson                        | Topics                                                                        |
+| ------ | ----------------------------- | ----------------------------------------------------------------------------- |
+| 🔬 ม.1 | Inside a Cell (`/cell`), live | The microscope, plant and animal cells, what each part does, cell to organism |
 
 When a lesson goes live, follow [Adding a lesson](../README.md#adding-a-lesson).

@@ -10,7 +10,7 @@ export const UI = {
     brand: "วิทย์ 3 มิติ สำหรับเด็ก",
     title: "วิทย์ 3 มิติ สำหรับเด็ก",
     description:
-      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ สำหรับเด็ก แบ่งตามหมวดของหลักสูตรประถม ค้นหาได้ทั้งภาษาไทยและภาษาอังกฤษ: สุริยุปราคาและจันทรุปราคา วัฏจักรของน้ำ วัฏจักรชีวิตของสัตว์ และอีกมากที่กำลังสร้าง",
+      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ สำหรับเด็ก แบ่งตามหมวดของหลักสูตรประถมและ ม.ต้น ค้นหาได้ทั้งภาษาไทยและภาษาอังกฤษ: สุริยุปราคาและจันทรุปราคา วัฏจักรของน้ำ วัฏจักรชีวิตของสัตว์ และอีกมากที่กำลังสร้าง",
     heading: "วันนี้อยากไปดูอะไรดี",
     lede: "เลือกบทเรียน แล้วค่อย ๆ เลื่อนจอ ภาพ 3 มิติจะพาไปดูทีละขั้น",
     soon: "กำลังสร้าง",
@@ -25,7 +25,7 @@ export const UI = {
     brand: "Kids' Science in 3D",
     title: "Kids' Science in 3D",
     description:
-      "Scroll-through 3D science lessons for kids, grouped like the Thai primary-school curriculum and searchable in Thai or English: solar and lunar eclipses, the water cycle, animal life cycles, and more being built.",
+      "Scroll-through 3D science lessons for kids, grouped like the Thai primary and lower-secondary curriculum and searchable in Thai or English: solar and lunar eclipses, the water cycle, animal life cycles, and more being built.",
     heading: "What shall we explore today?",
     lede: "Pick a lesson, then scroll slowly: the 3D scene shows you each step.",
     soon: "Being built",
@@ -52,7 +52,7 @@ export const SEARCH_UI = {
     open: "เปิดแล้ว",
     soon: "กำลังสร้าง",
     tally: (lessons: number, areas: number) =>
-      `${lessons} บทเรียน ใน ${areas} หมวดของหลักสูตรประถม`,
+      `${lessons} บทเรียน ใน ${areas} หมวด ตั้งแต่ประถมถึง ม.ต้น`,
     show: {
       label: "บทเรียนแนะนำ",
       prev: "บทก่อนหน้า",
@@ -63,7 +63,7 @@ export const SEARCH_UI = {
       of: (n: number, total: number) => `${n} จาก ${total}`,
     },
     footAbout:
-      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ ตามหลักสูตรวิทยาศาสตร์ระดับประถมศึกษาของไทย อ่านได้ทั้งภาษาไทยและภาษาอังกฤษ",
+      "บทเรียนวิทยาศาสตร์แบบเลื่อนจอดูภาพ 3 มิติ ตามหลักสูตรวิทยาศาสตร์ระดับประถมศึกษาและมัธยมศึกษาตอนต้นของไทย อ่านได้ทั้งภาษาไทยและภาษาอังกฤษ",
     shelfCount: (live: number, soon: number) =>
       [live && `เปิดแล้ว ${live} บท`, soon && `กำลังสร้างอีก ${soon} บท`]
         .filter(Boolean)
@@ -81,7 +81,7 @@ export const SEARCH_UI = {
     open: "Open",
     soon: "Being built",
     tally: (lessons: number, areas: number) =>
-      `${lessons} lessons across the ${areas} areas of primary science`,
+      `${lessons} lessons in ${areas} areas, from primary to lower secondary`,
     show: {
       label: "Featured lessons",
       prev: "Previous lesson",
@@ -92,7 +92,7 @@ export const SEARCH_UI = {
       of: (n: number, total: number) => `${n} of ${total}`,
     },
     footAbout:
-      "Scroll-through 3D science lessons following the Thai primary-school science curriculum, in Thai and English.",
+      "Scroll-through 3D science lessons following the Thai primary and lower-secondary science curriculum, in Thai and English.",
     shelfCount: (live: number, soon: number) =>
       [live && `${live} open`, soon && `${soon} being built`]
         .filter(Boolean)
