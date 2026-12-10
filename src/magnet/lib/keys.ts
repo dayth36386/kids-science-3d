@@ -179,8 +179,7 @@ export const KEYS = {
     lab: ["rodMag", "ring"],
   }),
   sort: key({
-    ...view([TRAY[0] + 0.15, TRAY[1] + 0.12, TRAY[2]], 1.75, -4, 30),
-    shift: 0.75,
+    ...view([TRAY[0] + 0.05, TRAY[1] + 0.2, TRAY[2]], 2.9, -4, 32),
     mag: [TRAY[0] + 0.85, TRAY[1] + 0.6, TRAY[2] + 0.35],
     magSize: 0.5,
     sweep: 1,
@@ -249,8 +248,9 @@ export const KEYS = {
     lab: ["crane", "steel", "alu"],
   }),
   play: key({
-    ...view([TRAY[0] + 0.1, TRAY[1] + 0.14, TRAY[2]], 1.85, -4, 30),
-    shift: 0.9,
+    ...view([TRAY[0] + 0.05, TRAY[1] + 0.2, TRAY[2]], 2.6, -4, 32),
+    // the playground's buttons run wider than a step card, so the tray sits further right
+    shift: 0.95,
     mag: [TRAY[0] + 0.85, TRAY[1] + 0.6, TRAY[2] + 0.35],
     magSize: 0.5,
     probe: 1,
